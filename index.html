@@ -41,19 +41,30 @@ dialog.lb{background:var(--card);color:var(--fg);width:min(1100px,94vw);padding:
 dialog{border:0;border-radius:14px;padding:0;background:#000;max-width:92vw}
 dialog::backdrop{background:#000c}
 dialog video{display:block;max-width:92vw;max-height:88vh}
+.card{position:relative}.card.selected{outline:3px solid var(--ac);outline-offset:-3px}
+.sel{position:absolute;top:10px;left:10px;z-index:2;width:30px;height:30px;border-radius:9px;background:#000a;border:2px solid #fff;display:grid;place-items:center;cursor:pointer;color:#fff;font-weight:900}
+.sel input{display:none}.card.selected .sel{background:var(--ac);border-color:var(--ac)}.card.selected .sel::after{content:'✓'}
+.act{display:flex;gap:6px;padding:0 16px 14px;flex-wrap:wrap}.act button{padding:3px 10px;font-size:12px}
+.badge{position:absolute;top:10px;right:10px;background:#000a;color:#fff;border-radius:99px;padding:2px 10px;font-size:11px;z-index:2}
+#selbar{position:fixed;left:50%;bottom:20px;transform:translate(-50%,160%);transition:.3s;z-index:20;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;
+  background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px 16px;box-shadow:0 12px 40px #0006;max-width:94vw}
+#selbar.on{transform:translate(-50%,0)}#selbar b{margin-right:6px}
+#toast{position:fixed;left:50%;top:84px;transform:translate(-50%,-30px);opacity:0;transition:.25s;background:var(--ac);color:#fff;padding:10px 20px;border-radius:99px;z-index:50;pointer-events:none;font-weight:700}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.lb .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 </style>
 </head>
 <body>
 <header>
   <h1>🎞 모션 레퍼런스</h1>
-  <nav><a href="#reels">쇼릴</a><a href="#how">쓰는 법</a></nav>
+  <nav><a href="#reels">쇼릴</a><a href="#how">쓰는 법</a></nav><button id="catalog" title="전체 레퍼런스 목록 문서 링크 — AI에게 한 번에 전달">📚 전체 카탈로그 링크</button>
   <div class="tags" id="tags"></div>
   <button id="theme">☀ / 🌙</button>
 </header>
 <main>
   <section class="hero">
     <h2>모션 레퍼런스 보관함</h2>
-    <p>mp4와 코드 모션을 모아두고, 필요할 때 꺼내 쓰는 개인 쇼릴.</p>
+    <p>완성 영상과 코드 모션을 모아두고, 골라서 AI에게 바로 넘기는 레퍼런스 보관함. 카드 왼쪽 위 체크 → 아래 바에서 한꺼번에 복사·다운로드.</p>
     <div class="stage" id="stage"></div>
     <div class="bar"><span id="cnt"><b>REEL 01</b> / 00</span><span id="tc">00:00:00:00</span><button id="next">다음 편 →</button></div>
     <div class="stats" id="stats"></div>
@@ -61,167 +72,26 @@ dialog video{display:block;max-width:92vw;max-height:88vh}
   <h2 id="reels">쇼릴 벽 — 호버하면 미리보기, 클릭하면 크게</h2>
   <div class="grid" id="wall"></div>
   <h2 id="how">쓰는 법</h2>
-  <p style="color:var(--mut)">① mp4를 videos 폴더에 넣고 index.html 위쪽 VIDEOS에 한 줄 추가 (file, title, tags, prompt). ② 코드 모션은 DEMOS에 추가. ③ 작품을 열면 아래 프롬프트·코드 패널에서 복사해 바로 참고. 🌙/☀로 다크·밝은 톤 확인.</p>
+  <ol style="color:var(--mut);max-width:80ch;line-height:1.9">
+<li><b>AI용 복사</b> — 요약·컬러·타임라인·모션 규칙 텍스트를 복사. AI 대화창에 붙여넣고 "내 ○○에 맞게 이 레퍼런스로 만들어줘".</li>
+<li><b>코드까지</b> — 위 내용 + 구현 코드 전체(Canvas 2D). 코드 기반 작업 시.</li>
+<li><b>링크 복사</b> — AI가 열어서 읽는 스펙 문서(.md) 주소. 영상·코드 링크가 들어 있음. 링크를 읽을 수 있는 AI에게 주소만 줘도 됩니다.</li>
+<li><b>다운로드</b> — 영상(mp4)과 스펙(.md). 여러 개 체크하면 한 번에.</li>
+<li>새 영상 추가: videos/에 mp4 → data.js의 VIDEOS에 항목 추가 → <code>node tools/build.js</code> → push.</li></ol>
 </main>
+<div id="selbar"><b id="selcnt"></b><button data-b="ai">AI용 복사</button><button data-b="full">코드까지</button><button data-b="link">링크 복사</button><button data-b="mp4">mp4 받기</button><button data-b="md">스펙(.md) 받기</button><button data-b="all">전체 선택</button><button data-b="clr">해제</button></div>
+<div id="toast"></div>
 <dialog id="dlg" class="lb">
   <div class="top"><b id="lt"></b><button id="lp">← 이전</button><button id="ln">다음 →</button><button id="lc">닫기 ✕</button></div>
   <div class="view" id="lv"></div>
-  <div class="top" style="margin-top:10px"><small style="flex:1;color:var(--mut)">제작 프롬프트 / 코드</small><button id="lcp">복사</button></div>
+  <div class="acts"><button data-l="ai">AI용 복사</button><button data-l="full">코드까지</button><button data-l="link">링크 복사</button><button data-l="mp4">mp4 받기</button><button data-l="md">스펙 받기</button></div>
   <pre id="lpre"></pre>
 </dialog>
 
+<script src="data.js"></script>
+<script src="specs.js"></script>
 <script>
-// ① 내 mp4: videos/ 폴더에 넣고 한 줄씩 추가
-const VIDEOS = [
-  // {file:'videos/intro.mp4', title:'로고 인트로', tags:['로고','다크']},
-];
 
-// ② 샘플 모션: css 안에서 var(--bg --fg --ac)로 다크/밝은 톤 자동 대응
-const DEMOS = [
-{title:'궤도 로더',tags:['로딩'],code:`<div class=o><i></i><i></i><i></i></div>
-<style>.o{position:relative;width:90px;height:90px}
-.o i{position:absolute;inset:0;border-radius:50%;border:3px solid transparent;border-top-color:var(--ac);animation:s 1.2s linear infinite}
-.o i:nth-child(2){inset:14px;border-top-color:var(--fg);animation-duration:.9s;animation-direction:reverse}
-.o i:nth-child(3){inset:28px;animation-duration:.6s}
-@keyframes s{to{transform:rotate(360deg)}}</style>`},
-{title:'텍스트 마스크 리빌',tags:['타이포'],code:`<div class=t><span>MOTION</span></div><div class=t><span style="animation-delay:.2s">GRAPHICS</span></div>
-<style>.t{overflow:hidden;font:900 44px/1.1 system-ui;color:var(--fg)}
-.t span{display:block;animation:u 1.6s cubic-bezier(.2,.8,.2,1) infinite alternate}
-.t:nth-child(2) span{color:var(--ac)}
-@keyframes u{from{transform:translateY(110%)}to{transform:none}}</style>`},
-{title:'모핑 블롭',tags:['쉐이프'],code:`<div class=b></div>
-<style>.b{width:130px;height:130px;background:linear-gradient(135deg,var(--ac),var(--fg));animation:m 6s ease-in-out infinite}
-@keyframes m{0%,100%{border-radius:60% 40% 30% 70%/60% 30% 70% 40%}50%{border-radius:30% 60% 70% 40%/50% 60% 30% 60%;transform:rotate(90deg) scale(1.1)}}</style>`},
-{title:'이퀄라이저 바',tags:['리듬'],code:`<div class=e><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<style>.e{display:flex;gap:7px;align-items:center;height:100px}
-.e i{width:10px;height:100%;background:var(--ac);border-radius:5px;animation:q .9s ease-in-out infinite alternate}
-.e i:nth-child(2n){background:var(--fg)}
-.e i:nth-child(2){animation-delay:.1s}.e i:nth-child(3){animation-delay:.25s}.e i:nth-child(4){animation-delay:.4s}.e i:nth-child(5){animation-delay:.15s}.e i:nth-child(6){animation-delay:.3s}.e i:nth-child(7){animation-delay:.05s}
-@keyframes q{from{transform:scaleY(.15)}to{transform:scaleY(1)}}</style>`},
-{title:'라인 드로잉',tags:['SVG','라인'],code:`<svg width=160 height=160 viewBox="0 0 100 100" fill=none stroke-width=4 stroke-linecap=round>
-<circle cx=50 cy=50 r=40 stroke="var(--fg)"/><path d="M28 52l16 16 30-34" stroke="var(--ac)"/></svg>
-<style>circle,path{stroke-dasharray:260;animation:d 2.4s ease-in-out infinite}
-@keyframes d{0%{stroke-dashoffset:260}50%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:-260}}</style>`},
-{title:'무한 마퀴',tags:['타이포','루프'],code:`<div class=mq><p>MOTION ✦ DESIGN ✦ MOTION ✦ DESIGN ✦ MOTION ✦ DESIGN ✦ MOTION ✦ DESIGN ✦ </p></div>
-<style>.mq{width:100%;overflow:hidden;white-space:nowrap}
-.mq p{display:inline-block;margin:0;font:900 54px system-ui;color:transparent;-webkit-text-stroke:2px var(--fg);animation:x 8s linear infinite}
-@keyframes x{to{transform:translateX(-50%)}}</style>`},
-{title:'펄스 링',tags:['쉐이프','루프'],code:`<div class=p><i></i><i></i><i></i><b></b></div>
-<style>.p{position:relative;width:60px;height:60px;display:grid;place-items:center}
-.p b{width:26px;height:26px;border-radius:50%;background:var(--ac)}
-.p i{position:absolute;inset:0;border-radius:50%;border:2px solid var(--ac);animation:r 2.4s ease-out infinite}
-.p i:nth-child(2){animation-delay:.8s}.p i:nth-child(3){animation-delay:1.6s}
-@keyframes r{from{transform:scale(.4);opacity:1}to{transform:scale(3.2);opacity:0}}</style>`},
-{title:'스태거 그리드',tags:['쉐이프','리듬'],code:`<div class=g></div>
-<script>for(let i=0;i<25;i++){const d=document.createElement('i');d.style.animationDelay=((i%5)+Math.floor(i/5))*.1+'s';document.querySelector('.g').append(d)}<\/script>
-<style>.g{display:grid;grid-template-columns:repeat(5,22px);gap:8px}
-.g i{height:22px;border-radius:6px;background:var(--ac);animation:k 1.4s ease-in-out infinite}
-@keyframes k{0%,100%{transform:scale(.3);background:var(--fg)}50%{transform:scale(1) rotate(90deg);background:var(--ac)}}</style>`},
-{title:'타자기',tags:['타이포'],code:`<h1 class=ty>Motion Reference</h1>
-<style>.ty{margin:0;font:700 30px ui-monospace,monospace;color:var(--fg);white-space:nowrap;overflow:hidden;width:0;border-right:3px solid var(--ac);animation:w 3s steps(16) infinite alternate,c .6s step-end infinite}
-@keyframes w{to{width:16ch}}@keyframes c{50%{border-color:transparent}}</style>`},
-{title:'글리치 텍스트',tags:['타이포','이펙트'],code:`<h1 class=gl data-t="GLITCH">GLITCH</h1>
-<style>.gl{position:relative;margin:0;font:900 64px system-ui;color:var(--fg)}
-.gl::before,.gl::after{content:attr(data-t);position:absolute;inset:0;animation:g 1.8s infinite steps(1)}
-.gl::before{color:var(--ac);transform:translate(-3px,0);clip-path:inset(0 0 60% 0)}
-.gl::after{color:#09f;transform:translate(3px,0);clip-path:inset(60% 0 0 0);animation-delay:.3s}
-@keyframes g{0%,100%{clip-path:inset(0 0 80% 0)}20%{clip-path:inset(40% 0 30% 0)}40%{clip-path:inset(70% 0 5% 0)}60%{clip-path:inset(10% 0 60% 0)}80%{clip-path:inset(50% 0 20% 0)}}</style>`},
-{title:'3D 회전 큐브',tags:['3D','쉐이프'],code:`<div class=sc><div class=cu><i>A</i><i>B</i><i>C</i><i>D</i><i>E</i><i>F</i></div></div>
-<style>.sc{perspective:500px}.cu{width:90px;height:90px;position:relative;transform-style:preserve-3d;animation:r 8s linear infinite}
-.cu i{position:absolute;inset:0;display:grid;place-items:center;font:700 28px system-ui;color:var(--bg);background:var(--ac);border:2px solid var(--bg);opacity:.9}
-.cu i:nth-child(2n){background:var(--fg)}
-.cu i:nth-child(1){transform:translateZ(45px)}.cu i:nth-child(2){transform:rotateY(180deg) translateZ(45px)}
-.cu i:nth-child(3){transform:rotateY(90deg) translateZ(45px)}.cu i:nth-child(4){transform:rotateY(-90deg) translateZ(45px)}
-.cu i:nth-child(5){transform:rotateX(90deg) translateZ(45px)}.cu i:nth-child(6){transform:rotateX(-90deg) translateZ(45px)}
-@keyframes r{to{transform:rotateX(360deg) rotateY(360deg)}}</style>`},
-{title:'파티클 버스트',tags:['이펙트','루프'],code:`<div class=bs></div>
-<script>const b=document.querySelector('.bs');for(let i=0;i<20;i++){const d=document.createElement('i');d.style.setProperty('--a',i*18+'deg');d.style.setProperty('--d',60+Math.random()*30+'px');d.style.animationDelay=Math.random()*.2+'s';b.append(d)}<\/script>
-<style>.bs{position:relative;width:0;height:0}
-.bs i{position:absolute;width:8px;height:8px;margin:-4px;border-radius:50%;background:var(--ac);animation:p 1.6s ease-out infinite}
-.bs i:nth-child(3n){background:var(--fg)}
-@keyframes p{0%{transform:rotate(var(--a)) translateX(0);opacity:1}100%{transform:rotate(var(--a)) translateX(var(--d)) scale(.2);opacity:0}}</style>`},
-{title:'카운트업 숫자',tags:['타이포','데이터'],code:`<div class=n></div>
-<style>@property --v{syntax:'<integer>';initial-value:0;inherits:false}
-.n{font:900 80px system-ui;color:var(--fg);counter-reset:v var(--v);animation:u 3s ease-out infinite alternate}
-.n::before{content:counter(v)}.n::after{content:'%';color:var(--ac)}
-@keyframes u{to{--v:100}}</style>`},
-{title:'그라디언트 메쉬',tags:['배경'],code:`<div class=ms><i></i><i></i><i></i></div>
-<style>.ms{position:fixed;inset:0;overflow:hidden;filter:blur(40px)}
-.ms i{position:absolute;width:55vmin;height:55vmin;border-radius:50%;background:var(--ac);animation:f 9s ease-in-out infinite alternate}
-.ms i:nth-child(2){background:var(--fg);opacity:.6;right:0;bottom:0;animation-duration:12s}
-.ms i:nth-child(3){background:#2bd;left:30%;top:40%;animation-duration:7s;opacity:.7}
-@keyframes f{to{transform:translate(40vmin,20vmin) scale(1.3)}}</style>`},
-{title:'바운스 & 스쿼시',tags:['캐릭터','루프'],code:`<div class=bl></div><div class=sh></div>
-<style>.bl{width:60px;height:60px;border-radius:50%;background:var(--ac);animation:b .9s cubic-bezier(.3,0,.7,1) infinite alternate;transform-origin:bottom}
-.sh{position:absolute;bottom:22%;width:60px;height:8px;border-radius:50%;background:var(--fg);opacity:.25;animation:s .9s cubic-bezier(.3,0,.7,1) infinite alternate}
-@keyframes b{0%{transform:translateY(-70px) scale(.92,1.1)}85%{transform:translateY(0) scale(1,1)}100%{transform:translateY(0) scale(1.3,.7)}}
-@keyframes s{0%{transform:scale(.5);opacity:.1}100%{transform:scale(1.2);opacity:.3}}</style>`},
-{title:'웨이브 텍스트',tags:['타이포','루프'],code:`<h1 class=wv></h1>
-<script>const w=document.querySelector('.wv');[...'WAVE MOTION'].forEach((c,i)=>{const s=document.createElement('span');s.textContent=c==' '?'\u00a0':c;s.style.animationDelay=i*.08+'s';w.append(s)})<\/script>
-<style>.wv{margin:0;font:900 40px system-ui;color:var(--fg);display:flex}
-.wv span{animation:v 1.2s ease-in-out infinite}.wv span:nth-child(odd){color:var(--ac)}
-@keyframes v{50%{transform:translateY(-18px)}}</style>`},
-{title:'로고 리빌',tags:['로고'],code:`<div class=lg><i></i><span>BRAND</span></div>
-<style>.lg{display:flex;align-items:center;gap:14px}
-.lg i{width:46px;height:46px;border-radius:50%;background:var(--ac);animation:o 3.6s cubic-bezier(.2,.8,.2,1) infinite}
-.lg span{font:900 38px system-ui;color:var(--fg);animation:t 3.6s cubic-bezier(.2,.8,.2,1) infinite}
-@keyframes o{0%{transform:scale(0) rotate(-180deg)}25%,85%{transform:none}100%{transform:scale(0)}}
-@keyframes t{0%,15%{clip-path:inset(0 100% 0 0);transform:translateX(-20px)}40%,85%{clip-path:inset(0);transform:none}100%{clip-path:inset(0 0 0 100%)}}</style>`},
-{title:'로고 조립',tags:['로고','쉐이프'],code:`<div class=as><i></i><i></i><i></i><i></i></div>
-<style>.as{display:grid;grid-template-columns:repeat(2,48px);gap:6px}
-.as i{height:48px;background:var(--ac);border-radius:10px;animation:a 3s cubic-bezier(.2,.9,.3,1.2) infinite}
-.as i:nth-child(1){--x:-90px;--y:-70px}.as i:nth-child(2){--x:90px;--y:-70px;background:var(--fg)}
-.as i:nth-child(3){--x:-90px;--y:70px;background:var(--fg)}.as i:nth-child(4){--x:90px;--y:70px}
-@keyframes a{0%{transform:translate(var(--x),var(--y)) rotate(120deg) scale(.3);opacity:0}35%,80%{transform:none;opacity:1}100%{transform:translate(var(--x),var(--y)) scale(.3);opacity:0}}</style>`},
-{title:'와이프 전환',tags:['전환'],code:`<div class=wp><i></i><i></i><i></i><b>NEXT</b></div>
-<style>.wp{position:fixed;inset:0;display:flex;overflow:hidden}
-.wp b{position:absolute;inset:0;display:grid;place-items:center;font:900 54px system-ui;color:var(--fg);z-index:0}
-.wp i{flex:1;background:var(--ac);z-index:1;animation:w 2.8s cubic-bezier(.7,0,.3,1) infinite}
-.wp i:nth-child(2){background:var(--fg);animation-delay:.12s}.wp i:nth-child(3){animation-delay:.24s}
-@keyframes w{0%{transform:translateY(-101%)}30%,55%{transform:none}85%,100%{transform:translateY(101%)}}</style>`},
-{title:'원형 마스크 전환',tags:['전환'],code:`<div class=cm><b>A</b><b class=t>B</b></div>
-<style>.cm{position:fixed;inset:0}.cm b{position:absolute;inset:0;display:grid;place-items:center;font:900 90px system-ui;background:var(--bg);color:var(--fg)}
-.cm .t{background:var(--ac);color:var(--bg);animation:c 3s cubic-bezier(.7,0,.3,1) infinite alternate}
-@keyframes c{from{clip-path:circle(0% at 50% 50%)}to{clip-path:circle(75% at 50% 50%)}}</style>`},
-{title:'바 차트 성장',tags:['차트','데이터'],code:`<div class=bc><i style="--h:60%"></i><i style="--h:85%"></i><i style="--h:45%"></i><i style="--h:100%"></i><i style="--h:70%"></i></div>
-<style>.bc{display:flex;gap:12px;align-items:flex-end;height:120px;padding-bottom:4px;border-bottom:2px solid var(--fg)}
-.bc i{width:24px;height:var(--h);background:var(--ac);border-radius:6px 6px 0 0;transform-origin:bottom;animation:g 3s cubic-bezier(.2,.8,.2,1) infinite}
-.bc i:nth-child(2n){background:var(--fg)}
-.bc i:nth-child(2){animation-delay:.1s}.bc i:nth-child(3){animation-delay:.2s}.bc i:nth-child(4){animation-delay:.3s}.bc i:nth-child(5){animation-delay:.4s}
-@keyframes g{0%{transform:scaleY(0)}30%,85%{transform:none}100%{transform:scaleY(0)}}</style>`},
-{title:'도넛 차트',tags:['차트','데이터'],code:`<svg width=150 height=150 viewBox="0 0 100 100" fill=none stroke-width=14 transform="rotate(-90)">
-<circle cx=50 cy=50 r=38 stroke="var(--fg)" opacity=.2 /><circle class=d cx=50 cy=50 r=38 stroke="var(--ac)" stroke-linecap=round pathLength=100 /></svg>
-<style>.d{stroke-dasharray:0 100;animation:d 3s cubic-bezier(.3,.7,.3,1) infinite alternate}
-@keyframes d{to{stroke-dasharray:72 100}}</style>`},
-{title:'라인 차트',tags:['차트','데이터','SVG'],code:`<svg width=240 height=120 viewBox="0 0 240 120" fill=none>
-<path class=ar d="M0 100 L40 70 L80 85 L120 40 L160 55 L200 15 L240 25 V120 H0Z" fill="var(--ac)" stroke=none />
-<path class=ln d="M0 100 L40 70 L80 85 L120 40 L160 55 L200 15 L240 25" stroke="var(--ac)" stroke-width=3 stroke-linejoin=round pathLength=1 /></svg>
-<style>.ln{stroke-dasharray:1;animation:l 3.4s ease-in-out infinite}.ar{opacity:0;animation:f 3.4s ease-in-out infinite}
-@keyframes l{0%{stroke-dashoffset:1}50%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:-1}}
-@keyframes f{0%,30%{opacity:0}60%,85%{opacity:.25}100%{opacity:0}}</style>`},
-{title:'스크롤 연동 리빌',tags:['스크롤'],code:`<div class=sv><p>01</p><p>02</p><p>03</p><p>04</p><p>05</p><p>06</p><p>07</p></div>
-<style>.sv{width:70%;height:80vh;overflow:auto;scrollbar-width:none}
-.sv p{margin:0 0 18px;height:84px;display:grid;place-items:center;font:900 34px system-ui;background:var(--ac);color:var(--bg);border-radius:12px;animation:r linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
-.sv p:nth-child(2n){background:var(--fg)}
-@keyframes r{from{opacity:0;transform:translateY(60px) scale(.8)}to{opacity:1;transform:none}}</style>
-<script>const s=document.querySelector('.sv');setInterval(()=>{s.scrollTop=(Math.sin(Date.now()/1200)+1)/2*(s.scrollHeight-s.clientHeight)},16)<\/script>`},
-{title:'플로우필드 (캔버스)',tags:['캔버스','배경'],code:`<canvas></canvas>
-<script>const c=document.querySelector('canvas'),x=c.getContext('2d'),R=getComputedStyle(document.documentElement),ac=R.getPropertyValue('--ac'),bg=R.getPropertyValue('--bg');
-let w=c.width=innerWidth,h=c.height=innerHeight,t=0;const P=Array.from({length:200},()=>({x:Math.random()*w,y:Math.random()*h}));
-x.fillStyle=bg;x.fillRect(0,0,w,h);
-(function f(){x.globalAlpha=.06;x.fillStyle=bg;x.fillRect(0,0,w,h);x.globalAlpha=1;x.fillStyle=ac;t+=.004;
-P.forEach(p=>{const a=Math.sin(p.x*.01+t)*Math.cos(p.y*.01-t)*6.28;p.x+=Math.cos(a)*1.5;p.y+=Math.sin(a)*1.5;
-if(p.x<0||p.x>w||p.y<0||p.y>h){p.x=Math.random()*w;p.y=Math.random()*h}x.fillRect(p.x,p.y,2,2)});requestAnimationFrame(f)})()<\/script>
-<style>canvas{position:fixed;inset:0}</style>`},
-{title:'네트워크 파티클 (캔버스)',tags:['캔버스','배경'],code:`<canvas></canvas>
-<script>const c=document.querySelector('canvas'),x=c.getContext('2d'),R=getComputedStyle(document.documentElement),ac=R.getPropertyValue('--ac').trim(),fg=R.getPropertyValue('--fg').trim();
-let w=c.width=innerWidth,h=c.height=innerHeight;const N=Array.from({length:45},()=>({x:Math.random()*w,y:Math.random()*h,vx:Math.random()-.5,vy:Math.random()-.5}));
-(function f(){x.clearRect(0,0,w,h);N.forEach((p,i)=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;
-x.fillStyle=ac;x.beginPath();x.arc(p.x,p.y,2.5,0,6.28);x.fill();
-for(let j=i+1;j<N.length;j++){const q=N[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<90){x.globalAlpha=1-d/90;x.strokeStyle=fg;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke();x.globalAlpha=1}}});
-requestAnimationFrame(f)})()<\/script>
-<style>canvas{position:fixed;inset:0}</style>`},
-];
 
 const $=s=>document.querySelector(s);
 const esc=t=>t.replace(/&/g,'&amp;').replace(/"/g,'&quot;');
@@ -229,7 +99,22 @@ const doc=c=>`<!DOCTYPE html><style>:root{${document.documentElement.dataset.t==
   ?'--bg:#f4f1ea;--fg:#16161a;--ac:#ff5a36':'--bg:#0d0d12;--fg:#f2f2f5;--ac:#7c5cff'}}
 body{margin:0;height:100vh;display:grid;place-items:center;background:var(--bg);overflow:hidden}</style>${c}`;
 const ITEMS=[...VIDEOS.map(v=>({...v,kind:'v'})),...DEMOS.map(d=>({...d,kind:'d',text:d.code}))];
-ITEMS.forEach(x=>x.text=x.text||x.prompt||'(프롬프트 없음 — VIDEOS 항목에 prompt를 적어두세요)');
+ITEMS.forEach(x=>{x.text=SPEC[x.id].brief;x.url=PUBLIC+'specs/'+x.id+'.md'});
+const sel=new Set();
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1800)};
+async function copy(txt,msg){try{await navigator.clipboard.writeText(txt)}catch{const a=document.createElement('textarea');a.value=txt;document.body.append(a);a.select();document.execCommand('copy');a.remove()}toast(msg)}
+function save(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+const byId=ids=>ids.map(id=>ITEMS.find(x=>x.id===id));
+async function act(kind,items){
+  if(!items.length)return toast('선택된 항목이 없어요');
+  const n=items.length,SEP='\n\n---\n\n';
+  if(kind==='ai')copy(items.map(x=>SPEC[x.id].brief).join(SEP),`AI용 텍스트 ${n}개 복사됨`);
+  if(kind==='full')copy(items.map(x=>SPEC[x.id].full).join(SEP),`코드 포함 ${n}개 복사됨`);
+  if(kind==='link')copy(items.map(x=>`${x.title}: ${x.url}`).join('\n'),`링크 ${n}개 복사됨`);
+  if(kind==='md'){save(n>1?'motion-refs-selected.md':items[0].id+'.md',new Blob([items.map(x=>SPEC[x.id].full).join(SEP)],{type:'text/markdown'}));toast(`스펙 ${n}개 저장`)}
+  if(kind==='mp4'){const v=items.filter(x=>x.kind==='v');if(!v.length)return toast('mp4가 있는 항목이 없어요(코드 샘플은 스펙으로 받기)');
+    for(const x of v){const a=document.createElement('a');a.href=x.file;a.download=x.id+'.mp4';a.click();await new Promise(r=>setTimeout(r,500))}toast(`mp4 ${v.length}개 받는 중`)}}
+function selbar(){$('#selbar').classList.toggle('on',sel.size>0);$('#selcnt').textContent=sel.size+'개 선택'}
 let tag='',cur=0,hero=0;
 const list=()=>ITEMS.filter(x=>!tag||x.tags.includes(tag));
 const media=(x,full)=>x.kind==='v'
@@ -248,11 +133,15 @@ setInterval(()=>{const v=$('#stage video');const t=v?v.currentTime:performance.n
 
 function render(){
   const l=list();
-  $('#stats').innerHTML=`<div><b>${VIDEOS.length}</b>내 mp4</div><div><b>${DEMOS.length}</b>코드 모션</div><div><b>${new Set(ITEMS.flatMap(x=>x.tags)).size}</b>태그</div><div><b>2</b>다크 · 밝은 톤</div>`;
+  $('#stats').innerHTML=`<div><b>${VIDEOS.length}</b>완성 영상</div><div><b>${DEMOS.length}</b>코드 모션</div><div><b>${new Set(ITEMS.flatMap(x=>x.tags)).size}</b>태그</div><div><b>2</b>다크 · 밝은 톤</div>`;
   $('#wall').innerHTML='';
   l.forEach((x,i)=>{
     const c=document.createElement('div');c.className='card';
-    c.innerHTML=`<div class="media" style="overflow:hidden">${media(x)}</div><div class="info"><b>${pad(i+1)} ${x.title}</b><small>${x.tags.join(' · ')}</small></div>`;
+    c.dataset.id=x.id;c.classList.toggle('selected',sel.has(x.id));
+    c.innerHTML=`<label class="sel"><input type="checkbox" ${sel.has(x.id)?'checked':''}></label><span class="badge">${x.kind==='v'?'영상':'코드'}</span><div class="media" style="overflow:hidden">${media(x)}</div><div class="info"><b>${pad(i+1)} ${x.title}</b><small>${x.tags.slice(0,2).join(' · ')}</small></div>
+      <div class="act"><button data-a="ai">AI용 복사</button><button data-a="link">링크 복사</button><button data-a="${x.kind==='v'?'mp4':'md'}">다운로드</button></div>`;
+    c.querySelector('.sel input').onchange=e=>{e.target.checked?sel.add(x.id):sel.delete(x.id);c.classList.toggle('selected',e.target.checked);selbar()};
+    c.querySelectorAll('.act button').forEach(b=>b.onclick=()=>act(b.dataset.a,[x]));
     const m=c.querySelector('.media'),v=c.querySelector('video');
     if(v){m.onmouseenter=()=>v.play();m.onmouseleave=()=>{v.pause();v.currentTime=0}}
     m.firstElementChild.style.cssText='width:100%;height:100%;border:0;object-fit:cover;pointer-events:none';
@@ -282,9 +171,12 @@ $('#next').onclick=()=>{hero++;showHero()};
 $('#lp').onclick=()=>open(cur-1);$('#ln').onclick=()=>open(cur+1);$('#lc').onclick=closeLb;
 $('#dlg').onclick=e=>{if(e.target===e.currentTarget)closeLb()};
 $('#dlg').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')open(cur-1);if(e.key==='ArrowRight')open(cur+1)});
-$('#lcp').onclick=e=>{navigator.clipboard.writeText($('#lpre').textContent);e.target.textContent='복사됨 ✓';setTimeout(()=>e.target.textContent='복사',1200)};
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>act(b.dataset.l,[list()[cur]]));
+document.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{const k=b.dataset.b;
+  if(k==='all'){list().forEach(x=>sel.add(x.id));render();selbar()}else if(k==='clr'){sel.clear();render();selbar()}else act(k,byId([...sel]))});
+$('#catalog').onclick=()=>copy(PUBLIC+'specs/index.md','카탈로그 링크 복사됨 — AI에게 주소만 주세요');
 document.documentElement.dataset.t=localStorage.t||'dark';
-tagbar();render();
+tagbar();render();selbar();
 </script>
 </body>
 </html>
