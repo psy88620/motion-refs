@@ -161,6 +161,66 @@ const DEMOS = [
 <style>.wv{margin:0;font:900 40px system-ui;color:var(--fg);display:flex}
 .wv span{animation:v 1.2s ease-in-out infinite}.wv span:nth-child(odd){color:var(--ac)}
 @keyframes v{50%{transform:translateY(-18px)}}</style>`},
+{title:'로고 리빌',tags:['로고'],code:`<div class=lg><i></i><span>BRAND</span></div>
+<style>.lg{display:flex;align-items:center;gap:14px}
+.lg i{width:46px;height:46px;border-radius:50%;background:var(--ac);animation:o 3.6s cubic-bezier(.2,.8,.2,1) infinite}
+.lg span{font:900 38px system-ui;color:var(--fg);animation:t 3.6s cubic-bezier(.2,.8,.2,1) infinite}
+@keyframes o{0%{transform:scale(0) rotate(-180deg)}25%,85%{transform:none}100%{transform:scale(0)}}
+@keyframes t{0%,15%{clip-path:inset(0 100% 0 0);transform:translateX(-20px)}40%,85%{clip-path:inset(0);transform:none}100%{clip-path:inset(0 0 0 100%)}}</style>`},
+{title:'로고 조립',tags:['로고','쉐이프'],code:`<div class=as><i></i><i></i><i></i><i></i></div>
+<style>.as{display:grid;grid-template-columns:repeat(2,48px);gap:6px}
+.as i{height:48px;background:var(--ac);border-radius:10px;animation:a 3s cubic-bezier(.2,.9,.3,1.2) infinite}
+.as i:nth-child(1){--x:-90px;--y:-70px}.as i:nth-child(2){--x:90px;--y:-70px;background:var(--fg)}
+.as i:nth-child(3){--x:-90px;--y:70px;background:var(--fg)}.as i:nth-child(4){--x:90px;--y:70px}
+@keyframes a{0%{transform:translate(var(--x),var(--y)) rotate(120deg) scale(.3);opacity:0}35%,80%{transform:none;opacity:1}100%{transform:translate(var(--x),var(--y)) scale(.3);opacity:0}}</style>`},
+{title:'와이프 전환',tags:['전환'],code:`<div class=wp><i></i><i></i><i></i><b>NEXT</b></div>
+<style>.wp{position:fixed;inset:0;display:flex;overflow:hidden}
+.wp b{position:absolute;inset:0;display:grid;place-items:center;font:900 54px system-ui;color:var(--fg);z-index:0}
+.wp i{flex:1;background:var(--ac);z-index:1;animation:w 2.8s cubic-bezier(.7,0,.3,1) infinite}
+.wp i:nth-child(2){background:var(--fg);animation-delay:.12s}.wp i:nth-child(3){animation-delay:.24s}
+@keyframes w{0%{transform:translateY(-101%)}30%,55%{transform:none}85%,100%{transform:translateY(101%)}}</style>`},
+{title:'원형 마스크 전환',tags:['전환'],code:`<div class=cm><b>A</b><b class=t>B</b></div>
+<style>.cm{position:fixed;inset:0}.cm b{position:absolute;inset:0;display:grid;place-items:center;font:900 90px system-ui;background:var(--bg);color:var(--fg)}
+.cm .t{background:var(--ac);color:var(--bg);animation:c 3s cubic-bezier(.7,0,.3,1) infinite alternate}
+@keyframes c{from{clip-path:circle(0% at 50% 50%)}to{clip-path:circle(75% at 50% 50%)}}</style>`},
+{title:'바 차트 성장',tags:['차트','데이터'],code:`<div class=bc><i style="--h:60%"></i><i style="--h:85%"></i><i style="--h:45%"></i><i style="--h:100%"></i><i style="--h:70%"></i></div>
+<style>.bc{display:flex;gap:12px;align-items:flex-end;height:120px;padding-bottom:4px;border-bottom:2px solid var(--fg)}
+.bc i{width:24px;height:var(--h);background:var(--ac);border-radius:6px 6px 0 0;transform-origin:bottom;animation:g 3s cubic-bezier(.2,.8,.2,1) infinite}
+.bc i:nth-child(2n){background:var(--fg)}
+.bc i:nth-child(2){animation-delay:.1s}.bc i:nth-child(3){animation-delay:.2s}.bc i:nth-child(4){animation-delay:.3s}.bc i:nth-child(5){animation-delay:.4s}
+@keyframes g{0%{transform:scaleY(0)}30%,85%{transform:none}100%{transform:scaleY(0)}}</style>`},
+{title:'도넛 차트',tags:['차트','데이터'],code:`<svg width=150 height=150 viewBox="0 0 100 100" fill=none stroke-width=14 transform="rotate(-90)">
+<circle cx=50 cy=50 r=38 stroke="var(--fg)" opacity=.2 /><circle class=d cx=50 cy=50 r=38 stroke="var(--ac)" stroke-linecap=round pathLength=100 /></svg>
+<style>.d{stroke-dasharray:0 100;animation:d 3s cubic-bezier(.3,.7,.3,1) infinite alternate}
+@keyframes d{to{stroke-dasharray:72 100}}</style>`},
+{title:'라인 차트',tags:['차트','데이터','SVG'],code:`<svg width=240 height=120 viewBox="0 0 240 120" fill=none>
+<path class=ar d="M0 100 L40 70 L80 85 L120 40 L160 55 L200 15 L240 25 V120 H0Z" fill="var(--ac)" stroke=none />
+<path class=ln d="M0 100 L40 70 L80 85 L120 40 L160 55 L200 15 L240 25" stroke="var(--ac)" stroke-width=3 stroke-linejoin=round pathLength=1 /></svg>
+<style>.ln{stroke-dasharray:1;animation:l 3.4s ease-in-out infinite}.ar{opacity:0;animation:f 3.4s ease-in-out infinite}
+@keyframes l{0%{stroke-dashoffset:1}50%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:-1}}
+@keyframes f{0%,30%{opacity:0}60%,85%{opacity:.25}100%{opacity:0}}</style>`},
+{title:'스크롤 연동 리빌',tags:['스크롤'],code:`<div class=sv><p>01</p><p>02</p><p>03</p><p>04</p><p>05</p><p>06</p><p>07</p></div>
+<style>.sv{width:70%;height:80vh;overflow:auto;scrollbar-width:none}
+.sv p{margin:0 0 18px;height:84px;display:grid;place-items:center;font:900 34px system-ui;background:var(--ac);color:var(--bg);border-radius:12px;animation:r linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
+.sv p:nth-child(2n){background:var(--fg)}
+@keyframes r{from{opacity:0;transform:translateY(60px) scale(.8)}to{opacity:1;transform:none}}</style>
+<script>const s=document.querySelector('.sv');setInterval(()=>{s.scrollTop=(Math.sin(Date.now()/1200)+1)/2*(s.scrollHeight-s.clientHeight)},16)<\/script>`},
+{title:'플로우필드 (캔버스)',tags:['캔버스','배경'],code:`<canvas></canvas>
+<script>const c=document.querySelector('canvas'),x=c.getContext('2d'),R=getComputedStyle(document.documentElement),ac=R.getPropertyValue('--ac'),bg=R.getPropertyValue('--bg');
+let w=c.width=innerWidth,h=c.height=innerHeight,t=0;const P=Array.from({length:200},()=>({x:Math.random()*w,y:Math.random()*h}));
+x.fillStyle=bg;x.fillRect(0,0,w,h);
+(function f(){x.globalAlpha=.06;x.fillStyle=bg;x.fillRect(0,0,w,h);x.globalAlpha=1;x.fillStyle=ac;t+=.004;
+P.forEach(p=>{const a=Math.sin(p.x*.01+t)*Math.cos(p.y*.01-t)*6.28;p.x+=Math.cos(a)*1.5;p.y+=Math.sin(a)*1.5;
+if(p.x<0||p.x>w||p.y<0||p.y>h){p.x=Math.random()*w;p.y=Math.random()*h}x.fillRect(p.x,p.y,2,2)});requestAnimationFrame(f)})()<\/script>
+<style>canvas{position:fixed;inset:0}</style>`},
+{title:'네트워크 파티클 (캔버스)',tags:['캔버스','배경'],code:`<canvas></canvas>
+<script>const c=document.querySelector('canvas'),x=c.getContext('2d'),R=getComputedStyle(document.documentElement),ac=R.getPropertyValue('--ac').trim(),fg=R.getPropertyValue('--fg').trim();
+let w=c.width=innerWidth,h=c.height=innerHeight;const N=Array.from({length:45},()=>({x:Math.random()*w,y:Math.random()*h,vx:Math.random()-.5,vy:Math.random()-.5}));
+(function f(){x.clearRect(0,0,w,h);N.forEach((p,i)=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;
+x.fillStyle=ac;x.beginPath();x.arc(p.x,p.y,2.5,0,6.28);x.fill();
+for(let j=i+1;j<N.length;j++){const q=N[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<90){x.globalAlpha=1-d/90;x.strokeStyle=fg;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke();x.globalAlpha=1}}});
+requestAnimationFrame(f)})()<\/script>
+<style>canvas{position:fixed;inset:0}</style>`},
 ];
 
 const $=s=>document.querySelector(s);
