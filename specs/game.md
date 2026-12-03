@@ -1,5 +1,6 @@
 # 모션 레퍼런스: NEON RUNNER 게임 트레일러
-- 분류: 게임 · 톤: 다크 · 1920×1080 · 30fps · 8초 · 무음 · 모든 브랜드는 가상(실제 상표 아님)
+- 분류: 홍보 › 게임 · 톤: 다크 · 1920×1080 · 30fps · 8초 · 모든 브랜드는 가상(실제 상표 아님)
+- 배경음: 120BPM · 신스웨이브 · F#단조 (오리지널 합성, 샘플 없음)
 - 영상(mp4): https://psy88620.github.io/motion-refs/videos/game.mp4
 - 전체 스펙+코드: https://psy88620.github.io/motion-refs/specs/game.md
 - 갤러리: https://psy88620.github.io/motion-refs/
@@ -31,6 +32,12 @@
 - 엔딩 오버레이 .82 알파로 딤 처리
 - shadowBlur 20~40로 네온 발광
 
+## 쓰인 부분 모션 (따로 떼어 쓸 수 있는 코드)
+- [글리치 텍스트](https://psy88620.github.io/motion-refs/specs/d10.md)
+- [패럴랙스 도시 스크롤](https://psy88620.github.io/motion-refs/specs/d31.md)
+- [포물선 점프 + 회전](https://psy88620.github.io/motion-refs/specs/d32.md)
+- [콤보 팝업 텍스트](https://psy88620.github.io/motion-refs/specs/d33.md)
+
 ## AI에게 이렇게 맡기세요
 > 위 레퍼런스의 **구성·타이밍·이징·컬러 규칙**을 참고해서, 내 [제품/서비스/내용]에 맞는 모션 영상(또는 웹 모션)을 새로 만들어줘. 글자·색·로고는 내 것으로 바꾸고, 영상을 그대로 복제하지는 마.
 
@@ -55,7 +62,7 @@ function tx(s,x,y,sz,col,o={}){g.save();g.globalAlpha*=o.al??1;g.font=F(o.w||800
   g.translate(x,y);if(o.rot)g.rotate(o.rot);if(o.sc)g.scale(o.sc,o.sc);
   if(o.stroke){g.strokeStyle=o.stroke;g.lineWidth=o.lw||4;g.strokeText(s,0,0)}
   if(!o.nofill)g.fillText(s,0,0);g.restore()}
-function rv(s,x,y,sz,col,p,o={}){if(p<=0)return;g.save();g.font=F(o.w||800,sz);
+function rv(s,x,y,sz,col,p,o={}){if(p<=0)return;g.save();g.font=F(o.w||800,sz);if(o.ls)g.letterSpacing=o.ls+'px';
   const m=g.measureText(s).width,a=o.a||'left',l=a=='center'?x-m/2:a=='right'?x-m:x;
   g.beginPath();g.rect(l-30,y-sz*.7,m+60,sz*1.4);g.clip();tx(s,x,y+(1-eo(p))*sz*1.1,sz,col,o);g.restore()}
 function rr(x,y,w,h,r,fill,stroke,lw=2){g.beginPath();g.roundRect(x,y,w,h,r);

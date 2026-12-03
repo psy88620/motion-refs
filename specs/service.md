@@ -1,5 +1,6 @@
 # 모션 레퍼런스: LINKO 실시간 배달 추적
-- 분류: 서비스 · 톤: 다크 · 1920×1080 · 30fps · 8초 · 무음 · 모든 브랜드는 가상(실제 상표 아님)
+- 분류: 소개·설명 › 서비스 · 톤: 다크 · 1920×1080 · 30fps · 8초 · 모든 브랜드는 가상(실제 상표 아님)
+- 배경음: 120BPM · 테크 하우스 · E단조 (오리지널 합성, 샘플 없음)
 - 영상(mp4): https://psy88620.github.io/motion-refs/videos/service.mp4
 - 전체 스펙+코드: https://psy88620.github.io/motion-refs/specs/service.md
 - 갤러리: https://psy88620.github.io/motion-refs/
@@ -29,6 +30,11 @@
 - 민트 shadowBlur 24로 경로 발광
 - 패널 슬라이드 0.7s easeOutCubic
 
+## 쓰인 부분 모션 (따로 떼어 쓸 수 있는 코드)
+- [라인 드로잉](https://psy88620.github.io/motion-refs/specs/d05.md)
+- [펄스 링](https://psy88620.github.io/motion-refs/specs/d07.md)
+- [경로 그리기 + 이동 점](https://psy88620.github.io/motion-refs/specs/d30.md)
+
 ## AI에게 이렇게 맡기세요
 > 위 레퍼런스의 **구성·타이밍·이징·컬러 규칙**을 참고해서, 내 [제품/서비스/내용]에 맞는 모션 영상(또는 웹 모션)을 새로 만들어줘. 글자·색·로고는 내 것으로 바꾸고, 영상을 그대로 복제하지는 마.
 
@@ -53,7 +59,7 @@ function tx(s,x,y,sz,col,o={}){g.save();g.globalAlpha*=o.al??1;g.font=F(o.w||800
   g.translate(x,y);if(o.rot)g.rotate(o.rot);if(o.sc)g.scale(o.sc,o.sc);
   if(o.stroke){g.strokeStyle=o.stroke;g.lineWidth=o.lw||4;g.strokeText(s,0,0)}
   if(!o.nofill)g.fillText(s,0,0);g.restore()}
-function rv(s,x,y,sz,col,p,o={}){if(p<=0)return;g.save();g.font=F(o.w||800,sz);
+function rv(s,x,y,sz,col,p,o={}){if(p<=0)return;g.save();g.font=F(o.w||800,sz);if(o.ls)g.letterSpacing=o.ls+'px';
   const m=g.measureText(s).width,a=o.a||'left',l=a=='center'?x-m/2:a=='right'?x-m:x;
   g.beginPath();g.rect(l-30,y-sz*.7,m+60,sz*1.4);g.clip();tx(s,x,y+(1-eo(p))*sz*1.1,sz,col,o);g.restore()}
 function rr(x,y,w,h,r,fill,stroke,lw=2){g.beginPath();g.roundRect(x,y,w,h,r);

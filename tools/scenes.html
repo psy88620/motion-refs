@@ -18,7 +18,7 @@ function tx(s,x,y,sz,col,o={}){g.save();g.globalAlpha*=o.al??1;g.font=F(o.w||800
   g.translate(x,y);if(o.rot)g.rotate(o.rot);if(o.sc)g.scale(o.sc,o.sc);
   if(o.stroke){g.strokeStyle=o.stroke;g.lineWidth=o.lw||4;g.strokeText(s,0,0)}
   if(!o.nofill)g.fillText(s,0,0);g.restore()}
-function rv(s,x,y,sz,col,p,o={}){if(p<=0)return;g.save();g.font=F(o.w||800,sz);
+function rv(s,x,y,sz,col,p,o={}){if(p<=0)return;g.save();g.font=F(o.w||800,sz);if(o.ls)g.letterSpacing=o.ls+'px';
   const m=g.measureText(s).width,a=o.a||'left',l=a=='center'?x-m/2:a=='right'?x-m:x;
   g.beginPath();g.rect(l-30,y-sz*.7,m+60,sz*1.4);g.clip();tx(s,x,y+(1-eo(p))*sz*1.1,sz,col,o);g.restore()}
 function rr(x,y,w,h,r,fill,stroke,lw=2){g.beginPath();g.roundRect(x,y,w,h,r);
@@ -225,6 +225,129 @@ S.news=t=>{
   g.save();g.beginPath();g.rect(270,980,1430,100);g.clip();g.font=F(700,36);const m=g.measureText(tk).width;
   for(let k=0;k<3;k++)tx(tk,270-((t*160)%m)+k*m,1030,36,'#cfd8ee',{w:700});g.restore();
   circ(120,1030,12,Math.floor(t*2)%2?rd:'#7a1c26');tx('LIVE',150,1030,30,'#fff',{w:900});tx('09:41',1800,1030,32,'#8fb0ff',{a:'right',w:700});
+};
+
+/* ───── 9. 발표 · 오프닝 타이틀 (다크) ───── */
+S.deck_open=t=>{
+  const bl='#6c8cff',gd='#ffd166';bg('#0b1020');
+  const gr=g.createRadialGradient(1500,420,0,1500,420,900);gr.addColorStop(0,'rgba(108,140,255,.35)');gr.addColorStop(1,'rgba(108,140,255,0)');g.fillStyle=gr;g.fillRect(0,0,W,H);
+  for(let k=0;k<5;k++){const p=eo(P(t,.1+k*.12,1.3)),r0=t*.25*(k%2?-1:1),R=130+k*95;g.strokeStyle=`rgba(108,140,255,${.55-k*.09})`;g.lineWidth=2+(k==0)*2;
+    g.beginPath();g.arc(1500,540,R,r0,r0+6.283*p);g.stroke();if(p>.99)circ(1500+R*Math.cos(r0),540+R*Math.sin(r0),7,k%2?gd:bl)}
+  g.fillStyle=gd;g.fillRect(140,250,150*eo(P(t,.2,.6)),6);
+  tx('BUSINESS STRATEGY 2027',140,300,30,bl,{ls:10,w:700,al:P(t,.4,.5)});
+  rv('2027 사업 전략',140,470,150,'#fff',P(t,.6,.8),{w:900});rv('킥오프 미팅',140,640,150,bl,P(t,.85,.8),{w:900});
+  const c=eb(P(t,2.2,.6));if(c>0){g.save();g.translate(140,790);g.scale(c,c);g.globalAlpha=cl(c);rr(0,-36,640,72,36,'rgba(255,255,255,.08)','rgba(255,255,255,.2)',2);circ(36,0,14,gd);
+    tx('2027. 01. 15  ·  전략기획팀 발표',70,2,30,'#dfe6ff',{w:600});g.restore()}
+  rr(0,1066,W*P(t,0,8),14,0,bl);
+};
+
+/* ───── 10. 발표 · 아젠다 (밝은 톤) ───── */
+S.deck_agenda=t=>{
+  const ink='#151a2d',ac='#3d5afe';bg('#f5f6fa');
+  rv('오늘의',140,260,130,ink,P(t,.1,.7),{w:900});rv('안건',140,400,130,ac,P(t,.3,.7),{w:900});
+  tx('AGENDA · 40분',144,520,34,'#7b8199',{ls:8,w:700,al:P(t,.8,.5)});
+  const it=[['01','시장 환경 분석','2026 결산과 시장 변화'],['02','핵심 전략 3가지','우선순위와 실행 방향'],['03','분기별 로드맵','일정 · 담당 · 목표'],['04','질의응답','자유 토론']];
+  const a=Math.floor(cl((t-3)/1,0,3.99+ (t>=7?0:0)));const act=t>=3?Math.min(3,Math.floor(t-3)):-1;
+  it.forEach((r,i)=>{const q=eo(P(t,.8+i*.25,.6));if(q<=0)return;const y=170+i*205,on=i===act;
+    g.save();g.globalAlpha=q;g.translate((1-q)*200,0);
+    if(on){const h=eo(P(t,3+i,.35));rr(780,y,1000,170,28,ac);g.globalAlpha=q*h}else rr(780,y,1000,170,28,'#fff','rgba(21,26,45,.08)',2);
+    g.globalAlpha=q;if(on)g.globalAlpha=q*eo(P(t,3+i,.35))+0;
+    g.restore();
+    g.save();g.globalAlpha=q;g.translate((1-q)*200,0);const col=on&&P(t,3+i,.35)>.4;
+    tx(r[0],830,y+85,64,col?'#fff':ac,{w:900});tx(r[1],960,y+66,56,col?'#fff':ink,{w:900});tx(r[2],962,y+120,28,col?'rgba(255,255,255,.8)':'#7b8199',{w:600});g.restore()});
+};
+
+/* ───── 11. 발표 · 챕터 구분 (컬러 풀블리드) ───── */
+S.deck_chapter=t=>{
+  const cr='#fff3e6';bg('#1b1b2b');tx('02',1780,540,640,'rgba(255,93,58,.35)',{a:'right',w:900,nofill:true,stroke:'#ff5d3a',lw:4});
+  const w=eio(P(t,.5,.8));g.save();g.beginPath();g.rect(W*(1-w),0,W*w,H);g.clip();bg('#ff5d3a');
+  tx('02',1780,540,640,'rgba(255,243,230,.22)',{a:'right',w:900});
+  rv('시장 분석',140,520,170,cr,P(t,1.4,.8),{w:900});rv('Market Analysis',146,690,52,'#1b1b2b',P(t,1.9,.7),{w:700,ls:10});
+  g.fillStyle=cr;g.fillRect(146,745,520*eo(P(t,2.2,.8)),8);g.restore();
+  let dx=140;for(let k=0;k<5;k++){const on=k===1,q=eb(P(t,2.6+k*.1,.4));if(q>0){g.save();g.globalAlpha=cl(q);
+    if(on)rr(dx,950,70*q,20,10,cr);else circ(dx+10,960,10*q,cr);g.restore()}dx+=on?96:46}
+  tx('02 / 05',1780,962,34,cr,{a:'right',w:800,ls:6,al:P(t,2.8,.5)});
+};
+
+/* ───── 12. 발표 · KPI 숫자 강조 (다크) ───── */
+S.deck_kpi=t=>{
+  const tl='#2de2c6';bg('#0e1117');rv('2026 핵심 성과',140,180,96,'#fff',P(t,.1,.8),{w:900});tx('KEY PERFORMANCE INDICATORS',144,265,28,tl,{ls:8,w:700,al:P(t,.5,.5)});
+  [['매출',128,'억원',24],['신규 고객',12480,'명',18],['재구매율',68,'%',9],['NPS',72,'점',12]].forEach(([n,v,u,d],i)=>{
+    const q=eb(P(t,.9+i*.25,.7));if(q<=0)return;const x=140+i*440,y=360;g.save();g.globalAlpha=cl(q);g.translate(0,(1-q)*120);
+    rr(x,y,400,560,28,'#151b26','rgba(255,255,255,.08)',2);tx(n,x+36,y+70,36,'#9aa7bd',{w:700});
+    const c=eo(P(t,1.2+i*.25,1.6));tx(money(v*c),x+36,y+190,i==1?96:120,'#fff',{w:900});tx(u,x+36,y+280,36,tl,{w:800});
+    const ch=eb(P(t,2.6+i*.25,.5));g.save();g.translate(x+36,y+350);g.scale(ch,ch);rr(0,-26,170,52,26,'rgba(45,226,198,.15)');tx('▲ '+d+'%',85,2,28,tl,{a:'center',w:800});g.restore();
+    const sp=P(t,2.4+i*.25,1.4);g.strokeStyle=tl;g.lineWidth=5;g.lineJoin='round';g.beginPath();
+    for(let k=0;k<=12;k++){const pp=k/12;if(pp>sp)break;const xx=x+36+pp*328,yy=y+500-(pp*70+rnd(i*20+k)*28);k?g.lineTo(xx,yy):g.moveTo(xx,yy)}g.stroke();g.restore()});
+};
+
+/* ───── 13. 발표 · 성장 차트 (밝은 톤) ───── */
+S.deck_chart=t=>{
+  const ink='#171b2e',bl='#3d5afe',or='#ff7a45';bg('#fbfbfd');rv('분기별 매출 성장',140,170,96,ink,P(t,.1,.8),{w:900});tx('단위: 억원 · 2025 Q1 – 2026 Q2',144,255,28,'#7b8199',{w:600,al:P(t,.5,.5)});
+  const X0=200,X1=1760,Y0=900,YH=500,V=[42,51,58,66,80,102],L=["'25 Q1","'25 Q2","'25 Q3","'25 Q4","'26 Q1","'26 Q2"];
+  [0,25,50,75,100].forEach((v,k)=>{const y=Y0-v/110*YH;g.strokeStyle='rgba(23,27,46,.08)';g.lineWidth=2;g.beginPath();g.moveTo(X0,y);g.lineTo(X1,y);g.stroke();tx(String(v),X0-24,y,24,'#9aa1b8',{a:'right',w:600,al:P(t,.6,.5)})});
+  V.forEach((v,i)=>{const p=eb(P(t,1+i*.2,.8)),bw=150,x=X0+60+i*(bw+90),h=v/110*YH*Math.max(0,p),last=i===5;
+    rr(x,Y0-h,bw,h,14,last?or:bl);tx(L[i],x+bw/2,Y0+44,26,'#7b8199',{a:'center',w:700});tx(String(v),x+bw/2,Y0-h-30,38,ink,{a:'center',w:900,al:P(t,1.6+i*.2,.4)})});
+  const lp=P(t,2.4,1.8);g.strokeStyle=ink;g.lineWidth=5;g.lineCap='round';g.lineJoin='round';g.beginPath();
+  V.forEach((v,i)=>{if(i/5>lp)return;const x=X0+60+i*240+75,y=Y0-v/110*YH-90;i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke();
+  const c=eb(P(t,5,.6));if(c>0){g.save();g.translate(1480,300);g.scale(c,c);g.shadowColor='rgba(0,0,0,.2)';g.shadowBlur=30;g.shadowOffsetY=10;rr(-230,-80,460,160,28,or);g.shadowBlur=0;
+    tx('+42%',0,-20,84,'#fff',{a:'center',w:900});tx('전년 대비 · 역대 최고 분기',0,46,28,'rgba(255,255,255,.92)',{a:'center',w:700});g.restore()}
+};
+
+/* ───── 14. 발표 · 로드맵 타임라인 (다크) ───── */
+S.deck_roadmap=t=>{
+  const pu='#a78bfa',mt='#34e0a1';bg('#140d2b');rv('2027 로드맵',140,170,96,'#fff',P(t,.1,.8),{w:900});
+  const N=[['Q1','기획 · 설계','요구사항 확정'],['Q2','베타 출시','핵심 고객 100곳'],['Q3','정식 출시','전국 확대'],['Q4','해외 진출','동남아 2개국'],['2028','확장 단계','신규 사업 검토']];
+  const X0=280,X1=1640,Y=600,pr=eio(P(t,1,5));g.strokeStyle='rgba(255,255,255,.14)';g.lineWidth=8;g.lineCap='round';g.beginPath();g.moveTo(X0,Y);g.lineTo(X1,Y);g.stroke();
+  g.strokeStyle=mt;g.shadowColor=mt;g.shadowBlur=18;g.beginPath();g.moveTo(X0,Y);g.lineTo(X0+(X1-X0)*pr,Y);g.stroke();g.shadowBlur=0;
+  N.forEach((n,i)=>{const x=X0+i*(X1-X0)/4,on=pr>=i/4-.001&&t>1+i*1.25-.1,q=eb(P(t,1+i*1.25,.6)),up=i%2==0;
+    circ(x,Y,on?22:16,on?mt:'#2a2050',on?'#fff':null,4);if(q<=0)return;g.save();g.globalAlpha=cl(q);g.translate(0,(up?-1:1)*(1-q)*60);
+    const cy=up?Y-230:Y+110;rr(x-180,cy,360,160,24,'rgba(255,255,255,.06)',on?mt:'rgba(255,255,255,.14)',3);
+    tx(n[0],x-150,cy+38,28,pu,{w:900,ls:4});tx(n[1],x-150,cy+88,48,'#fff',{w:900});tx(n[2],x-150,cy+132,26,'#b7aee0',{w:600});
+    g.strokeStyle='rgba(255,255,255,.2)';g.lineWidth=3;g.beginPath();g.moveTo(x,Y+(up?-26:26));g.lineTo(x,up?cy+160:cy);g.stroke();g.restore()});
+};
+
+/* ───── 15. 발표 · 전후 비교 (밝은 톤) ───── */
+S.deck_compare=t=>{
+  const ink='#171b2e',bl='#3d5afe';bg('#f1f3f9');rv('보고서 작성 시간',140,140,76,ink,P(t,.1,.7),{w:900});
+  const l=eo(P(t,.5,.7));g.save();g.translate((1-l)*-200,0);g.globalAlpha=l;rr(140,230,820,720,36,'#fff','rgba(23,27,46,.08)',2);
+  tx('BEFORE · 기존 방식',190,300,32,'#9aa1b8',{w:800,ls:3});tx('72',190,500,260,'#b9bfd1',{w:900});tx('시간',560,560,64,'#b9bfd1',{w:800});
+  ['자료를 수동으로 취합','부서마다 다른 양식','매번 처음부터 다시 작성'].forEach((s,i)=>{const q=eo(P(t,1.3+i*.25,.5));g.globalAlpha=l*q;circ(200,690+i*80,10,'#c9ceda');tx(s,230,690+i*80,36,'#7b8199',{w:600})});g.restore();
+  const r=eo(P(t,1.2,.7));g.save();g.translate((1-r)*200,0);g.globalAlpha=r;rr(1000,230,780,720,36,bl);
+  tx('AFTER · 새 방식',1050,300,32,'rgba(255,255,255,.75)',{w:800,ls:3});tx(String(Math.round(lerp(72,4,eio(P(t,3,2.2))))),1050,500,260,'#fff',{w:900});tx('시간',1050+(String(Math.round(lerp(72,4,eio(P(t,3,2.2))))).length>1?340:190),560,64,'rgba(255,255,255,.85)',{w:800});
+  ['데이터 자동 연동','통일된 템플릿','클릭 한 번으로 생성'].forEach((s,i)=>{const q=eo(P(t,2+i*.25,.5));g.globalAlpha=r*q;circ(1060,690+i*80,10,'#fff');tx(s,1090,690+i*80,36,'#fff',{w:700})});g.restore();
+  const b=eb(P(t,5.4,.6));if(b>0){g.save();g.translate(980,590);g.scale(b,b);g.shadowColor='rgba(0,0,0,.25)';g.shadowBlur=30;circ(0,0,92,'#ff7a45');g.shadowBlur=0;tx('-94%',0,4,52,'#fff',{a:'center',w:900});g.restore()}
+};
+
+/* ───── 16. 발표 · 인용구 (다크 웜) ───── */
+S.deck_quote=t=>{
+  const cr='#f4e9d8',cl2='#ff8a5b';bg('#17120f');
+  for(let i=0;i<26;i++){const x=rnd(i)*W,y=(H+40-((t*(20+rnd(i+3)*40)+rnd(i+7)*H)%(H+80))),r=2+rnd(i+5)*5;g.globalAlpha=.15+.25*rnd(i+9);circ(x,y,r,cl2);g.globalAlpha=1}
+  tx('“',150,330,640,'rgba(255,138,91,.28)',{w:900,al:eo(P(t,.1,.8))});
+  rv('좋은 발표는 정보가 아니라',260,470,92,cr,P(t,.8,.8),{w:800});rv('이야기를 남긴다.',260,600,92,cl2,P(t,1.3,.8),{w:900});
+  g.fillStyle=cr;g.globalAlpha=.5;g.fillRect(264,720,200*eo(P(t,2.6,.7)),4);g.globalAlpha=1;
+  tx('김서연',264,790,44,cr,{w:800,al:P(t,3.2,.6)});tx('디자인 디렉터 · 스토리텔링 워크숍',264,840,28,'#b9a995',{w:600,al:P(t,3.5,.6)});
+};
+
+/* ───── 17. 발표 · 팀 소개 (밝은 톤) ───── */
+S.deck_team=t=>{
+  const ink='#1d2033';bg('#f6f2ec');rv('프로젝트 팀',140,170,96,ink,P(t,.1,.8),{w:900});tx('함께 만드는 사람들',144,255,30,'#8a8576',{w:600,al:P(t,.5,.5)});
+  [['김하늘','PM','일정과 우선순위를 책임져요','#ff7a45'],['이도윤','디자인','사용 경험을 설계해요','#3d5afe'],['박서준','개발','안정적으로 구현해요','#12b886'],['최유나','마케팅','고객에게 알려요','#a855f7']].forEach(([n,r,d,col],i)=>{
+    const q=eb(P(t,.9+i*.25,.7));if(q<=0)return;const act=t>=3.2&&Math.floor((t-3.2)/1)%4===i&&t<7.2,x=140+i*440,y=340-(act?18:0)+(1-q)*140;
+    g.save();g.globalAlpha=cl(q);g.shadowColor='rgba(40,30,10,.14)';g.shadowBlur=36;g.shadowOffsetY=14;rr(x,y,400,580,32,'#fff');g.shadowColor='transparent';if(act)rr(x,y,400,580,32,null,col,6);
+    circ(x+200,y+170,95*(act?1.06:1),col);tx(n[0],x+200,y+176,84,'#fff',{a:'center',w:900});tx(n,x+200,y+340,56,ink,{a:'center',w:900});
+    rr(x+130,y+385,140,48,24,col+'22');tx(r,x+200,y+410,28,col,{a:'center',w:800});tx(d,x+200,y+490,24,'#7a7566',{a:'center',w:600});g.restore()});
+};
+
+/* ───── 18. 발표 · 감사 / Q&A (다크 그라디언트) ───── */
+S.deck_thanks=t=>{
+  const gr=g.createLinearGradient(0,0,W,H);gr.addColorStop(0,'#1b1040');gr.addColorStop(1,'#0e2a5c');g.fillStyle=gr;g.fillRect(0,0,W,H);
+  const cs=['#ffd166','#ff6b9d','#6c8cff','#2de2c6','#fff'];
+  for(let i=0;i<110;i++){const u=t-.2;if(u<0)break;const x=960+(rnd(i)-.5)*1900*u*.9,y=820+(-(700+rnd(i+1)*1000))*u+1300*u*u*.5;
+    g.save();g.globalAlpha=cl(1.2-u/3.2);g.translate(x,y);g.rotate(u*(rnd(i+2)*10-5));g.fillStyle=cs[i%5];g.fillRect(-8,-4,16,8);g.restore()}
+  rv('감사합니다',960,470,230,'#fff',P(t,.5,.9),{a:'center',w:900});tx('THANK YOU',960,640,40,'#9fb4ff',{a:'center',ls:20,w:700,al:P(t,1.4,.6)});
+  const q=eb(P(t,2.2,.7));if(q>0){g.save();g.translate(960,790);g.scale(q,q);g.rotate(Math.sin(t*3)*.02);rr(-170,-60,340,120,60,'#ffd166');g.beginPath();g.moveTo(-30,56);g.lineTo(-60,100);g.lineTo(10,58);g.fillStyle='#ffd166';g.fill();tx('Q & A',0,4,64,'#1b1040',{a:'center',w:900});g.restore()}
+  tx('hello@company.example  ·  02-0000-0000',960,960,32,'#cfd8ff',{a:'center',w:600,al:P(t,3.2,.6)});
 };
 
 window.DUR=DUR;window.SCENES=Object.keys(S);
