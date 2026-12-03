@@ -1,5 +1,5 @@
 """scenes.html의 장면을 mp4로 렌더링 (1920x1080 30p).
-사용: python tools/render.py            -> 8편 전부 videos/에 저장
+사용: python tools/render.py            -> 전부 videos/에 저장
       python tools/render.py game ad    -> 일부만
       python tools/render.py --still game 1.0 3.5 -> 프레임 PNG 확인용(이 폴더 stills/)
 """
@@ -13,7 +13,8 @@ args = sys.argv[1:]
 still = args and args[0] == "--still"
 
 with sync_playwright() as p:
-    b = p.chromium.launch(channel="msedge")
+    try: b = p.chromium.launch(channel="msedge")
+    except Exception: b = p.chromium.launch(channel="chrome")  # Edge가 없으면 Chrome
     pg = b.new_page(viewport={"width": 1920, "height": 1080})
     pg.goto((root / "scenes.html").as_uri())
     names = pg.evaluate("SCENES")

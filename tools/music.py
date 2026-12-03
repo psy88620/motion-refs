@@ -65,6 +65,8 @@ CFG = {
  'app': ('upbeat', 57, [(0, 'M'), (5, 'M'), (9, 'm'), (7, 'M')]), 'news': ('news', 48, [(0, 'm'), (0, 'm'), (-4, 'M'), (-5, 'M')]),
  'deck_open': ('cine', 50, MIN), 'deck_agenda': ('corp', 60, MAJ), 'deck_chapter': ('cine', 55, MIN), 'deck_kpi': ('tech', 57, MIN),
  'deck_chart': ('upbeat', 62, MAJ2), 'deck_roadmap': ('tech', 59, MAJ), 'deck_compare': ('pop', 53, MAJ),
+ 'logo_reveal': ('cine', 52, MIN), 'kinetic_type': ('pop', 57, MAJ), 'info_timeline': ('corp', 53, MAJ2),
+ 'ba_slider': ('upbeat', 62, MAJ), 'countdown': ('synth', 48, MIN), 'lathe_process': ('tech', 50, MIN),
  'deck_quote': ('amb', 55, [(0, 'm7'), (-4, 'M7'), (3, 'M7'), (-2, 'M')]), 'deck_team': ('warm', 60, MAJ), 'deck_thanks': ('upbeat', 55, MAJ),
 }
 

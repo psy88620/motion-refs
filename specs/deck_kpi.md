@@ -42,7 +42,7 @@
 
 ### 공통 도구
 ```js
-// 코드로 그리는 모션 영상 8편 — renderFrame(name, t)로 한 프레임씩 그린다. 전부 가상 브랜드.
+// 코드로 그리는 모션 영상 24편 — renderFrame(name, t)로 한 프레임씩 그린다. 전부 가상 브랜드.
 const c=document.getElementById('c'),g=c.getContext('2d'),W=1920,H=1080;
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 const P=(t,a,d)=>cl((t-a)/d);

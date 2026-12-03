@@ -108,7 +108,43 @@ const VIDEOS = [
  use:'발표 마무리, 감사 인사, 질의응답 안내',
  palette:['#1b1040→#0e2a5c 배경 그라디언트','#ffd166 말풍선','#ffffff 제목','#9fb4ff 서브'],
  timeline:['0.2s 컨페티 110개가 아래에서 터져 올라가 중력으로 떨어짐','0.5s "감사합니다" 리빌, 1.4s THANK YOU','2.2s Q&A 말풍선 팝(살짝 흔들림)','3.2s 연락처(예시 주소)'],
- motion:['컨페티: 초기 속도 700–1700, 중력 1300, 회전 랜덤','말풍선 easeOutBack 0.7s']}
+ motion:['컨페티: 초기 속도 700–1700, 중력 1300, 회전 랜덤','말풍선 easeOutBack 0.7s']},
+{id:'logo_reveal',file:'videos/logo_reveal.mp4',title:'HEXA labs 로고 리빌',cat:'홍보',sub:'로고',tone:'다크',tags:['로고','다크','조립','글로우'],music:'120BPM · 시네마틱 패드 · E단조',
+ summary:'흩어진 삼각형 6조각이 날아와 육각형 로고로 조립되고, 버스트·라인 드로잉·빛 스윕을 거쳐 워드마크가 한 글자씩 올라오는 로고 인트로.',
+ use:'유튜브·영상 인트로, 브랜드 오프닝, 행사 타이틀, 동아리·팀 로고 소개',
+ palette:['#07080d 배경','#7cf5ff 시안(강조·글로우)','#9b7bff 보라(그라디언트 끝)','#ffffff 워드마크'],
+ timeline:['0.2–1.9s 삼각형 6조각이 화면 밖 무작위 위치에서 회전하며 날아와 육각형으로 조립(0.12s 간격)','1.35s 조립 순간 링 + 입자 28개 버스트','1.9–2.7s 안쪽 육각형 라인 드로잉, 2.4s "H" 팝','2.8s~ 워드마크 9글자가 0.07s 간격으로 마스크 아래에서 상승','3.9s 밑줄 확장, 4.2s 태그라인 리빌','5.2–6.1s 로고 위로 사선 빛 스윕','6.6–8s 전체가 4% 천천히 확대(홀드)'],
+ motion:['조각 비행 easeOutCubic 1.1s, 회전 최대 ±3.5rad','버스트: 반지름 +420, 투명도 1→0, 0.7s','라인 드로잉 setLineDash로 길이 0→100%','워드마크 stagger 0.07s, 굵기 대비(900 / 300)']},
+{id:'kinetic_type',file:'videos/kinetic_type.mp4',title:'숏폼 훅 키네틱 타이포',cat:'홍보',sub:'타이포',tone:'컬러',tags:['타이포','컬러','비트 컷','숏폼'],music:'120BPM · 통통 튀는 팝 · A장조',
+ summary:'0.5초 박자마다 단어 하나가 배경색과 함께 바뀌며 꽂히는 키네틱 타이포. 원형 마스크로 넘어가 "상식 3가지" 제목과 칩 3개로 마무리.',
+ use:'숏폼·릴스 첫 3초 훅, 광고 카피 강조, 수업 시작 주의 집중, 이벤트 예고',
+ palette:['#ffe14d 노랑','#111111 검정','#ff5a5f 코랄','#3d5afe 블루','#ffffff 글자'],
+ timeline:['0.2–3.7s 단어 7개(이거·모르면·손해!·진짜로.·딱·3가지만·기억하세요)가 0.5초 박자마다 교체 — 배경·글자색 반전','각 단어: 2.4배→1배 슬램 + 0.12s 화면 흔들림 + 퍼지는 링','3.7–4.15s 원형 마스크가 중앙에서 펼쳐지며 검정 장면으로 전환','3.9 / 4.15s "반드시 알아야 할" / "상식 3가지" 리빌, 4.6s 코랄 하이라이트 바가 뒤에서 채워짐','5.4s~ 칩 3개(돈·건강·안전) 0.25s 간격 팝','6.8s~ "끝까지 보세요 ↓" 깜빡임'],
+ motion:['슬램 easeOutBack 0.35s, 기울기 ±0.06rad 교차','배경 사선 스트라이프 240px/s 흐름(투명도 .08)','원형 마스크 easeInOutCubic 0.45s','하이라이트 바 easeInOutCubic 0.5s']},
+{id:'info_timeline',file:'videos/info_timeline.mp4',title:'정보 혁명 타임라인',cat:'소개·설명',sub:'인포그래픽',tone:'밝은',tags:['인포그래픽','밝은','타임라인','역사'],music:'120BPM · 밝은 코퍼레이트 · F장조',
+ summary:'종이 질감 위 가로 타임라인을 카메라가 한 칸씩 이동하며 1450년 인쇄기부터 2022년 생성형 AI까지 6개 사건을 짚는다. 오른쪽 위 연도가 함께 올라간다.',
+ use:'역사·발전 과정 설명, 상식 콘텐츠, 회사 연혁, 수업 단원 도입',
+ palette:['#f4efe4 배경(종이)','#22201b 글자','#e8553d 강조(주황빨강)','#ffffff 활성 카드'],
+ timeline:['0.1 / 0.35s 제목·부제 리빌, 0.5s 큰 연도 숫자 페이드인','0.6–1.5s 축 선이 그려지고 노드 카드들이 오버슈트로 등장','1.3–6.2s 카메라가 1.05초마다 한 칸(560px)씩 이동 — 이동 0.7s, 멈춤 0.35s','이동하는 동안 연도 숫자가 다음 사건 연도까지 카운트','중앙에 온 노드만 확대(1.08배)·주황 테두리, 나머지는 흐리게','하단 진행바 1.3–6.9s 채움'],
+ motion:['카메라 이동 easeInOutCubic 0.7s (구간별 정지)','카드 위·아래 교차 배치, 연결선 3px','활성 판정: 화면 중앙 ±150px','배경 종이 노이즈(점 300개, 투명도 .035)']},
+{id:'ba_slider',file:'videos/ba_slider.mp4',title:'작업대 정리 비포·애프터',cat:'소개·설명',sub:'비포·애프터',tone:'밝은',tags:['비교','밝은','슬라이더','정리'],music:'120BPM · 밝은 팝 · D장조',
+ summary:'한 화면을 세로 핸들로 나눠 왼쪽은 어질러진 작업대, 오른쪽은 타공판에 정리된 공구를 보여준다. 핸들이 좌우로 쓸고 지나간 뒤 "찾는 시간 300초→30초" 칩이 뜬다.',
+ use:'개선 전후 비교, 정리정돈·5S 교육, 리모델링·보정 전후, 서비스 도입 효과',
+ palette:['#d9d2c5 BEFORE 배경(바랜 베이지)','#eef3f8 AFTER 배경(타공판)','#1b2233 글자·핸들 버튼','#2f6bff AFTER 라벨','#ffd166 숫자 강조'],
+ timeline:['0.1s 상단 제목 바, 0.4s BEFORE / AFTER 라벨','0.9–2.0s 핸들이 오른쪽 끝으로 → 어질러진 쪽이 거의 다 보임','2.4–3.9s 핸들이 왼쪽 끝으로 → 정리된 쪽이 다 보임','4.4–5.3s 핸들이 가운데로 복귀','5.6s 하단 칩 팝, 6.0–7.0s 숫자 300→30 감소'],
+ motion:['핸들 이동 easeInOutCubic, 두 장면을 clip으로 겹쳐 그림','BEFORE는 채도 45%·무작위 회전, AFTER는 4×3 격자 + 라벨','칩 easeOutBack 0.6s','핸들: 흰 선 8px + 지름 104px 버튼, 그림자 blur 20']},
+{id:'countdown',file:'videos/countdown.mp4',title:'TOP 5 랭킹 카운트다운',cat:'콘텐츠·교육',sub:'랭킹',tone:'다크',tags:['랭킹','다크','와이프','숫자'],music:'120BPM · 신스웨이브 · C단조',
+ summary:'5위부터 1위까지 1.25초마다 색이 다른 장면이 가로 와이프로 넘어오며 큰 숫자가 꽂힌다. 1위에서는 금빛 방사선이 돌고 컨페티가 쏟아진다.',
+ use:'TOP N 랭킹 숏폼, 상식·퀴즈 콘텐츠, 시상·발표, 학급 투표 결과',
+ palette:['#0a0a0f 바탕','순위별 배경 #1f2a6b · #5b1f6b · #6b2a1f · #1f5b4a · #2a2208','순위별 강조 #7aa2ff · #e08cff · #ff9a7a · #5ef2c8 · #ffd166','#ffffff 글자'],
+ timeline:['0–0.5s 상단 "TOP 5" 라벨 칩, 우측 진행 점 5개','0.3 / 1.55 / 2.8 / 4.05 / 5.3s 순위 장면 와이프 인(0.3s)','각 장면: 숫자 2.6배→1배 슬램 + 흔들림, 뒤에 외곽선 숫자 3겹이 천천히 흐름','+0.35s 정보 카드 오른쪽에서 슬라이드, +0.6s 설명 줄 리빌','5.3s~ 1위: 방사선 16줄 회전 + 컨페티 70개 낙하'],
+ motion:['와이프 easeInOutCubic 0.3s (layers 도구)','숫자 easeOutCubic 0.35s, 흔들림 ±15px 0.15s','외곽선 숫자 투명도 .12, 40px/s 이동','컨페티: 낙하 260–560px/s, 좌우 흔들림 sin']},
+{id:'lathe_process',file:'videos/lathe_process.mp4',title:'CNC 선반 외경 가공 과정',cat:'콘텐츠·교육',sub:'공정 설명',tone:'다크',tags:['교육','다크','공정','블루프린트'],music:'120BPM · 테크 · D단조',
+ summary:'블루프린트 배경에서 Ø40 봉재를 척에 물리고, 주축 회전·공구 접근·외경 절삭(G01)·복귀까지 5단계를 보여준다. 오른쪽 단계 패널에 NC 코드가 타자기처럼 찍히고 마지막에 치수선이 그려진다.',
+ use:'기계·공정 수업 자료, 장비 작동 원리 설명, 작업 순서 안내, 제조 공정 소개',
+ palette:['#0e2a47 배경(블루프린트)','#4fd2ff 시안(진행·회전)','#ffb03b 주황(공구·NC 코드·칩)','#dfe8f1 소재(금속 그라디언트)','#ffffff 치수선'],
+ timeline:['0.4–1.3s 봉재가 오른쪽에서 척으로 들어옴, 1.2–1.7s 조(jaw)가 물림','1.8–2.5s 주축 회전 시작, S0→1200rpm 카운트, 표면 줄무늬가 회전','2.6–3.2s 공구 급속 접근(G00), 3.3–3.65s X30까지 절입','3.7–6.0s Z-60까지 이송 절삭 — 공구 뒤로 지름이 Ø40→Ø30으로 바뀌고 칩이 튐','6.0–6.6s 공구 복귀, 6.4s~ 주축 감속','6.5–7.2s Ø40·Ø30·60 치수선 표시, 하단 진행바 0→100%'],
+ motion:['단계 패널: 현재 단계 시안 테두리, 끝난 단계 ✓','NC 코드 타자기 0.6s + 커서 깜빡임','공구 경로 점선(12/10) 미리 표시','소재 회전: 6줄 하이라이트를 cos로 투영, 축척 1mm=6px']},
 ];
 
 // ② 코드 모션 샘플(코드 그대로 복사해서 사용)
@@ -357,12 +393,14 @@ const CAT = {
  '전환·배경': 'd12 d14 d19 d20 d24 d25 d26 d31 d35 d42 d44 d48'
 };
 const USED = {
- d02:['explain','product','brand','news','deck_open','deck_agenda','deck_chapter','deck_kpi','deck_chart','deck_roadmap','deck_quote','deck_thanks'],
- d05:['service'],d06:['news'],d07:['product','service'],d08:['brand'],d10:['game'],d12:['ad'],d13:['app','news','deck_kpi','deck_compare'],
- d17:['brand'],d18:['brand'],d19:['ad','brand','deck_chapter'],d21:['deck_chart'],d22:['app'],d23:['deck_chart','deck_kpi'],
- d27:['explain','deck_kpi','deck_team'],d28:['explain','deck_team','deck_agenda'],d29:['explain','deck_open'],d30:['service'],d31:['game'],d32:['game'],d33:['game'],
- d34:['ad','deck_open'],d35:['ad'],d36:['brand'],d37:['brand'],d38:['app'],d39:['app'],d40:['news'],d41:['news'],d42:['news'],d43:['deck_roadmap'],
- d44:['deck_thanks'],d45:['deck_kpi'],d46:['deck_compare'],d47:['deck_chapter'],d48:['deck_quote']
+ d02:['logo_reveal','kinetic_type','info_timeline','ba_slider','explain','product','brand','news','deck_open','deck_agenda','deck_chapter','deck_kpi','deck_chart','deck_roadmap','deck_quote','deck_thanks'],
+ d05:['service'],d06:['news'],d07:['product','service'],d08:['brand','ba_slider'],d10:['game'],d12:['ad','logo_reveal'],d13:['app','news','deck_kpi','deck_compare','info_timeline'],
+ d17:['brand','logo_reveal'],d18:['brand','logo_reveal'],d19:['ad','brand','deck_chapter','countdown'],d21:['deck_chart'],d22:['app'],d23:['deck_chart','deck_kpi'],
+ d27:['explain','deck_kpi','deck_team'],d28:['explain','deck_team','deck_agenda','lathe_process'],d29:['explain','deck_open','lathe_process','info_timeline'],d30:['service','lathe_process'],d31:['game'],d32:['game'],d33:['game'],
+ d34:['ad','deck_open','kinetic_type','countdown'],d35:['ad'],d36:['brand'],d37:['brand'],d38:['app'],d39:['app'],d40:['news'],d41:['news'],d42:['news','kinetic_type'],d43:['deck_roadmap','info_timeline'],
+ d44:['deck_thanks','countdown'],d45:['deck_kpi'],d46:['deck_compare'],d47:['deck_chapter','countdown'],d48:['deck_quote'],
+ d20:['kinetic_type'],
+ d09:['lathe_process']
 };
 DEMOS.forEach(d=>{d.cat=Object.keys(CAT).find(k=>CAT[k].split(' ').includes(d.id));d.used=USED[d.id]||[]});
 VIDEOS.forEach(v=>{v.uses=DEMOS.filter(d=>d.used.includes(v.id)).map(d=>d.id)});
