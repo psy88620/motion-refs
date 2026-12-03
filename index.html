@@ -90,8 +90,8 @@ dialog::backdrop{background:#000c}
   <pre id="lpre"></pre>
 </dialog>
 
-<script src="data.js?v=mx7gt2ic"></script>
-<script src="specs.js?v=mx7gt2ic"></script>
+<script src="data.js?v=mx7gura9"></script>
+<script src="specs.js?v=mx7gura9"></script>
 <script>
 const $=s=>document.querySelector(s), pad=n=>String(n).padStart(2,'0');
 const esc=t=>t.replace(/&/g,'&amp;').replace(/"/g,'&quot;');
@@ -120,8 +120,9 @@ async function act(kind,items){
 function selbar(){$('#selbar').classList.toggle('on',sel.size>0);$('#selcnt').textContent=sel.size+'개 선택'}
 // 연결 칩: 완성 → 쓰인 부분 모션 / 부분 → 쓰인 완성 레퍼런스
 const rel=x=>x.kind==='v'?x.uses:x.used;
-function chips(el,x,label){const r=rel(x);el.innerHTML=r.length?`<span>${label}</span>`:'';
-  r.forEach(id=>{const b=document.createElement('button');b.textContent=ALL[id].title;b.onclick=e=>{e.stopPropagation();openItem(id)};el.append(b)})}
+function chips(el,x,label,max=99){const r=rel(x);el.innerHTML=r.length?`<span>${label}</span>`:'';
+  if(r.length>max)setTimeout(()=>el.insertAdjacentHTML('beforeend',`<span>외 ${r.length-max}편</span>`));
+  r.slice(0,max).forEach(id=>{const b=document.createElement('button');b.textContent=ALL[id].title;b.onclick=e=>{e.stopPropagation();openItem(id)};el.append(b)})}
 
 /* 쇼릴: 완성 레퍼런스만, 끝나면 다음 편 */
 function showHero(){
@@ -148,7 +149,7 @@ function render(){
       <div class="media">${thumb(x)}</div><div class="info"><b>${x.title}</b><small>${x.kind==='v'?x.cat+' · '+x.tone+' · 쓰인 모션 '+x.uses.length+'개':(x.used.length?'완성 영상 '+x.used.length+'편에 쓰임':'단독 샘플')}</small></div>
       <div class="links"></div>
       <div class="act"><button data-a="ai">AI용 복사</button><button data-a="link">링크 복사</button><button data-a="${x.kind==='v'?'mp4':'md'}">다운로드</button></div>`;
-    if(x.kind==='d')chips(c.querySelector('.links'),x,'쓰인 곳');
+    if(x.kind==='d')chips(c.querySelector('.links'),x,'쓰인 곳',3);
     c.querySelector('.sel input').onchange=e=>{e.target.checked?sel.add(x.id):sel.delete(x.id);c.classList.toggle('selected',e.target.checked);selbar()};
     c.querySelectorAll('.act button').forEach(b=>b.onclick=()=>act(b.dataset.a,[x]));
     const m=c.querySelector('.media'),v=c.querySelector('video');
