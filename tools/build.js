@@ -102,4 +102,7 @@ ${group(DEMOS, 'cat').map(c => `## ${c}\n` + DEMOS.filter(d => d.cat === c).map(
 `;
 fs.writeFileSync(path.join(root, 'specs', 'index.md'), idx);
 fs.writeFileSync(path.join(root, 'specs.js'), '// 자동 생성: node tools/build.js\nconst SPEC=' + JSON.stringify(SPEC) + ';\nconst PUBLIC=' + JSON.stringify(PUBLIC) + ';\n');
-console.log('specs:', Object.keys(SPEC).length, '+ index.md');
+// 캐시 무효화: index.html의 data.js / specs.js 주소에 빌드 버전 붙이기
+const ip = path.join(root, 'index.html'), ver = Date.now().toString(36);
+fs.writeFileSync(ip, fs.readFileSync(ip, 'utf8').replace(/src="(data|specs)\.js(\?v=\w+)?"/g, `src="$1.js?v=${ver}"`));
+console.log('specs:', Object.keys(SPEC).length, '+ index.md', 'ver', ver);
