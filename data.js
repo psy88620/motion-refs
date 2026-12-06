@@ -382,6 +382,78 @@ requestAnimationFrame(f)})()<\/script>
 <script>const p=document.querySelector('.pt');for(let i=0;i<22;i++){const d=document.createElement('i');d.style.cssText='left:'+Math.random()*100+'%;width:'+(3+Math.random()*5)+'px;height:'+(3+Math.random()*5)+'px;animation-duration:'+(4+Math.random()*6)+'s;animation-delay:-'+Math.random()*8+'s';p.append(d)}<\/script>
 <style>.q{position:fixed;left:40px;top:-20px;font:900 200px/1 Georgia,serif;color:var(--ac);opacity:.35;animation:s 3s ease-out infinite alternate}.pt{position:fixed;inset:0;overflow:hidden}.pt i{position:absolute;bottom:-10px;border-radius:50%;background:var(--ac);opacity:.5;animation:u linear infinite}
 @keyframes u{to{transform:translateY(-110vh)}}@keyframes s{from{transform:scale(.6);opacity:0}}</style>`},
+{title:'대시보드 KPI 카드',tags:['차트','데이터','대시보드','숫자'],code:`<svg class=kp viewBox="0 0 400 225" font-family="system-ui,'Malgun Gothic',sans-serif">
+<rect x=60 y=26 width=280 height=172 rx=18 fill="var(--fg)" fill-opacity=.06 stroke="var(--fg)" stroke-opacity=.14 />
+<text x=88 y=64 font-size=15 fill="var(--fg)" opacity=.7>이번 달 매출</text>
+<text id=kv x=88 y=110 font-size=40 font-weight=800 fill="var(--fg)">0</text>
+<text x=88 y=132 font-size=12 fill="var(--fg)" opacity=.55>단위 만원 · 지난달 대비</text>
+<g class=ch><rect x=238 y=46 width=80 height=26 rx=13 fill="#0aac23" fill-opacity=.18 /><text x=278 y=64 text-anchor=middle font-size=14 font-weight=700 fill="color-mix(in oklab,#0aac23,var(--fg) 30%)">▲ 12.4%</text></g>
+<polyline class=sp points="88,182 116,174 144,178 172,162 200,168 228,152 256,156 284,142 312,148" fill=none stroke="var(--ac)" stroke-width=2 stroke-linejoin=round stroke-linecap=round pathLength=1><title>최근 9개월 매출 추이</title></polyline>
+<circle class=dt cx=312 cy=148 r=4 fill="var(--ac)" /></svg>
+<script>const T=4800,el=document.getElementById('kv');function f(t){const k=Math.min((t%T)/T/.4,1),e=1-Math.pow(1-k,3);el.textContent=Math.round(4820*e).toLocaleString('ko-KR');requestAnimationFrame(f)}requestAnimationFrame(f)<\/script>
+<style>.kp{width:min(78vw,139vh)}.sp{stroke-dasharray:1;animation:s 4.8s infinite}.ch{transform-origin:278px 59px;animation:c 4.8s infinite}.dt{transform-origin:312px 148px;animation:c 4.8s infinite}
+@keyframes s{0%,10%{stroke-dashoffset:1}55%,100%{stroke-dashoffset:0}}@keyframes c{0%,40%{transform:scale(0)}50%{transform:scale(1.15)}56%,100%{transform:scale(1)}}</style>`},
+{title:'스파크라인 지표 목록',tags:['차트','데이터','대시보드'],code:`<svg class=sl viewBox="0 0 400 225" font-family="system-ui,'Malgun Gothic',sans-serif"><g id=rw></g></svg>
+<script>const R=[['방문자','12.8만',[30,34,31,38,36,42,40,47,52]],['전환율','3.2%',[40,38,41,36,37,33,35,31,30]],['평균 체류','4분 12초',[20,24,22,26,30,28,33,32,36]]],g=document.getElementById('rw');
+R.forEach(([n,v,d],i)=>{const y=34+i*62,mx=Math.max(...d),mn=Math.min(...d),P=d.map((p,j)=>[130+j*19,y+34-(p-mn)/(mx-mn)*30]),L=P[P.length-1],dl='animation-delay:'+i*.3+'s';
+g.insertAdjacentHTML('beforeend',(i?'<line x1=30 x2=370 y1='+(y-12)+' y2='+(y-12)+' stroke="var(--fg)" stroke-opacity=.12 />':'')+'<text x=30 y='+(y+24)+' font-size=15 fill="var(--fg)" opacity=.7>'+n+'</text><polyline class=l style="'+dl+'" points="'+P.join(' ')+'" fill=none stroke="var(--ac)" stroke-width=2 stroke-linejoin=round stroke-linecap=round pathLength=1><title>'+n+' 9주 추이 · 현재 '+v+'</title></polyline><circle class=d style="'+dl+';transform-origin:'+L[0]+'px '+L[1]+'px" cx='+L[0]+' cy='+L[1]+' r=4 fill="var(--ac)" /><text x=370 y='+(y+24)+' text-anchor=end font-size=17 font-weight=800 fill="var(--fg)">'+v+'</text>')})<\/script>
+<style>.sl{width:min(78vw,139vh)}.l{stroke-dasharray:1;animation:s 4s infinite}.d{animation:c 4s infinite}
+@keyframes s{0%{stroke-dashoffset:1}45%,100%{stroke-dashoffset:0}}@keyframes c{0%,42%{transform:scale(0)}52%{transform:scale(1.3)}58%,100%{transform:scale(1)}}</style>`},
+{title:'도넛 차트 (구간·범례)',tags:['차트','데이터','대시보드'],code:`<svg class=dn viewBox="0 0 400 225" font-family="system-ui,'Malgun Gothic',sans-serif">
+<g transform="rotate(-90 130 112)" fill=none stroke-width=24 id=sg></g>
+<text x=130 y=114 text-anchor=middle font-size=28 font-weight=800 fill="var(--fg)">1,240</text>
+<text x=130 y=136 text-anchor=middle font-size=12 fill="var(--fg)" opacity=.6>이번 주 유입</text><g id=lg></g></svg>
+<script>const D=[['검색',45,'#338ced'],['SNS',30,'#e76624'],['직접 방문',25,'#00a888']];let s=0;
+D.forEach(([n,p,c],i)=>{document.getElementById('sg').insertAdjacentHTML('beforeend','<circle cx=130 cy=112 r=70 pathLength=100 stroke="'+c+'" stroke-dashoffset='+(-s)+' style="--l:'+(p-1.2)+';animation-delay:'+i*.4+'s"><title>'+n+' '+p+'%</title></circle>');
+document.getElementById('lg').insertAdjacentHTML('beforeend','<g class=r style="animation-delay:'+(i*.4+.3)+'s"><rect x=240 y='+(70+i*32)+' width=12 height=12 rx=3 fill="'+c+'" /><text x=260 y='+(81+i*32)+' font-size=14 fill="var(--fg)">'+n+'</text><text x=370 y='+(81+i*32)+' text-anchor=end font-size=14 font-weight=700 fill="var(--fg)">'+p+'%</text></g>');s+=p})<\/script>
+<style>.dn{width:min(78vw,139vh)}#sg circle{stroke-dasharray:0 100;animation:a 4.5s cubic-bezier(.3,.7,.3,1) infinite}.r{opacity:0;animation:o 4.5s infinite}
+@keyframes a{0%{stroke-dasharray:0 100}25%,85%{stroke-dasharray:var(--l) 100}100%{stroke-dasharray:0 100}}@keyframes o{0%{opacity:0;transform:translateX(10px)}15%,85%{opacity:1;transform:none}100%{opacity:0}}</style>`},
+{title:'누적 막대 차트',tags:['차트','데이터','대시보드'],code:`<svg class=sb viewBox="0 0 400 225" font-family="system-ui,'Malgun Gothic',sans-serif"><g id=lg></g><g id=br></g>
+<line x1=56 x2=360 y1=186 y2=186 stroke="var(--fg)" stroke-opacity=.35 /></svg>
+<script>const S=[['검색','#338ced'],['SNS','#e76624'],['직접','#00a888']],D=[[30,20,15],[34,24,14],[38,26,18],[42,30,17],[48,34,20]],K=1.3;
+S.forEach(([n,c],i)=>document.getElementById('lg').insertAdjacentHTML('beforeend','<rect x='+(70+i*80)+' y=18 width=12 height=12 rx=3 fill="'+c+'" /><text x='+(88+i*80)+' y=29 font-size=13 fill="var(--fg)">'+n+'</text>'));
+D.forEach((r,i)=>{const x=78+i*56;let y=186,h='';r.forEach((v,j)=>{const hh=v*K;y-=hh;const t2=y+2,b2=y+hh,sh=j==2?'M'+x+' '+b2+'V'+(t2+4)+'Q'+x+' '+t2+' '+(x+4)+' '+t2+'H'+(x+32)+'Q'+(x+36)+' '+t2+' '+(x+36)+' '+(t2+4)+'V'+b2+'Z':'M'+x+' '+b2+'V'+t2+'H'+(x+36)+'V'+b2+'Z';h+='<path d="'+sh+'" fill="'+S[j][1]+'"><title>'+(i+1)+'월 '+S[j][0]+' '+v+'</title></path>'});
+const t=r[0]+r[1]+r[2];document.getElementById('br').insertAdjacentHTML('beforeend','<g class=b style="animation-delay:'+i*.18+'s">'+h+'</g><text x='+(x+18)+' y=204 text-anchor=middle font-size=12 fill="var(--fg)" opacity=.65>'+(i+1)+'월</text>'+(i==4?'<text class=t x='+(x+18)+' y='+(y-6)+' text-anchor=middle font-size=14 font-weight=800 fill="var(--fg)">'+t+'</text>':''))})<\/script>
+<style>.sb{width:min(78vw,139vh)}.b{transform-box:fill-box;transform-origin:bottom;animation:g 4.2s cubic-bezier(.2,.8,.2,1) infinite}.t{animation:o 4.2s infinite}
+@keyframes g{0%{transform:scaleY(0)}28%,85%{transform:none}100%{transform:scaleY(0)}}@keyframes o{0%,30%{opacity:0}40%,85%{opacity:1}100%{opacity:0}}</style>`},
+{title:'히트맵 (요일×시간)',tags:['차트','데이터','대시보드'],code:`<svg class=hm viewBox="0 0 400 225" font-family="system-ui,'Malgun Gothic',sans-serif"><g id=cl></g>
+<defs><linearGradient id=gr><stop offset=0 stop-color="color-mix(in oklab,var(--ac) 12%,var(--bg))" /><stop offset=1 stop-color="var(--ac)" /></linearGradient></defs>
+<text x=262 y=212 text-anchor=end font-size=11 fill="var(--fg)" opacity=.6>적음</text><rect x=268 y=203 width=60 height=10 rx=2 fill="url(#gr)" /><text x=334 y=212 font-size=11 fill="var(--fg)" opacity=.6>많음</text></svg>
+<script>const W='월화수목금토일',g=document.getElementById('cl');let h='';
+for(let r=0;r<7;r++){h+='<text x=52 y='+(29+r*22)+' text-anchor=end font-size=12 fill="var(--fg)" opacity=.65>'+W[r]+'</text>';
+for(let c=0;c<12;c++){const v=Math.max(0,Math.min(1,.55+.35*Math.sin((c-2)*.55)*(r>4?.4:1)-(r>4?.3:0)+.12*Math.cos(r*1.7+c)));
+h+='<rect x='+(60+c*26)+' y='+(16+r*22)+' width=24 height=20 rx=3 fill="color-mix(in oklab,var(--ac) '+Math.round(12+v*88)+'%,var(--bg))" style="animation-delay:'+(r+c)*.05+'s"><title>'+W[r]+'요일 '+(c+9)+'시 · '+Math.round(v*120)+'건</title></rect>'}}
+[9,12,15,18].forEach(t=>h+='<text x='+(72+(t-9)*26)+' y=181 text-anchor=middle font-size=11 fill="var(--fg)" opacity=.6>'+t+'시</text>');g.innerHTML=h<\/script>
+<style>.hm{width:min(78vw,139vh)}#cl rect{transform-box:fill-box;transform-origin:center;animation:p 4.5s infinite}
+@keyframes p{0%{opacity:0;transform:scale(.4)}18%,85%{opacity:1;transform:none}100%{opacity:0}}</style>`},
+{title:'워터폴 차트',tags:['차트','데이터','대시보드'],code:`<svg class=wf viewBox="0 0 400 225" font-family="system-ui,'Malgun Gothic',sans-serif"><g id=wb></g>
+<line x1=36 x2=370 y1=186 y2=186 stroke="var(--fg)" stroke-opacity=.35 /></svg>
+<script>const D=[['시작',120,1],['신규',40],['업셀',25],['이탈',-30],['할인',-10],['최종',145,1]],K=.72,Y=v=>186-v*K,UP='#0aac23',DN='#dc3c3d';let a=0,h='';
+D.forEach(([n,v,t],i)=>{const x=46+i*54,lo=t?0:Math.min(a,a+v),hi=t?v:Math.max(a,a+v),c=t?'color-mix(in oklab,var(--fg) 45%,var(--bg))':(v>0?UP:DN),o=t||v>0?'bottom':'top',lb=t?v:(v>0?'▲ +'+v:'▼ '+v),d='animation-delay:'+i*.35+'s';
+if(i)h+='<line x1='+(x-18)+' x2='+x+' y1='+Y(t?v:a)+' y2='+Y(t?v:a)+' stroke="var(--fg)" stroke-opacity=.4 stroke-dasharray="3 3" class=o style="'+d+'" />';
+h+='<rect class=b x='+x+' y='+Y(hi)+' width=36 height='+(hi-lo)*K+' rx=3 fill="'+c+'" style="'+d+';transform-origin:'+o+'"><title>'+n+' '+lb+'</title></rect><text class=o x='+(x+18)+' y='+(Y(hi)-6)+' text-anchor=middle font-size=12 font-weight=700 fill="var(--fg)" style="'+d+'">'+lb+'</text><text x='+(x+18)+' y=203 text-anchor=middle font-size=12 fill="var(--fg)" opacity=.65>'+n+'</text>';a=t?v:a+v});
+document.getElementById('wb').innerHTML=h<\/script>
+<style>.wf{width:min(78vw,139vh)}.b{transform-box:fill-box;animation:g 4.8s cubic-bezier(.2,.8,.2,1) infinite}.o{animation:o 4.8s infinite}
+@keyframes g{0%{transform:scaleY(0)}12%,85%{transform:none}100%{transform:scaleY(0)}}@keyframes o{0%,8%{opacity:0}16%,85%{opacity:1}100%{opacity:0}}</style>`},
+{title:'퍼널 차트 (전환율)',tags:['차트','데이터','대시보드'],code:`<svg class=fn viewBox="0 0 400 225" font-family="system-ui,'Malgun Gothic',sans-serif"><g id=fb></g></svg>
+<script>const D=[['방문',10000],['장바구니',4200],['결제 시작',2100],['구매 완료',1260]],C=275,W=210;let h='';
+D.forEach(([n,v],i)=>{const y=18+i*50,w=Math.max(W*v/D[0][1],6),d='animation-delay:'+i*.3+'s';
+h+='<text x=28 y='+(y+13)+' font-size=13 fill="var(--fg)" opacity=.7>'+n+'</text><text x=28 y='+(y+30)+' font-size=15 font-weight=800 fill="var(--fg)">'+v.toLocaleString('ko-KR')+'</text><rect class=b x='+(C-w/2)+' y='+(y+2)+' width='+w+' height=30 rx=4 fill="var(--ac)" style="'+d+'"><title>'+n+' '+v.toLocaleString('ko-KR')+'명</title></rect>';
+if(i)h+='<text class=o x='+C+' y='+(y-5)+' text-anchor=middle font-size=11 fill="var(--fg)" opacity=.75 style="'+d+'">↓ '+Math.round(v/D[i-1][1]*100)+'% 전환</text>'});
+document.getElementById('fb').innerHTML=h<\/script>
+<style>.fn{width:min(78vw,139vh)}.b{transform-box:fill-box;transform-origin:center;animation:g 4.2s cubic-bezier(.2,.8,.2,1) infinite}.o{animation:o 4.2s infinite}
+@keyframes g{0%{transform:scaleX(0)}20%,85%{transform:none}100%{transform:scaleX(0)}}@keyframes o{0%,15%{opacity:0}28%,85%{opacity:.75}100%{opacity:0}}</style>`},
+{title:'게이지 차트',tags:['차트','데이터','대시보드','숫자'],code:`<svg class=gg viewBox="0 0 400 225" font-family="system-ui,'Malgun Gothic',sans-serif">
+<path d="M90 180 A110 110 0 0 1 310 180" fill=none stroke="var(--fg)" stroke-opacity=.12 stroke-width=22 stroke-linecap=round />
+<path class=ar d="M90 180 A110 110 0 0 1 310 180" fill=none stroke="var(--ac)" stroke-width=22 stroke-linecap=round pathLength=100><title>고객 만족도 72 / 100</title></path>
+<line class=nd x1=200 y1=180 x2=154 y2=180 stroke="var(--fg)" stroke-width=4 stroke-linecap=round /><circle cx=200 cy=180 r=8 fill="var(--fg)" />
+<line x1=273 y1=80 x2=255 y2=104 stroke="var(--fg)" stroke-width=3 stroke-linecap=round opacity=.7><title>목표 70</title></line><text id=gv x=200 y=134 text-anchor=middle font-size=34 font-weight=800 fill="var(--fg)">0</text>
+<text x=200 y=212 text-anchor=middle font-size=13 fill="var(--fg)" opacity=.65>고객 만족도 (목표 70)</text>
+<text x=90 y=212 text-anchor=middle font-size=12 fill="var(--fg)" opacity=.5>0</text><text x=310 y=212 text-anchor=middle font-size=12 fill="var(--fg)" opacity=.5>100</text></svg>
+<script>const T=4400,el=document.getElementById('gv');function f(t){const p=(t%T)/T,k=p<.85?Math.min(p/.3,1):1-(p-.85)/.15,e=1-Math.pow(1-k,3);el.textContent=Math.round(72*e);requestAnimationFrame(f)}requestAnimationFrame(f)<\/script>
+<style>.gg{width:min(78vw,139vh)}.ar{stroke-dasharray:0 100;animation:a 4.4s infinite}.nd{transform-origin:200px 180px;animation:n 4.4s infinite}
+@keyframes a{0%{stroke-dasharray:0 100;animation-timing-function:cubic-bezier(.2,.8,.2,1)}30%,85%{stroke-dasharray:72 100}100%{stroke-dasharray:0 100}}
+@keyframes n{0%{transform:rotate(0);animation-timing-function:cubic-bezier(.3,1.5,.5,1)}30%,85%{transform:rotate(129.6deg)}100%{transform:rotate(0)}}</style>`},
 ];
 DEMOS.forEach((d,i)=>d.id='d'+String(i+1).padStart(2,'0'));
 
@@ -389,7 +461,7 @@ DEMOS.forEach((d,i)=>d.id='d'+String(i+1).padStart(2,'0'));
 const CAT = {
  '도형·UI': 'd01 d03 d04 d05 d07 d08 d11 d15 d17 d18 d27 d28 d29 d30 d32 d36 d37 d38 d39',
  '텍스트': 'd02 d06 d09 d10 d16 d33 d34 d40 d41 d47',
- '데이터': 'd13 d21 d22 d23 d43 d45 d46',
+ '데이터': 'd13 d21 d22 d23 d43 d45 d46 d49 d50 d51 d52 d53 d54 d55 d56',
  '전환·배경': 'd12 d14 d19 d20 d24 d25 d26 d31 d35 d42 d44 d48'
 };
 const USED = {

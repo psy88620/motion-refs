@@ -83,7 +83,7 @@ AI에게 이 문서의 링크를 주고 "목록에서 ○○ 레퍼런스를 참
   - 스펙: https://psy88620.github.io/motion-refs/specs/lathe_process.md
   - 영상: https://psy88620.github.io/motion-refs/videos/lathe_process.mp4
 
-# 2. 부분 모션 48종 (복사해서 바로 사용, 완성 레퍼런스에 쓰인 모션 포함)
+# 2. 부분 모션 56종 (복사해서 바로 사용, 완성 레퍼런스에 쓰인 모션 포함)
 ## 도형·UI
 - 궤도 로더 — https://psy88620.github.io/motion-refs/specs/d01.md
 - 모핑 블롭 — https://psy88620.github.io/motion-refs/specs/d03.md
@@ -139,3 +139,11 @@ AI에게 이 문서의 링크를 주고 "목록에서 ○○ 레퍼런스를 참
 - 진행 라인 + 노드 점등 (쓰임: deck_roadmap, info_timeline) — https://psy88620.github.io/motion-refs/specs/d43.md
 - 스파크라인 + 증감 칩 (쓰임: deck_kpi) — https://psy88620.github.io/motion-refs/specs/d45.md
 - 숫자 감소 + 배지 팝 (전후 비교) (쓰임: deck_compare) — https://psy88620.github.io/motion-refs/specs/d46.md
+- 대시보드 KPI 카드 — https://psy88620.github.io/motion-refs/specs/d49.md
+- 스파크라인 지표 목록 — https://psy88620.github.io/motion-refs/specs/d50.md
+- 도넛 차트 (구간·범례) — https://psy88620.github.io/motion-refs/specs/d51.md
+- 누적 막대 차트 — https://psy88620.github.io/motion-refs/specs/d52.md
+- 히트맵 (요일×시간) — https://psy88620.github.io/motion-refs/specs/d53.md
+- 워터폴 차트 — https://psy88620.github.io/motion-refs/specs/d54.md
+- 퍼널 차트 (전환율) — https://psy88620.github.io/motion-refs/specs/d55.md
+- 게이지 차트 — https://psy88620.github.io/motion-refs/specs/d56.md
