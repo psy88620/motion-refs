@@ -182,7 +182,7 @@ TONES.forEach(t => SPEC[t.id] = { brief: toneDoc(t, false), full: toneDoc(t, tru
 Object.entries(SPEC).forEach(([id, s]) => fs.writeFileSync(path.join(root, 'specs', id + '.md'), s.full));
 
 const group = (arr, key) => [...new Set(arr.map(x => x[key]))];
-const idx = `# 모션 레퍼런스 모음 — 카탈로그
+const idx = `# 모션/디자인 레퍼런스 모음 — 카탈로그
 AI에게 이 문서의 링크를 주고 "목록에서 ○○ 레퍼런스를 참고해서 만들어줘"라고 하면 됩니다. 항목 링크는 영상 주소·컬러·타임라인·모션 규칙·구현 코드가 담긴 문서입니다.
 갤러리(사람용): ${PUBLIC}
 
