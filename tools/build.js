@@ -64,7 +64,8 @@ ${code[v.id] || '(코드 없음)'}
 }
 
 function demoDoc(d) {
-  return `# 모션 레퍼런스: ${d.title} (코드 샘플)
+  return `# 모션 레퍼런스: ${d.title} (${d.en}) — 코드 샘플
+- 영어 이름(AI에게 이렇게 말하면 통함): ${d.en}
 - 분류: 부분 모션 › ${d.cat} · 태그: ${d.tags.join(', ')}
 - 이 문서: ${PUBLIC}specs/${d.id}.md
 - 갤러리: ${PUBLIC}
@@ -98,7 +99,7 @@ AI에게 이 문서의 링크를 주고 "목록에서 ○○ 레퍼런스를 참
 ${group(VIDEOS, 'cat').map(c => `## ${c}\n` + VIDEOS.filter(v => v.cat === c).map(v => `- [${v.sub}] ${v.title} (${v.tone}) — ${v.summary}\n  - 스펙: ${PUBLIC}specs/${v.id}.md\n  - 영상: ${PUBLIC}${v.file}`).join('\n')).join('\n\n')}
 
 # 2. 부분 모션 ${DEMOS.length}종 (복사해서 바로 사용, 완성 레퍼런스에 쓰인 모션 포함)
-${group(DEMOS, 'cat').map(c => `## ${c}\n` + DEMOS.filter(d => d.cat === c).map(d => `- ${d.title}${d.used.length ? ' (쓰임: ' + d.used.join(', ') + ')' : ''} — ${PUBLIC}specs/${d.id}.md`).join('\n')).join('\n\n')}
+${group(DEMOS, 'cat').map(c => `## ${c}\n` + DEMOS.filter(d => d.cat === c).map(d => `- ${d.title} (${d.en})${d.used.length ? ' (쓰임: ' + d.used.join(', ') + ')' : ''} — ${PUBLIC}specs/${d.id}.md`).join('\n')).join('\n\n')}
 `;
 fs.writeFileSync(path.join(root, 'specs', 'index.md'), idx);
 fs.writeFileSync(path.join(root, 'specs.js'), '// 자동 생성: node tools/build.js\nconst SPEC=' + JSON.stringify(SPEC) + ';\nconst PUBLIC=' + JSON.stringify(PUBLIC) + ';\n');

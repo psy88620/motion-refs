@@ -31,7 +31,7 @@ h2{font-size:13px;letter-spacing:.12em;color:var(--mut);margin:32px 0 14px}
 .card.selected{outline:3px solid var(--ac);outline-offset:-3px}
 .media{aspect-ratio:16/9;background:#000;display:block;width:100%;overflow:hidden;cursor:pointer}
 .media>*{width:100%;height:100%;border:0;object-fit:cover;display:block;pointer-events:none}
-.info{padding:12px 16px 6px}.info b{display:block}.info small{color:var(--mut)}
+.info em{font-style:normal;font-weight:500;color:var(--mut);font-size:13px}.info{padding:12px 16px 6px}.info b{display:block}.info small{color:var(--mut)}
 .links{display:flex;gap:4px;flex-wrap:wrap;padding:2px 16px 8px;font-size:12px;color:var(--mut);align-items:center}
 .links button,.chips button{padding:1px 9px;font-size:12px;border-radius:8px}
 .act{display:flex;gap:6px;padding:4px 16px 14px;flex-wrap:wrap}.act button{padding:3px 10px;font-size:12px}
@@ -90,8 +90,8 @@ dialog::backdrop{background:#000c}
   <pre id="lpre"></pre>
 </dialog>
 
-<script src="data.js?v=mxcnuhru"></script>
-<script src="specs.js?v=mxcnuhru"></script>
+<script src="data.js?v=mxcon8sd"></script>
+<script src="specs.js?v=mxcon8sd"></script>
 <script>
 const $=s=>document.querySelector(s), pad=n=>String(n).padStart(2,'0');
 const esc=t=>t.replace(/&/g,'&amp;').replace(/"/g,'&quot;');
@@ -146,7 +146,7 @@ function render(){
   l.forEach((x,i)=>{
     const c=document.createElement('div');c.className='card'+(sel.has(x.id)?' selected':'');
     c.innerHTML=`<label class="sel"><input type="checkbox" ${sel.has(x.id)?'checked':''}></label><span class="badge">${x.kind==='v'?x.sub:x.cat}</span>
-      <div class="media">${thumb(x)}</div><div class="info"><b>${x.title}</b><small>${x.kind==='v'?x.cat+' · '+x.tone+' · 쓰인 모션 '+x.uses.length+'개':(x.used.length?'완성 영상 '+x.used.length+'편에 쓰임':'단독 샘플')}</small></div>
+      <div class="media">${thumb(x)}</div><div class="info"><b>${x.title}${x.en?` <em>${x.en}</em>`:""}</b><small>${x.kind==='v'?x.cat+' · '+x.tone+' · 쓰인 모션 '+x.uses.length+'개':(x.used.length?'완성 영상 '+x.used.length+'편에 쓰임':'단독 샘플')}</small></div>
       <div class="links"></div>
       <div class="act"><button data-a="ai">AI용 복사</button><button data-a="link">링크 복사</button><button data-a="${x.kind==='v'?'mp4':'md'}">다운로드</button></div>`;
     if(x.kind==='d')chips(c.querySelector('.links'),x,'쓰인 곳',3);
@@ -160,7 +160,7 @@ function render(){
 }
 function open(list,i){
   lbL=list;cur=(i+list.length)%list.length;const x=list[cur];
-  $('#lt').textContent=`${pad(cur+1)}/${pad(list.length)} · ${x.title}`;
+  $('#lt').textContent=`${pad(cur+1)}/${pad(list.length)} · ${x.title}${x.en?" · "+x.en:""}`;
   $('#lv').innerHTML=x.kind==='v'?`<video src="${x.file}" controls autoplay loop playsinline></video>`:`<iframe srcdoc="${esc(doc(x.code))}"></iframe>`;
   chips($('#lchips'),x,x.kind==='v'?'쓰인 부분 모션:':'쓰인 완성 레퍼런스:');
   $('#lpre').textContent=SPEC[x.id].brief;
