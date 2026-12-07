@@ -454,12 +454,71 @@ document.getElementById('fb').innerHTML=h<\/script>
 <style>.gg{width:min(78vw,139vh)}.ar{stroke-dasharray:0 100;animation:a 4.4s infinite}.nd{transform-origin:200px 180px;animation:n 4.4s infinite}
 @keyframes a{0%{stroke-dasharray:0 100;animation-timing-function:cubic-bezier(.2,.8,.2,1)}30%,85%{stroke-dasharray:72 100}100%{stroke-dasharray:0 100}}
 @keyframes n{0%{transform:rotate(0);animation-timing-function:cubic-bezier(.3,1.5,.5,1)}30%,85%{transform:rotate(129.6deg)}100%{transform:rotate(0)}}</style>`},
+{title:'오버레이 드로어',tags:['메뉴'],code:`<div class=w><div class=c><i></i><i></i><i style="width:80%"></i><i style="width:60%"></i><i></i></div><div class=s></div><nav class=m><b>홈</b><b>프로젝트</b><b>팀</b><b>설정</b></nav></div>
+<style>.w{position:relative;width:84vw;height:74vh;border-radius:2.4vmin;overflow:hidden;background:var(--bg);border:1px solid color-mix(in srgb,var(--fg) 18%,transparent);font:700 3vmin system-ui,sans-serif;color:var(--fg)}
+.c{position:absolute;inset:0;padding:5vmin;display:grid;gap:2.4vmin;align-content:start;background:var(--bg)}.c i{height:3vmin;border-radius:1vmin;background:color-mix(in srgb,var(--fg) 14%,transparent)}.c i:first-child{width:40%;height:5vmin;background:var(--ac)}
+.m{position:absolute;top:0;bottom:0;left:0;width:38%;padding:5vmin 3vmin;display:grid;gap:1.4vmin;align-content:start;background:var(--ac);color:#fff}.m b{padding:1.4vmin 2vmin;border-radius:1.2vmin;white-space:nowrap}.m b:first-child{background:rgba(255,255,255,.22)}
+.s{position:absolute;inset:0;background:#000;animation:s 4s infinite}.m{box-shadow:0 0 6vmin rgba(0,0,0,.4);animation:o 4s cubic-bezier(.3,.9,.3,1) infinite}
+@keyframes o{0%,10%,90%,100%{transform:translateX(-105%)}30%,70%{transform:none}}@keyframes s{0%,10%,90%,100%{opacity:0}30%,70%{opacity:.5}}</style>`},
+{title:'푸시 드로어',tags:['메뉴'],code:`<div class=w><div class=t><div class=c><i></i><i></i><i style="width:80%"></i><i style="width:60%"></i><i></i></div><nav class=m><b>홈</b><b>프로젝트</b><b>팀</b><b>설정</b></nav></div></div>
+<style>.w{position:relative;width:84vw;height:74vh;border-radius:2.4vmin;overflow:hidden;background:var(--bg);border:1px solid color-mix(in srgb,var(--fg) 18%,transparent);font:700 3vmin system-ui,sans-serif;color:var(--fg)}
+.c{position:absolute;inset:0;padding:5vmin;display:grid;gap:2.4vmin;align-content:start;background:var(--bg)}.c i{height:3vmin;border-radius:1vmin;background:color-mix(in srgb,var(--fg) 14%,transparent)}.c i:first-child{width:40%;height:5vmin;background:var(--ac)}
+.m{position:absolute;top:0;bottom:0;left:0;width:38%;padding:5vmin 3vmin;display:grid;gap:1.4vmin;align-content:start;background:var(--ac);color:#fff}.m b{padding:1.4vmin 2vmin;border-radius:1.2vmin;white-space:nowrap}.m b:first-child{background:rgba(255,255,255,.22)}
+.t{position:absolute;inset:0;animation:p 4s cubic-bezier(.3,.9,.3,1) infinite}.m{left:-38%}
+@keyframes p{0%,10%,90%,100%{transform:none}30%,70%{transform:translateX(38%)}}</style>`},
+{title:'리빌 메뉴',tags:['메뉴'],code:`<div class=w><nav class=m><b>홈</b><b>프로젝트</b><b>팀</b><b>설정</b></nav><div class=c><i></i><i></i><i style="width:80%"></i><i style="width:60%"></i><i></i></div></div>
+<style>.w{position:relative;width:84vw;height:74vh;border-radius:2.4vmin;overflow:hidden;background:var(--bg);border:1px solid color-mix(in srgb,var(--fg) 18%,transparent);font:700 3vmin system-ui,sans-serif;color:var(--fg)}
+.c{position:absolute;inset:0;padding:5vmin;display:grid;gap:2.4vmin;align-content:start;background:var(--bg)}.c i{height:3vmin;border-radius:1vmin;background:color-mix(in srgb,var(--fg) 14%,transparent)}.c i:first-child{width:40%;height:5vmin;background:var(--ac)}
+.m{position:absolute;top:0;bottom:0;left:0;width:38%;padding:5vmin 3vmin;display:grid;gap:1.4vmin;align-content:start;background:var(--ac);color:#fff}.m b{padding:1.4vmin 2vmin;border-radius:1.2vmin;white-space:nowrap}.m b:first-child{background:rgba(255,255,255,.22)}
+.m{width:100%}.m b{width:30%;animation:f 4s infinite}.m b:nth-child(2){animation-delay:.08s}.m b:nth-child(3){animation-delay:.16s}.m b:nth-child(4){animation-delay:.24s}
+.c{box-shadow:0 2vmin 8vmin rgba(0,0,0,.45);transform-origin:left center;animation:r 4s cubic-bezier(.3,.9,.3,1) infinite}
+@keyframes r{0%,10%,90%,100%{transform:none;border-radius:0}30%,70%{transform:translateX(45%) scale(.8);border-radius:3vmin}}
+@keyframes f{0%,15%,85%,100%{opacity:0;transform:translateX(-4vmin)}32%,70%{opacity:1;transform:none}}</style>`},
+{title:'아이콘 레일',tags:['메뉴'],code:`<div class=w><div class=c><i></i><i></i><i style="width:80%"></i><i style="width:60%"></i><i></i></div><nav class=r><span class=k></span><b>⌂</b><b>◎</b><b>▤</b><b>⚙</b></nav></div>
+<style>.w{position:relative;width:84vw;height:74vh;border-radius:2.4vmin;overflow:hidden;background:var(--bg);border:1px solid color-mix(in srgb,var(--fg) 18%,transparent);font:700 3vmin system-ui,sans-serif;color:var(--fg)}
+.c{position:absolute;inset:0;padding:5vmin;display:grid;gap:2.4vmin;align-content:start;background:var(--bg)}.c i{height:3vmin;border-radius:1vmin;background:color-mix(in srgb,var(--fg) 14%,transparent)}.c i:first-child{width:40%;height:5vmin;background:var(--ac)}
+.m{position:absolute;top:0;bottom:0;left:0;width:38%;padding:5vmin 3vmin;display:grid;gap:1.4vmin;align-content:start;background:var(--ac);color:#fff}.m b{padding:1.4vmin 2vmin;border-radius:1.2vmin;white-space:nowrap}.m b:first-child{background:rgba(255,255,255,.22)}.r{position:absolute;left:0;top:0;bottom:0;width:12vmin;background:var(--ac);color:#fff;padding-top:4vmin;display:grid;align-content:start;gap:3vmin}.r b{display:flex;align-items:center;gap:2vmin;height:7vmin;padding-left:3.2vmin;white-space:nowrap;overflow:hidden;position:relative;z-index:1}.k{position:absolute;left:1.5vmin;right:1.5vmin;top:4vmin;height:7vmin;border-radius:1.6vmin;background:rgba(255,255,255,.25)}
+.c{left:12vmin}.r b{padding-left:0;justify-content:center}.k{animation:k 6s cubic-bezier(.5,0,.2,1) infinite}
+@keyframes k{0%,20%{transform:none}25%,45%{transform:translateY(10vmin)}50%,70%{transform:translateY(20vmin)}75%,95%{transform:translateY(30vmin)}100%{transform:none}}</style>`},
+{title:'확장 레일',tags:['메뉴'],code:`<div class=w><div class=c><i></i><i></i><i style="width:80%"></i><i style="width:60%"></i><i></i></div><nav class=r><span class=k></span><b>⌂<span>홈</span></b><b>◎<span>탐색</span></b><b>▤<span>문서</span></b><b>⚙<span>설정</span></b></nav></div>
+<style>.w{position:relative;width:84vw;height:74vh;border-radius:2.4vmin;overflow:hidden;background:var(--bg);border:1px solid color-mix(in srgb,var(--fg) 18%,transparent);font:700 3vmin system-ui,sans-serif;color:var(--fg)}
+.c{position:absolute;inset:0;padding:5vmin;display:grid;gap:2.4vmin;align-content:start;background:var(--bg)}.c i{height:3vmin;border-radius:1vmin;background:color-mix(in srgb,var(--fg) 14%,transparent)}.c i:first-child{width:40%;height:5vmin;background:var(--ac)}
+.m{position:absolute;top:0;bottom:0;left:0;width:38%;padding:5vmin 3vmin;display:grid;gap:1.4vmin;align-content:start;background:var(--ac);color:#fff}.m b{padding:1.4vmin 2vmin;border-radius:1.2vmin;white-space:nowrap}.m b:first-child{background:rgba(255,255,255,.22)}.r{position:absolute;left:0;top:0;bottom:0;width:12vmin;background:var(--ac);color:#fff;padding-top:4vmin;display:grid;align-content:start;gap:3vmin}.r b{display:flex;align-items:center;gap:2vmin;height:7vmin;padding-left:3.2vmin;white-space:nowrap;overflow:hidden;position:relative;z-index:1}.k{position:absolute;left:1.5vmin;right:1.5vmin;top:4vmin;height:7vmin;border-radius:1.6vmin;background:rgba(255,255,255,.25)}
+.r{animation:e 4s cubic-bezier(.3,.9,.3,1) infinite}.r b span{animation:l 4s infinite}.c{animation:c 4s cubic-bezier(.3,.9,.3,1) infinite}
+@keyframes e{0%,10%,90%,100%{width:12vmin}30%,70%{width:36vmin}}@keyframes c{0%,10%,90%,100%{left:12vmin}30%,70%{left:36vmin}}
+@keyframes l{0%,18%,82%,100%{opacity:0}32%,68%{opacity:1}}</style>`},
+{title:'아코디언 사이드바',tags:['메뉴'],code:`<div class=w><div class=c><i></i><i></i><i style="width:80%"></i><i style="width:60%"></i><i></i></div><nav class=m><b>홈</b><b class=h>프로젝트<u>›</u></b><div class=sub><b>디자인</b><b>개발</b><b>배포</b></div><b class=h>팀<u>›</u></b><div class=sub><b>멤버</b><b>권한</b></div><b>설정</b></nav></div>
+<style>.w{position:relative;width:84vw;height:74vh;border-radius:2.4vmin;overflow:hidden;background:var(--bg);border:1px solid color-mix(in srgb,var(--fg) 18%,transparent);font:700 3vmin system-ui,sans-serif;color:var(--fg)}
+.c{position:absolute;inset:0;padding:5vmin;display:grid;gap:2.4vmin;align-content:start;background:var(--bg)}.c i{height:3vmin;border-radius:1vmin;background:color-mix(in srgb,var(--fg) 14%,transparent)}.c i:first-child{width:40%;height:5vmin;background:var(--ac)}
+.m{position:absolute;top:0;bottom:0;left:0;width:38%;padding:5vmin 3vmin;display:grid;gap:1.4vmin;align-content:start;background:var(--ac);color:#fff}.m b{padding:1.4vmin 2vmin;border-radius:1.2vmin;white-space:nowrap}.m b:first-child{background:rgba(255,255,255,.22)}
+.c{left:38%}.m{gap:.6vmin}.h{display:flex;justify-content:space-between}.h u{text-decoration:none;animation:v 6s infinite}
+.sub{overflow:hidden;display:grid;padding-left:3vmin;font-weight:500;opacity:.85;animation:a 6s cubic-bezier(.3,.9,.3,1) infinite}.sub b{padding:1vmin 2vmin;background:none!important}
+.h:nth-of-type(4) u,.sub:nth-of-type(2){animation-delay:3s}.sub:nth-of-type(2){max-height:0}
+@keyframes a{0%,5%,50%,100%{max-height:0}20%,40%{max-height:20vmin}}@keyframes v{0%,5%,50%,100%{transform:none}20%,40%{transform:rotate(90deg)}}</style>`},
+{title:'2단 사이드바',tags:['메뉴'],code:`<div class=w><div class=c><i></i><i></i><i style="width:80%"></i><i style="width:60%"></i><i></i></div><nav class=r><span class=k></span><b>⌂</b><b>◎</b><b>▤</b><b>⚙</b></nav><div class=p><div class=pg><section><h4>프로젝트</h4><i></i><i></i><i></i></section><section><h4>메시지</h4><i></i><i></i></section><section><h4>문서</h4><i></i><i></i><i></i><i></i></section><section><h4>설정</h4><i></i><i></i></section></div></div></div>
+<style>.w{position:relative;width:84vw;height:74vh;border-radius:2.4vmin;overflow:hidden;background:var(--bg);border:1px solid color-mix(in srgb,var(--fg) 18%,transparent);font:700 3vmin system-ui,sans-serif;color:var(--fg)}
+.c{position:absolute;inset:0;padding:5vmin;display:grid;gap:2.4vmin;align-content:start;background:var(--bg)}.c i{height:3vmin;border-radius:1vmin;background:color-mix(in srgb,var(--fg) 14%,transparent)}.c i:first-child{width:40%;height:5vmin;background:var(--ac)}
+.m{position:absolute;top:0;bottom:0;left:0;width:38%;padding:5vmin 3vmin;display:grid;gap:1.4vmin;align-content:start;background:var(--ac);color:#fff}.m b{padding:1.4vmin 2vmin;border-radius:1.2vmin;white-space:nowrap}.m b:first-child{background:rgba(255,255,255,.22)}.r{position:absolute;left:0;top:0;bottom:0;width:12vmin;background:var(--ac);color:#fff;padding-top:4vmin;display:grid;align-content:start;gap:3vmin}.r b{display:flex;align-items:center;gap:2vmin;height:7vmin;padding-left:3.2vmin;white-space:nowrap;overflow:hidden;position:relative;z-index:1}.k{position:absolute;left:1.5vmin;right:1.5vmin;top:4vmin;height:7vmin;border-radius:1.6vmin;background:rgba(255,255,255,.25)}
+.r{background:color-mix(in srgb,var(--ac) 70%,#000)}.r b{padding-left:0;justify-content:center}.c{left:42vmin}
+.p{position:absolute;left:12vmin;top:0;bottom:0;width:30vmin;overflow:hidden;background:color-mix(in srgb,var(--ac) 18%,var(--bg))}
+.pg{height:400%;animation:g 8s cubic-bezier(.5,0,.2,1) infinite}.pg section{height:25%;padding:4vmin 3vmin;box-sizing:border-box;display:grid;gap:2vmin;align-content:start}
+.pg h4{margin:0 0 1vmin}.pg i{height:3vmin;border-radius:1vmin;background:color-mix(in srgb,var(--fg) 16%,transparent)}.pg i:nth-child(odd){width:70%}
+.k{animation:k 8s cubic-bezier(.5,0,.2,1) infinite}
+@keyframes k{0%,20%{transform:none}25%,45%{transform:translateY(10vmin)}50%,70%{transform:translateY(20vmin)}75%,95%{transform:translateY(30vmin)}100%{transform:none}}
+@keyframes g{0%,20%{transform:none}25%,45%{transform:translateY(-25%)}50%,70%{transform:translateY(-50%)}75%,95%{transform:translateY(-75%)}100%{transform:none}}</style>`},
+{title:'플로팅 사이드바',tags:['메뉴'],code:`<div class=w><div class=c><i></i><i></i><i style="width:80%"></i><i style="width:60%"></i><i></i></div><nav class=m><b>홈</b><b>프로젝트</b><b>팀</b><b>설정</b></nav></div>
+<style>.w{position:relative;width:84vw;height:74vh;border-radius:2.4vmin;overflow:hidden;background:var(--bg);border:1px solid color-mix(in srgb,var(--fg) 18%,transparent);font:700 3vmin system-ui,sans-serif;color:var(--fg)}
+.c{position:absolute;inset:0;padding:5vmin;display:grid;gap:2.4vmin;align-content:start;background:var(--bg)}.c i{height:3vmin;border-radius:1vmin;background:color-mix(in srgb,var(--fg) 14%,transparent)}.c i:first-child{width:40%;height:5vmin;background:var(--ac)}
+.m{position:absolute;top:0;bottom:0;left:0;width:38%;padding:5vmin 3vmin;display:grid;gap:1.4vmin;align-content:start;background:var(--ac);color:#fff}.m b{padding:1.4vmin 2vmin;border-radius:1.2vmin;white-space:nowrap}.m b:first-child{background:rgba(255,255,255,.22)}
+.c{background:color-mix(in srgb,var(--fg) 5%,var(--bg))}
+.m{top:3vmin;bottom:3vmin;left:3vmin;width:32%;border-radius:3vmin;box-shadow:0 3vmin 8vmin rgba(0,0,0,.4);animation:o 4s infinite}
+@keyframes o{0%,10%{transform:translateX(-120%) scale(.9);opacity:0;animation-timing-function:cubic-bezier(.34,1.56,.64,1)}35%,72%{transform:none;opacity:1;animation-timing-function:ease-in}90%,100%{transform:translateX(-120%) scale(.9);opacity:0}}</style>`},
 ];
 DEMOS.forEach((d,i)=>d.id='d'+String(i+1).padStart(2,'0'));
 
 // 부분 모션 분류(4개) · 쓰인 완성 레퍼런스(video id). 새 모션을 넣으면 여기 한 줄씩만 추가
 const CAT = {
- '도형·UI': 'd01 d03 d04 d05 d07 d08 d11 d15 d17 d18 d27 d28 d29 d30 d32 d36 d37 d38 d39',
+ '도형·UI': 'd01 d03 d04 d05 d07 d08 d11 d15 d17 d18 d27 d28 d29 d30 d32 d36 d37 d38 d39 d57 d58 d59 d60 d61 d62 d63 d64',
  '텍스트': 'd02 d06 d09 d10 d16 d33 d34 d40 d41 d47',
  '데이터': 'd13 d21 d22 d23 d43 d45 d46 d49 d50 d51 d52 d53 d54 d55 d56',
  '전환·배경': 'd12 d14 d19 d20 d24 d25 d26 d31 d35 d42 d44 d48'

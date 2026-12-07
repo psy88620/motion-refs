@@ -83,7 +83,7 @@ AI에게 이 문서의 링크를 주고 "목록에서 ○○ 레퍼런스를 참
   - 스펙: https://psy88620.github.io/motion-refs/specs/lathe_process.md
   - 영상: https://psy88620.github.io/motion-refs/videos/lathe_process.mp4
 
-# 2. 부분 모션 56종 (복사해서 바로 사용, 완성 레퍼런스에 쓰인 모션 포함)
+# 2. 부분 모션 64종 (복사해서 바로 사용, 완성 레퍼런스에 쓰인 모션 포함)
 ## 도형·UI
 - 궤도 로더 — https://psy88620.github.io/motion-refs/specs/d01.md
 - 모핑 블롭 — https://psy88620.github.io/motion-refs/specs/d03.md
@@ -104,6 +104,14 @@ AI에게 이 문서의 링크를 주고 "목록에서 ○○ 레퍼런스를 참
 - 팔레트 스와치 팝 (쓰임: brand) — https://psy88620.github.io/motion-refs/specs/d37.md
 - 탭 리플 (쓰임: app) — https://psy88620.github.io/motion-refs/specs/d38.md
 - 하단 시트 슬라이드업 (쓰임: app) — https://psy88620.github.io/motion-refs/specs/d39.md
+- 오버레이 드로어 — https://psy88620.github.io/motion-refs/specs/d57.md
+- 푸시 드로어 — https://psy88620.github.io/motion-refs/specs/d58.md
+- 리빌 메뉴 — https://psy88620.github.io/motion-refs/specs/d59.md
+- 아이콘 레일 — https://psy88620.github.io/motion-refs/specs/d60.md
+- 확장 레일 — https://psy88620.github.io/motion-refs/specs/d61.md
+- 아코디언 사이드바 — https://psy88620.github.io/motion-refs/specs/d62.md
+- 2단 사이드바 — https://psy88620.github.io/motion-refs/specs/d63.md
+- 플로팅 사이드바 — https://psy88620.github.io/motion-refs/specs/d64.md
 
 ## 텍스트
 - 텍스트 마스크 리빌 (쓰임: logo_reveal, kinetic_type, info_timeline, ba_slider, explain, product, brand, news, deck_open, deck_agenda, deck_chapter, deck_kpi, deck_chart, deck_roadmap, deck_quote, deck_thanks) — https://psy88620.github.io/motion-refs/specs/d02.md
