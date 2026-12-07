@@ -518,10 +518,11 @@ DEMOS.forEach((d,i)=>d.id='d'+String(i+1).padStart(2,'0'));
 
 // 부분 모션 분류(4개) · 쓰인 완성 레퍼런스(video id). 새 모션을 넣으면 여기 한 줄씩만 추가
 const CAT = {
- '도형·UI': 'd01 d03 d04 d05 d07 d08 d11 d15 d17 d18 d27 d28 d29 d30 d32 d36 d37 d38 d39 d57 d58 d59 d60 d61 d62 d63 d64',
+ '도형·UI': 'd01 d03 d04 d05 d07 d08 d11 d15 d17 d18 d27 d28 d29 d30 d32 d36 d37 d38 d39',
  '텍스트': 'd02 d06 d09 d10 d16 d33 d34 d40 d41 d47',
  '데이터': 'd13 d21 d22 d23 d43 d45 d46 d49 d50 d51 d52 d53 d54 d55 d56',
- '전환·배경': 'd12 d14 d19 d20 d24 d25 d26 d31 d35 d42 d44 d48'
+ '전환·배경': 'd12 d14 d19 d20 d24 d25 d26 d31 d35 d42 d44 d48',
+ '메뉴확장': 'd57 d58 d59 d60 d61 d62 d63 d64'
 };
 const USED = {
  d02:['logo_reveal','kinetic_type','info_timeline','ba_slider','explain','product','brand','news','deck_open','deck_agenda','deck_chapter','deck_kpi','deck_chart','deck_roadmap','deck_quote','deck_thanks'],
