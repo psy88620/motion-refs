@@ -806,6 +806,87 @@ setInterval(()=>{if(Date.now()-real<2000)return;const s=Date.now()/1000;tilt(.5+
 .bb{transition:transform .35s cubic-bezier(.2,.8,.2,1)}.hide .bb{transform:translateY(110%)}</style>
 <script>const s=document.querySelector('.sc'),p=document.querySelector('.ph');let last=0;
 setInterval(()=>{s.scrollTop=(Math.sin(Date.now()/1500)+1)/2*(s.scrollHeight-s.clientHeight);const y=s.scrollTop;if(Math.abs(y-last)>1)p.classList.toggle('hide',y>last);last=y},16)<\/script>`},
+{title:'팝오버',tags:['팝업·알림'],code:`<div class=w><div class=an><b class=bt>공유 ▾</b><div class=po><p>링크 복사</p><p>카카오톡</p><p>이메일</p></div></div></div>
+<style>.w{position:relative;width:84vw;height:74vh;border-radius:2.4vmin;overflow:hidden;background:var(--bg);border:1px solid color-mix(in srgb,var(--fg) 18%,transparent);font:700 3vmin system-ui,sans-serif;color:var(--fg);box-sizing:border-box}
+.w{display:grid;place-items:start center;padding-top:12vmin}.an{position:relative}.bt{display:inline-block;padding:2vmin 4vmin;border-radius:1.6vmin;background:var(--ac);color:#fff}
+.po{position:absolute;top:calc(100% + 2.4vmin);left:50%;width:36vmin;margin-left:-18vmin;padding:1.4vmin;box-sizing:border-box;border-radius:2vmin;background:color-mix(in srgb,var(--fg) 9%,var(--bg));border:1px solid color-mix(in srgb,var(--fg) 15%,transparent);box-shadow:0 2.4vmin 6vmin rgba(0,0,0,.4);transform-origin:50% -2vmin;animation:p 4s cubic-bezier(.3,1.4,.5,1) infinite}
+.po::before{content:'';position:absolute;top:-1.5vmin;left:50%;margin-left:-1.4vmin;width:2.8vmin;height:2.8vmin;background:color-mix(in srgb,var(--fg) 9%,var(--bg));border:1px solid color-mix(in srgb,var(--fg) 15%,transparent);border-width:1px 0 0 1px;transform:rotate(45deg)}
+.po p{margin:0;padding:1.6vmin 2vmin;border-radius:1vmin}.po p:first-child{background:color-mix(in srgb,var(--ac) 25%,transparent)}
+@keyframes p{0%,12%,85%,100%{opacity:0;transform:scale(.8)}25%,72%{opacity:1;transform:none}}</style>`},
+{title:'알림 배지',tags:['팝업·알림'],code:`<div class=w><div class=bl>🔔<b class=bd>1</b></div></div>
+<style>.w{position:relative;width:84vw;height:74vh;border-radius:2.4vmin;overflow:hidden;background:var(--bg);border:1px solid color-mix(in srgb,var(--fg) 18%,transparent);font:700 3vmin system-ui,sans-serif;color:var(--fg);box-sizing:border-box}
+.w{display:grid;place-items:center}.bl{position:relative;font-size:16vmin;line-height:1;transform-origin:50% 10%}
+.bd{position:absolute;top:-1vmin;right:-3vmin;min-width:7vmin;height:7vmin;padding:0 1.4vmin;box-sizing:border-box;border-radius:99px;background:#ff3b30;color:#fff;font:800 3.6vmin/6vmin system-ui;text-align:center;border:.5vmin solid var(--bg)}
+.go{animation:sh .6s}.go .bd{animation:pop .5s cubic-bezier(.3,1.8,.5,1)}
+@keyframes pop{from{transform:scale(0)}}@keyframes sh{20%{transform:rotate(14deg)}40%{transform:rotate(-12deg)}60%{transform:rotate(8deg)}80%{transform:rotate(-4deg)}}</style>
+<script>const b=document.querySelector('.bl'),d=document.querySelector('.bd');let n=1;
+setInterval(()=>{n=n>=11?1:n+1;d.textContent=n>9?'9+':n;b.classList.remove('go');void b.offsetWidth;b.classList.add('go')},1400)<\/script>`},
+{title:'상단 배너 알림',tags:['팝업·알림'],code:`<div class=w><div class=c><i></i><i></i><i style="width:80%"></i><i style="width:60%"></i><i></i></div><div class=bn><b>i</b><span>새 버전이 나왔습니다</span><u>✕</u></div></div>
+<style>.w{position:relative;width:84vw;height:74vh;border-radius:2.4vmin;overflow:hidden;background:var(--bg);border:1px solid color-mix(in srgb,var(--fg) 18%,transparent);font:700 3vmin system-ui,sans-serif;color:var(--fg);box-sizing:border-box}.c{position:absolute;inset:0;padding:5vmin;display:grid;gap:2.4vmin;align-content:start}.c i{height:3vmin;border-radius:1vmin;background:color-mix(in srgb,var(--fg) 14%,transparent)}.c i:first-child{width:40%;height:5vmin;background:var(--ac)}
+.bn{position:absolute;left:3vmin;right:3vmin;top:3vmin;display:flex;align-items:center;gap:2vmin;padding:2.4vmin 3vmin;border-radius:1.6vmin;background:var(--k,#2f7bff);color:#fff;box-shadow:0 2vmin 5vmin rgba(0,0,0,.35);animation:b 3s cubic-bezier(.2,.9,.3,1) infinite}
+.bn b{width:4.4vmin;height:4.4vmin;border-radius:50%;background:rgba(255,255,255,.25);display:grid;place-items:center}.bn span{flex:1}.bn u{text-decoration:none;opacity:.8}
+@keyframes b{0%{transform:translateY(-150%)}15%,80%{transform:none}95%,100%{transform:translateY(-150%)}}</style>
+<script>const T=[['#2f7bff','i','새 버전이 나왔습니다'],['#22a565','✓','저장이 완료되었습니다'],['#f5a623','!','저장 공간이 부족합니다'],['#ff4d4f','✕','결제에 실패했습니다']],bn=document.querySelector('.bn');let k=1;
+bn.addEventListener('animationiteration',()=>{const t=T[k++%4];bn.style.setProperty('--k',t[0]);bn.children[0].textContent=t[1];bn.children[1].textContent=t[2]})<\/script>`},
+{title:'알림 센터 패널',tags:['팝업·알림'],code:`<div class=w><header><b>LOGO</b><span class=bell>🔔<i></i></span></header><div class=np><h4>알림</h4><p><i></i>새 댓글이 달렸습니다<small>방금</small></p><p><i></i>주문이 발송되었습니다<small>5분 전</small></p><p>새 팔로워 3명<small>1시간 전</small></p></div></div>
+<style>.w{position:relative;width:84vw;height:74vh;border-radius:2.4vmin;overflow:hidden;background:var(--bg);border:1px solid color-mix(in srgb,var(--fg) 18%,transparent);font:700 3vmin system-ui,sans-serif;color:var(--fg);box-sizing:border-box}
+header{display:flex;justify-content:space-between;align-items:center;padding:3vmin 4vmin;border-bottom:1px solid color-mix(in srgb,var(--fg) 15%,transparent)}header b{color:var(--ac)}
+.bell{position:relative;font-size:4.4vmin}.bell i{position:absolute;top:0;right:0;width:1.8vmin;height:1.8vmin;border-radius:50%;background:#ff3b30}
+.np{position:absolute;right:3vmin;top:12vmin;width:52vmin;padding:2.4vmin;box-sizing:border-box;border-radius:2vmin;background:color-mix(in srgb,var(--fg) 9%,var(--bg));border:1px solid color-mix(in srgb,var(--fg) 15%,transparent);box-shadow:0 2.4vmin 6vmin rgba(0,0,0,.4);transform-origin:top right;animation:o 5s cubic-bezier(.3,1.2,.5,1) infinite}
+.np h4{margin:0 0 1.4vmin}.np p{position:relative;margin:0;padding:1.6vmin 1.6vmin 1.6vmin 4vmin;border-radius:1.2vmin;display:grid;gap:.4vmin;font-size:2.6vmin;animation:it 5s infinite both}
+.np p:nth-of-type(1){background:color-mix(in srgb,var(--ac) 14%,transparent)}.np p:nth-of-type(2){animation-delay:.08s}.np p:nth-of-type(3){animation-delay:.16s}
+.np p i{position:absolute;left:1.4vmin;top:2.3vmin;width:1.4vmin;height:1.4vmin;border-radius:50%;background:var(--ac)}.np small{opacity:.55;font-weight:500}
+@keyframes o{0%,10%,88%,100%{opacity:0;transform:scale(.85) translateY(-2vmin)}22%,78%{opacity:1;transform:none}}
+@keyframes it{0%,14%,88%,100%{opacity:0;transform:translateX(3vmin)}28%,78%{opacity:1;transform:none}}</style>`},
+{title:'라이트박스',tags:['팝업·알림'],code:`<div class=w><div class=g><b></b><b class=t></b><b></b><b></b><b></b><b></b></div><div class=ov><div class="big t"></div><p>사진 2 / 6 · 바닷가 노을</p><em>✕</em></div></div>
+<style>.w{position:relative;width:84vw;height:74vh;border-radius:2.4vmin;overflow:hidden;background:var(--bg);border:1px solid color-mix(in srgb,var(--fg) 18%,transparent);font:700 3vmin system-ui,sans-serif;color:var(--fg);box-sizing:border-box}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4vmin;padding:4vmin;height:100%;box-sizing:border-box}.g b{border-radius:1.6vmin;background:linear-gradient(135deg,color-mix(in srgb,var(--fg) 25%,transparent),color-mix(in srgb,var(--fg) 8%,transparent))}
+.t{background:linear-gradient(160deg,#ffb36b,#ff6b9d 55%,#6c5cff)!important}
+.ov{position:absolute;inset:0;background:rgba(0,0,0,.88);display:grid;place-items:center;align-content:center;gap:2vmin;animation:f 5s infinite}
+.big{width:60vmin;height:40vmin;border-radius:1.4vmin;animation:z 5s cubic-bezier(.2,.9,.3,1) infinite}.ov p{margin:0;color:#fff;opacity:.8;font-size:2.6vmin}.ov em{position:absolute;top:3vmin;right:4vmin;color:#fff;font-style:normal}
+@keyframes f{0%,12%,85%,100%{opacity:0}25%,75%{opacity:1}}
+@keyframes z{0%,12%{transform:translateY(-14vmin) scale(.35)}28%,75%{transform:none}88%,100%{transform:translateY(-14vmin) scale(.35)}}</style>`},
+{title:'스포트라이트 커서',tags:['마우스'],code:`<div class=w><div class=tx><h2>숨은 글자 찾기</h2><p>커서가 손전등처럼 비추는 곳만 보입니다</p></div><i class=dk></i></div>
+<style>.w{position:relative;width:84vw;height:74vh;border-radius:2.4vmin;overflow:hidden;background:var(--bg);border:1px solid color-mix(in srgb,var(--fg) 18%,transparent);font:700 3vmin system-ui,sans-serif;color:var(--fg);box-sizing:border-box}
+.w{display:grid;place-items:center;text-align:center}.tx h2{margin:0;font:900 9vmin system-ui;color:var(--ac)}
+.dk{position:absolute;inset:0;background:radial-gradient(circle at var(--x,50%) var(--y,50%),transparent 10vmin,rgba(0,0,0,.94) 18vmin);pointer-events:none}</style>
+<script>const w=document.querySelector('.w');let px=0,py=0,real=0;w.onmousemove=e=>{const b=w.getBoundingClientRect();px=e.clientX-b.left;py=e.clientY-b.top;real=Date.now()};
+function auto(f){if(Date.now()-real<2000)return;const b=w.getBoundingClientRect(),s=Date.now()/1000;[px,py]=f?f(b,s):[b.width/2+Math.sin(s*.9)*b.width*.35,b.height/2+Math.sin(s*1.7)*b.height*.3]}const dk=document.querySelector('.dk');(function f(){auto((b,s)=>[b.width/2+Math.sin(s*.9)*b.width*.3,b.height/2+Math.sin(s*1.7)*b.height*.12]);dk.style.setProperty('--x',px+'px');dk.style.setProperty('--y',py+'px');requestAnimationFrame(f)})()<\/script>`},
+{title:'마우스 트레일',tags:['마우스'],code:`<div class=w><p>마우스를 따라오는 꼬리</p></div>
+<style>.w{position:relative;width:84vw;height:74vh;border-radius:2.4vmin;overflow:hidden;background:var(--bg);border:1px solid color-mix(in srgb,var(--fg) 18%,transparent);font:700 3vmin system-ui,sans-serif;color:var(--fg);box-sizing:border-box}
+.w{display:grid;place-items:center}.w p{opacity:.4}.w i{position:absolute;left:0;top:0;border-radius:50%;background:var(--ac);pointer-events:none}</style>
+<script>const w=document.querySelector('.w');let px=0,py=0,real=0;w.onmousemove=e=>{const b=w.getBoundingClientRect();px=e.clientX-b.left;py=e.clientY-b.top;real=Date.now()};
+function auto(f){if(Date.now()-real<2000)return;const b=w.getBoundingClientRect(),s=Date.now()/1000;[px,py]=f?f(b,s):[b.width/2+Math.sin(s*.9)*b.width*.35,b.height/2+Math.sin(s*1.7)*b.height*.3]}const D=[...Array(14)].map((_,i)=>{const d=document.createElement('i'),s=3.2-i*.18;d.style.cssText='width:'+s+'vmin;height:'+s+'vmin;margin:-'+s/2+'vmin;opacity:'+(1-i/15);w.append(d);return{d,x:0,y:0}});
+(function f(){auto();let x=px,y=py;D.forEach(o=>{o.x+=(x-o.x)*.35;o.y+=(y-o.y)*.35;o.d.style.transform='translate('+o.x+'px,'+o.y+'px)';x=o.x;y=o.y});requestAnimationFrame(f)})()<\/script>`},
+{title:'마우스 패럴랙스',tags:['마우스'],code:`<div class=w><b class=l1 data-k=-.04></b><b class=l2 data-k=.06></b><h2 data-k=.1>DEPTH</h2><b class=l3 data-k=.2></b></div>
+<style>.w{position:relative;width:84vw;height:74vh;border-radius:2.4vmin;overflow:hidden;background:var(--bg);border:1px solid color-mix(in srgb,var(--fg) 18%,transparent);font:700 3vmin system-ui,sans-serif;color:var(--fg);box-sizing:border-box}
+.w{display:grid;place-items:center}.w>*{position:absolute;transition:transform .25s ease-out}
+.l1{width:50vmin;height:50vmin;border-radius:50%;background:color-mix(in srgb,var(--ac) 25%,transparent)}.l2{width:20vmin;height:20vmin;border-radius:3vmin;background:var(--ac);left:18%;top:18%;rotate:15deg}
+.l3{width:9vmin;height:9vmin;border-radius:50%;background:#ff6b9d;right:22%;bottom:18%}h2{margin:0;font:900 10vmin system-ui}</style>
+<script>const w=document.querySelector('.w');let px=0,py=0,real=0;w.onmousemove=e=>{const b=w.getBoundingClientRect();px=e.clientX-b.left;py=e.clientY-b.top;real=Date.now()};
+function auto(f){if(Date.now()-real<2000)return;const b=w.getBoundingClientRect(),s=Date.now()/1000;[px,py]=f?f(b,s):[b.width/2+Math.sin(s*.9)*b.width*.35,b.height/2+Math.sin(s*1.7)*b.height*.3]}const L=[...w.querySelectorAll('[data-k]')];
+setInterval(()=>{auto();const b=w.getBoundingClientRect(),dx=px-b.width/2,dy=py-b.height/2;L.forEach(e=>e.style.transform='translate('+dx*e.dataset.k+'px,'+dy*e.dataset.k+'px)')},16)<\/script>`},
+{title:'호버 이미지 리빌',tags:['마우스'],code:`<div class=w><ul><li>Branding</li><li>Web Design</li><li>Motion</li><li>Photography</li></ul><i class=im></i></div>
+<style>.w{position:relative;width:84vw;height:74vh;border-radius:2.4vmin;overflow:hidden;background:var(--bg);border:1px solid color-mix(in srgb,var(--fg) 18%,transparent);font:700 3vmin system-ui,sans-serif;color:var(--fg);box-sizing:border-box}
+ul{list-style:none;margin:0;padding:5vmin 8vmin}li{font:900 7vmin system-ui;padding:1.6vmin 0;border-bottom:1px solid color-mix(in srgb,var(--fg) 15%,transparent);transition:color .2s,padding .3s}li.on{color:var(--ac);padding-left:3vmin}
+.im{position:absolute;left:0;top:0;width:26vmin;height:18vmin;margin:-9vmin 0 0 -13vmin;border-radius:2vmin;pointer-events:none;opacity:0;scale:.7;transition:opacity .25s,scale .25s,background .3s}.im.on{opacity:1;scale:1}</style>
+<script>const w=document.querySelector('.w');let px=0,py=0,real=0;w.onmousemove=e=>{const b=w.getBoundingClientRect();px=e.clientX-b.left;py=e.clientY-b.top;real=Date.now()};
+function auto(f){if(Date.now()-real<2000)return;const b=w.getBoundingClientRect(),s=Date.now()/1000;[px,py]=f?f(b,s):[b.width/2+Math.sin(s*.9)*b.width*.35,b.height/2+Math.sin(s*1.7)*b.height*.3]}const im=document.querySelector('.im'),li=[...w.querySelectorAll('li')],G=['#ff8a5b,#ff3d77','#5b8cff,#2de2c6','#a95bff,#ff5bd1','#ffd15b,#ff8a3d'];let ix=0,iy=0;
+(function f(){auto((b,s)=>[b.width*(.6+.15*Math.sin(s*1.3)),b.height*(.45+.4*Math.sin(s*.8))]);ix+=(px-ix)*.15;iy+=(py-iy)*.15;
+const o=w.getBoundingClientRect(),k=li.findIndex(l=>{const r=l.getBoundingClientRect();return py+o.top>=r.top&&py+o.top<=r.bottom});
+li.forEach((l,i)=>l.classList.toggle('on',i===k));im.classList.toggle('on',k>=0);if(k>=0)im.style.background='linear-gradient(135deg,'+G[k]+')';
+im.style.transform='translate('+ix+'px,'+iy+'px) rotate('+(px-ix)*.05+'deg)';requestAnimationFrame(f)})()<\/script>`},
+{title:'드래그 앤 드롭',tags:['마우스'],code:`<div class=w><div class=bd><div class=col><h4>할 일</h4><p></p><p class=gh></p><p></p></div><div class=col><h4>진행 중</h4><p></p><p class=sp></p></div><div class=col><h4>완료</h4><p></p></div><b class=dg>로그인 화면</b></div></div>
+<style>.w{position:relative;width:84vw;height:74vh;border-radius:2.4vmin;overflow:hidden;background:var(--bg);border:1px solid color-mix(in srgb,var(--fg) 18%,transparent);font:700 3vmin system-ui,sans-serif;color:var(--fg);box-sizing:border-box}
+.bd{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;grid-template-columns:repeat(3,30vmin);gap:4vmin;align-items:start}
+.col{padding:2vmin;border-radius:2vmin;background:color-mix(in srgb,var(--fg) 6%,transparent)}.col h4{margin:0 0 2vmin;height:5vmin;line-height:5vmin;font-size:3vmin}
+.col p{margin:0 0 2vmin;height:9vmin;border-radius:1.4vmin;background:color-mix(in srgb,var(--fg) 12%,transparent);box-sizing:border-box;border:2px dashed transparent}
+.gh{background:none!important;animation:gh 5s infinite}.sp{background:none!important;animation:sp 5s infinite}
+.dg{position:absolute;left:2vmin;top:20vmin;width:26vmin;height:9vmin;line-height:9vmin;padding:0 2.4vmin;box-sizing:border-box;border-radius:1.4vmin;background:var(--ac);color:#fff;font-size:2.6vmin;animation:dg 5s cubic-bezier(.5,0,.2,1) infinite}
+.dg::after{content:'';position:absolute;right:3vmin;bottom:1.4vmin;width:3.2vmin;height:3.2vmin;background:var(--fg);clip-path:polygon(0 0,0 85%,25% 65%,45% 100%,58% 94%,40% 60%,75% 60%)}
+@keyframes dg{0%,10%{transform:none;box-shadow:none;opacity:1}18%{transform:scale(1.06) rotate(3deg);box-shadow:0 3vmin 6vmin rgba(0,0,0,.45)}45%{transform:translateX(34vmin) scale(1.06) rotate(3deg);box-shadow:0 3vmin 6vmin rgba(0,0,0,.45)}55%,90%{transform:translateX(34vmin);box-shadow:none;opacity:1}95%{transform:translateX(34vmin);opacity:0}96%{transform:none;opacity:0}100%{transform:none;opacity:1}}
+@keyframes gh{0%,12%{height:9vmin;margin-bottom:2vmin;border-color:transparent}18%,50%{height:9vmin;margin-bottom:2vmin;border-color:color-mix(in srgb,var(--fg) 35%,transparent)}62%,95%{height:0;margin-bottom:0;border-color:transparent}100%{height:9vmin;margin-bottom:2vmin;border-color:transparent}}
+@keyframes sp{0%,25%{height:0;margin-bottom:0;border-color:transparent}40%,95%{height:9vmin;margin-bottom:2vmin;border-color:color-mix(in srgb,var(--fg) 35%,transparent)}100%{height:0;margin-bottom:0;border-color:transparent}}</style>`},
 ];
 DEMOS.forEach((d,i)=>d.id='d'+String(i+1).padStart(2,'0'));
 
@@ -815,14 +896,14 @@ const CAT = {
  '버튼': 'd38 d86 d90 d97',
  '메뉴': 'd57 d58 d59 d60 d61 d62 d63 d64 d79 d81',
  '하단메뉴': 'd39 d100 d101 d102',
- '팝업·알림': 'd80 d82 d83',
+ '팝업·알림': 'd80 d82 d83 d103 d104 d105 d106 d107',
  '텍스트 효과': 'd02 d06 d09 d10 d16 d33 d34 d40 d41 d47 d94',
  '배경 효과': 'd12 d14 d25 d26 d35 d42 d44 d48 d88',
  '스크롤': 'd24 d31 d65 d66 d67 d68 d69 d70 d71 d72 d73 d89 d96',
  '로딩': 'd01 d04 d29 d85',
  '차트·숫자': 'd13 d21 d22 d23 d43 d45 d46 d49 d50 d51 d52 d53 d54 d55 d56',
  '전환': 'd19 d20 d95',
- '마우스': 'd98 d99',
+ '마우스': 'd98 d99 d108 d109 d110 d111 d112',
  '움직임 원리': 'd87 d91 d92 d93 d15 d08 d32 d30',
  '로고·도형': 'd03 d05 d07 d11 d17 d18 d36 d37'
 };
@@ -937,6 +1018,242 @@ const EN = {"d01":"Orbit loader",
  "d99":"3D tilt (hover tilt card)",
  "d100":"Bottom navigation bar (tab bar)",
  "d101":"Floating action button (FAB, speed dial)",
- "d102":"Hide-on-scroll bottom bar"};
-DEMOS.forEach(d=>{d.en=EN[d.id];d.cat=Object.keys(CAT).find(k=>CAT[k].split(' ').includes(d.id));d.used=USED[d.id]||[]});
+ "d102":"Hide-on-scroll bottom bar",
+ "d103":"Popover",
+ "d104":"Notification badge",
+ "d105":"Alert banner",
+ "d106":"Notification panel",
+ "d107":"Lightbox",
+ "d108":"Cursor spotlight (flashlight effect)",
+ "d109":"Cursor trail",
+ "d110":"Mouse parallax",
+ "d111":"Hover image reveal",
+ "d112":"Drag and drop (kanban)"};
+// 한 줄 설명 — 검색과 카드·스펙에 쓰임. 이름을 몰라도 떠올릴 말(옆에서 나오는 메뉴 등)을 넣을 것
+const DESC = {"d01":"세 개의 원 테두리가 서로 다른 속도로 도는 로딩 표시. 기다리는 동안 보여주는 빙글빙글 스피너.",
+ "d02":"글자가 보이지 않는 선 아래에서 쑥 올라오며 나타나는 제목 등장 효과. 영상 오프닝·섹션 제목.",
+ "d03":"물방울처럼 말랑하게 모양이 계속 바뀌는 그라디언트 덩어리. 배경 장식·로고 주변 포인트.",
+ "d04":"막대 여러 개가 음악에 맞춰 오르내리는 듯한 이퀄라이저. 재생 중·음성 인식 중·로딩 표시.",
+ "d05":"체크 표시와 원이 펜으로 그리듯 선으로 그려지는 효과. 완료·성공 표시, 아이콘 등장.",
+ "d06":"큰 외곽선 글자가 옆으로 끝없이 흘러가는 띠. 랜딩 페이지 장식, 흐르는 글자, 브랜드 문구.",
+ "d07":"점에서 동그란 물결이 계속 퍼져 나가는 효과. 현재 위치·실시간·녹화 중 표시.",
+ "d08":"격자 칸들이 대각선 순서로 차례차례 커졌다 작아지는 파도 효과. 시차(스태거)의 기본 예시.",
+ "d09":"글자가 한 자씩 타이핑되고 커서가 깜빡이는 효과. 히어로 문구, 챗봇·코드 느낌.",
+ "d10":"글자가 고장 난 화면처럼 어긋나고 색이 갈라지는 효과. 게임·사이버·테크 분위기 제목.",
+ "d11":"6면 큐브가 공중에서 계속 회전하는 3D 효과. 기능 여러 개를 한 물체로 보여줄 때.",
+ "d12":"가운데서 작은 점들이 사방으로 터져 나가는 효과. 클릭 축하·좋아요·폭발 연출.",
+ "d13":"숫자가 0부터 목표값까지 빠르게 올라가는 효과. 실적·통계·방문자 수 강조.",
+ "d14":"여러 색 그라디언트가 천천히 흐르며 섞이는 배경. 히어로·로그인 화면 배경.",
+ "d15":"공이 떨어져 바닥에서 납작해졌다 튀어 오르는 효과. 찌그러짐과 늘어남(스쿼시 앤 스트레치) 원리.",
+ "d16":"글자를 한 자씩 나눠 파도처럼 위아래로 출렁이게 하는 효과. 스플릿 텍스트의 대표 예시.",
+ "d17":"로고가 가려졌다가 마스크가 걷히며 드러나는 효과. 영상 시작·끝 로고 인트로.",
+ "d18":"조각 도형들이 날아와 합쳐지며 로고가 완성되는 효과. 브랜드 인트로.",
+ "d19":"색 면이 화면을 쓸고 지나가며 장면이 바뀌는 와이프 전환. 슬라이드·영상 장면 전환.",
+ "d20":"원이 점점 커지며 다음 화면을 드러내는 원형 마스크 전환. 테마 전환·페이지 이동.",
+ "d21":"막대그래프의 막대가 아래에서 차례로 자라나는 효과. 매출·성적 비교 차트 등장.",
+ "d22":"도넛 모양 원형 차트가 빙 둘러 채워지는 효과. 비율·달성률 표시.",
+ "d23":"꺾은선 그래프 선이 왼쪽부터 그려지는 효과. 추세·변화 보여주기.",
+ "d24":"스크롤해서 카드가 화면에 들어오면 아래에서 떠오르며 나타나는 효과. 스크롤 리빌.",
+ "d25":"수많은 선이 바람결처럼 흘러가는 캔버스 배경. 몽환적·데이터 아트 분위기.",
+ "d26":"떠다니는 점들이 가까워지면 선으로 이어지는 그물망 배경. 네트워크·AI·연결 이미지.",
+ "d27":"카드가 튀어나와 살짝 지나쳤다가 제자리에 안착하는 등장 효과(오버슈트). 카드 목록 등장.",
+ "d28":"카드 여러 장 중 하나씩 돌아가며 강조되는 효과. 단계 설명·기능 소개 순환.",
+ "d29":"진행 막대가 왼쪽부터 차오르는 효과. 업로드·다운로드·진행률 표시.",
+ "d30":"경로가 그려지고 점이 그 길을 따라 움직이는 효과. 모션 패스, 배송·이동 경로.",
+ "d31":"건물 층들이 서로 다른 속도로 흘러가며 깊이감을 주는 도시 배경. 패럴랙스 원리.",
+ "d32":"물체가 포물선을 그리며 점프하고 공중에서 회전하는 효과. 캐릭터·게임 동작.",
+ "d33":"콤보 숫자가 커졌다 튕기며 튀어나오는 게임식 팝업 글자. 점수·연속 성공 표시.",
+ "d34":"큰 글자가 쾅 하고 내려꽂히며 흔들리는 키네틱 타이포. 광고·임팩트 있는 문구.",
+ "d35":"거품 방울들이 아래에서 위로 떠오르는 배경. 음료·수중·청량한 분위기.",
+ "d36":"겹쳐진 도형들이 맞물리며 하나의 마크가 되는 로고 조립.",
+ "d37":"색 견본 칩들이 차례로 톡톡 튀어나오는 효과. 브랜드 컬러 팔레트 소개.",
+ "d38":"누른 자리에서 물결이 퍼지는 버튼 터치 효과(리플). 머티리얼 디자인 버튼 반응.",
+ "d39":"화면 아래에서 패널이 쓱 올라오는 하단 시트. 모바일 옵션 선택·입력 창.",
+ "d40":"뉴스 속보 자막이 옆으로 계속 흘러가는 띠(티커). 공지·실시간 소식.",
+ "d41":"방송 화면 아래에 이름·속보 자막 바가 미끄러져 들어오는 효과(로워 서드).",
+ "d42":"사선 줄무늬가 계속 흘러가는 배경. 공사 중·진행 중·경고 느낌.",
+ "d43":"가로 선이 그려지면서 단계 점이 하나씩 켜지는 효과. 진행 단계(스테퍼)·로드맵·타임라인.",
+ "d44":"색종이 조각이 터져 흩날리며 떨어지는 축하 효과(컨페티). 결제 완료·목표 달성.",
+ "d45":"작은 꺾은선(스파크라인)이 그려지고 증감률 칩이 톡 튀어나오는 효과. 지표 요약.",
+ "d46":"큰 숫자가 줄어들고 감소율 배지가 튀어나오는 전후 비교. 시간·비용 절감 강조.",
+ "d47":"화면을 꽉 채우는 거대한 외곽선 숫자가 들어오는 효과. 챕터 번호·순위.",
+ "d48":"큰 따옴표와 떠다니는 입자로 인용문 분위기를 만드는 배경. 후기·명언 슬라이드.",
+ "d49":"대시보드 핵심 지표 카드들이 숫자가 올라가며 등장하는 효과. KPI 요약.",
+ "d50":"지표 이름 옆에 작은 추세선이 붙은 목록. 대시보드 사이드 지표.",
+ "d51":"구간별 색과 범례가 있는 도넛 차트. 구성비·점유율.",
+ "d52":"한 막대 안에 여러 항목이 쌓인 누적 막대 차트. 항목별 구성 비교.",
+ "d53":"요일×시간 칸의 색 농도로 많고 적음을 보여주는 히트맵. 이용 시간대 분석.",
+ "d54":"증가·감소 막대가 계단처럼 이어지는 워터폴 차트. 손익·변동 요인 분석.",
+ "d55":"단계별로 좁아지는 깔때기 차트(퍼널). 방문→가입→결제 전환율.",
+ "d56":"바늘이 움직이는 반원 계기판 차트(게이지). 목표 달성률·속도.",
+ "d57":"햄버거 버튼을 누르면 옆에서 메뉴가 튀어나와 화면 위를 덮고 뒤는 어두워지는 메뉴. 가장 흔한 모바일 메뉴.",
+ "d58":"옆에서 메뉴가 나오면서 본문을 옆으로 밀어내는 메뉴. 본문이 가려지지 않음.",
+ "d59":"본문 화면이 작아지며 옆으로 비켜나 뒤에 있던 메뉴가 드러나는 메뉴. 앱 같은 고급스러운 느낌.",
+ "d60":"왼쪽에 아이콘만 세로로 있는 좁은 메뉴 막대. 선택 표시가 아이콘 사이를 움직임.",
+ "d61":"아이콘만 있던 좁은 사이드 메뉴가 넓어지며 글자 이름까지 보이는 메뉴. 접었다 펴는 사이드바.",
+ "d62":"사이드 메뉴 항목을 누르면 아래로 하위 메뉴가 펼쳐지고 접히는 메뉴. 접이식 아코디언.",
+ "d63":"아이콘 막대 옆에 하위 메뉴 패널이 붙어 있어 아이콘을 바꾸면 패널 내용이 바뀌는 메뉴. 슬랙·디스코드식.",
+ "d64":"화면 가장자리에서 떨어져 둥둥 떠 있는 둥근 카드형 사이드 메뉴. 튕기듯 들어옴.",
+ "d65":"스크롤하면 카드가 아래에서 서서히 나타나며 떠오르는 효과. 랜딩 페이지 기본 등장 효과.",
+ "d66":"스크롤할 때 배경·도형·글자가 서로 다른 속도로 움직여 입체감을 주는 효과.",
+ "d67":"맨 위에 붙어 따라오는 헤더가 스크롤하면 작아지고 색이 채워지는 효과. 고정 헤더.",
+ "d68":"세로로 스크롤하는데 카드 줄이 가로로 지나가는 효과. 포트폴리오·제품 나열.",
+ "d69":"스크롤하면 작고 둥근 이미지가 화면 가득 커지는 효과. 대표 이미지 강조.",
+ "d70":"스크롤하면 흐린 문단이 한 단어씩 또렷해지는 효과. 브랜드 선언·긴 소개 문구.",
+ "d71":"여러 카드가 동시에가 아니라 열마다 시차를 두고 차례로 나타나는 효과. 스태거 애니메이션.",
+ "d72":"페이지 맨 위 막대가 읽은 만큼 채워지는 효과. 블로그·긴 글 읽기 진행률.",
+ "d73":"목록 끝에 닿으면 로딩 표시 후 항목이 계속 더 붙는 효과. SNS 피드, 더보기 버튼 없는 목록.",
+ "d74":"사이트 첫 화면 맨 위의 큰 제목·한 줄 소개·시작 버튼·대표 이미지 영역. 랜딩 페이지 첫인상.",
+ "d75":"화면 폭이 줄면 카드 칸 수가 줄고 메뉴가 햄버거로 바뀌는 레이아웃. PC·태블릿·모바일 대응.",
+ "d76":"이미지·제목·설명·버튼이 담긴 카드를 격자로 나란히 놓는 배치. 상품·글 목록.",
+ "d77":"크기가 다른 네모 칸들을 도시락처럼 꽉 맞춰 배치하는 격자. 기능 소개·애플식 랜딩.",
+ "d78":"화면을 좌우 둘로 나눠 한쪽은 메시지, 한쪽은 입력·이미지를 두는 배치. 로그인·가입 화면.",
+ "d79":"개요·기능·가격 같은 탭을 누르면 밑줄이 옮겨 가고 내용이 바뀌는 탭 메뉴.",
+ "d80":"뒤 화면이 어두워지고 가운데에 확인·취소 창이 뜨는 팝업. 삭제 확인·경고·입력 창.",
+ "d81":"버튼을 누르면 아래로 선택 목록이 펼쳐지는 메뉴. 정렬·필터·선택 상자.",
+ "d82":"아이콘에 마우스를 올리면 위에 작은 말풍선 설명이 뜨는 효과. 아이콘 이름 안내.",
+ "d83":"화면 구석에 \"저장되었습니다\" 같은 알림이 잠깐 떴다 사라지는 효과. 실행 취소 버튼 포함 가능.",
+ "d84":"여러 장의 배너·이미지를 옆으로 넘겨 보여주는 슬라이더. 점 표시와 좌우 화살표.",
+ "d85":"내용이 오기 전 회색 뼈대 모양이 반짝이며 자리를 잡는 로딩 화면. 로딩 스피너 대신 씀.",
+ "d86":"버튼에 마우스를 올리면 떠오르기·밑줄 생기기·색 채워지기 같은 반응. 호버 효과 3종.",
+ "d87":"상태가 바뀔 때 뚝 끊기지 않고 부드럽게 변하게 하는 CSS transition. 없음과 있음 비교.",
+ "d88":"반투명 젖빛 유리 카드 뒤로 색이 비쳐 보이는 스타일. 글래스모피즘, 블러 배경 카드.",
+ "d89":"스크롤을 놓으면 섹션이 화면에 딱딱 맞춰 멈추는 효과. 한 화면씩 넘기는 페이지.",
+ "d90":"좋아요 하트가 톡 튀고, 스위치가 미끄러지고, 체크가 그려지는 작은 반응들. 마이크로 인터랙션.",
+ "d91":"같은 시간 동안 움직여도 가속·감속 방식에 따라 느낌이 다른 것을 비교. linear·ease-in·ease-out 등.",
+ "d92":"목표 지점을 살짝 지나쳤다 출렁이며 멈추는 용수철 같은 움직임. 스프링 애니메이션.",
+ "d93":"움직이는 데 걸리는 시간(두레이션)과 시작 전 기다리는 시간(딜레이)을 비교.",
+ "d94":"글자가 무작위 문자로 뒤섞이다가 원래 단어로 맞춰지는 해독 효과. 해커·테크 느낌 제목.",
+ "d95":"작은 썸네일이 그대로 커지며 상세 화면의 큰 이미지가 되는 전환. 목록에서 상세로 이동.",
+ "d96":"한쪽 그림은 화면에 고정되고, 글이 스크롤되며 지나갈 때마다 그림이 바뀌는 이야기식 구성.",
+ "d97":"마우스가 가까이 가면 버튼이 자석처럼 끌려오는 효과. 포트폴리오·에이전시 사이트.",
+ "d98":"기본 화살표 대신 점과 따라오는 원으로 된 마우스 커서. 링크 위에서 원이 커짐.",
+ "d99":"마우스 위치에 따라 카드가 입체적으로 기울고 빛이 반사되는 효과. 카드·상품 이미지.",
+ "d100":"모바일 화면 아래에 홈·검색·찜·내 정보 아이콘이 있는 고정 메뉴. 선택 표시가 옮겨 다님.",
+ "d101":"오른쪽 아래 둥근 + 버튼을 누르면 작은 버튼들이 위로 펼쳐지는 메뉴. 빠른 작성·추가.",
+ "d102":"아래로 스크롤하면 하단 메뉴가 숨고 위로 올리면 다시 나타나는 효과. 화면을 넓게 쓰기.",
+ "d103":"버튼 옆에 화살표 달린 작은 창이 떠서 선택지·정보를 보여주는 효과. 드롭다운보다 자유로운 내용.",
+ "d104":"알림 종에 빨간 숫자 동그라미가 튀어나오고 종이 흔들리는 효과. 안 읽은 알림 개수.",
+ "d105":"화면 위에서 정보·성공·경고·오류 색 띠 알림이 내려오는 효과. 공지·시스템 메시지.",
+ "d106":"종 아이콘을 누르면 알림 목록 창이 펼쳐지는 효과. 안 읽은 알림은 점으로 표시.",
+ "d107":"사진을 누르면 화면이 어두워지고 사진이 크게 확대되어 보이는 창. 갤러리 크게 보기.",
+ "d108":"어두운 화면에서 커서 주변만 손전등처럼 밝게 보이는 효과. 숨은 글자·탐색 연출.",
+ "d109":"마우스를 움직이면 작은 점들이 꼬리처럼 따라오는 효과. 장난스러운 포트폴리오.",
+ "d110":"마우스 방향에 따라 앞뒤 도형이 서로 다른 만큼 움직여 입체감을 주는 효과.",
+ "d111":"목록 글자 위에 마우스를 올리면 해당 이미지가 커서를 따라 떠오르는 효과. 프로젝트 목록.",
+ "d112":"카드를 집어 들어 다른 칸으로 끌어다 놓는 효과. 칸반 보드·할 일 목록 정리."};
+// 해시태그(띄어쓰기로 구분) — 움직임(날아오는·따라가는) · 방향(위로·옆으로) · 쓰임(로딩·마우스)
+const HASH = {"d01":"빙글빙글 회전하는 반복되는 로딩",
+ "d02":"아래에서 위로 나타나는 글자 제목",
+ "d03":"말랑한 모양이바뀌는 반복되는 배경",
+ "d04":"위아래로 출렁이는 반복되는 로딩 음악",
+ "d05":"그려지는 선 체크 완료",
+ "d06":"옆으로 흐르는 반복되는 글자 띠",
+ "d07":"퍼지는 가운데서 물결 반복되는 위치",
+ "d08":"차례로 커지는 작아지는 반복되는 격자",
+ "d09":"한글자씩 나타나는 깜빡이는 글자 타이핑",
+ "d10":"흔들리는 깨지는 글자 반짝이는",
+ "d11":"회전하는 3D 입체 반복되는",
+ "d12":"사방으로 터지는 가운데서 날아가는 클릭 축하",
+ "d13":"올라가는 숫자 채워지는 통계",
+ "d14":"흐르는 섞이는 색 배경 반복되는",
+ "d15":"튀는 떨어지는 납작해지는 아래로",
+ "d16":"위아래로 출렁이는 한글자씩 글자 반복되는",
+ "d17":"나타나는 걷히는 로고 인트로",
+ "d18":"날아오는 합쳐지는 로고 인트로",
+ "d19":"옆으로 쓸고가는 화면전환 바뀌는",
+ "d20":"커지는 가운데서 동그랗게 화면전환",
+ "d21":"아래에서 위로 자라는 차례로 차트 막대",
+ "d22":"빙둘러 채워지는 차트 비율",
+ "d23":"옆으로 그려지는 선 차트",
+ "d24":"스크롤 아래에서 위로 나타나는 카드",
+ "d25":"흐르는 선 배경 반복되는",
+ "d26":"떠다니는 이어지는 점 배경 반복되는",
+ "d27":"튀어나오는 튕기는 카드 나타나는",
+ "d28":"차례로 강조되는 돌아가는 카드 반복되는",
+ "d29":"옆으로 채워지는 막대 로딩 진행",
+ "d30":"그려지는 따라가는 경로 이동",
+ "d31":"옆으로 흐르는 겹치는 배경 깊이",
+ "d32":"점프하는 회전하는 위로 포물선",
+ "d33":"튀어나오는 커지는 글자 숫자 게임",
+ "d34":"내려꽂히는 위에서 아래로 흔들리는 글자",
+ "d35":"아래에서 위로 떠오르는 반복되는 배경 방울",
+ "d36":"겹치는 합쳐지는 로고 도형",
+ "d37":"차례로 튀어나오는 색 칩",
+ "d38":"퍼지는 물결 클릭 버튼 터치",
+ "d39":"아래에서 위로 올라오는 모바일 패널",
+ "d40":"옆으로 흐르는 반복되는 글자 자막",
+ "d41":"옆에서 미끄러지는 아래쪽 자막 띠",
+ "d42":"흐르는 사선 반복되는 배경 줄무늬",
+ "d43":"옆으로 그려지는 차례로 켜지는 단계",
+ "d44":"터지는 흩날리는 떨어지는 축하 색종이",
+ "d45":"그려지는 튀어나오는 차트 숫자",
+ "d46":"줄어드는 튀어나오는 숫자 비교",
+ "d47":"옆에서 들어오는 커다란 숫자 외곽선",
+ "d48":"떠다니는 위로 배경 따옴표",
+ "d49":"올라가는 숫자 카드 대시보드",
+ "d50":"그려지는 선 목록 대시보드",
+ "d51":"빙둘러 채워지는 차트 비율",
+ "d52":"쌓이는 위로 차트 막대",
+ "d53":"색이바뀌는 칸 차트 격자",
+ "d54":"계단처럼 이어지는 차트 막대",
+ "d55":"좁아지는 아래로 차트 단계",
+ "d56":"바늘이 움직이는 반원 차트 채워지는",
+ "d57":"옆에서 나오는 덮는 어두워지는 메뉴 햄버거 모바일",
+ "d58":"옆에서 나오는 밀어내는 메뉴 햄버거",
+ "d59":"비켜나는 작아지는 드러나는 메뉴",
+ "d60":"위아래로 움직이는 아이콘 메뉴 세로",
+ "d61":"넓어지는 펼쳐지는 옆으로 메뉴 사이드바",
+ "d62":"아래로 펼쳐지는 접히는 메뉴 사이드바",
+ "d63":"바뀌는 위아래로 메뉴 사이드바 아이콘",
+ "d64":"떠있는 튕기는 옆에서 나오는 메뉴",
+ "d65":"스크롤 아래에서 위로 나타나는 카드",
+ "d66":"스크롤 겹치는 다른속도 깊이 배경",
+ "d67":"스크롤 위에 붙는 작아지는 헤더",
+ "d68":"스크롤 옆으로 지나가는 카드",
+ "d69":"스크롤 커지는 이미지",
+ "d70":"스크롤 한단어씩 또렷해지는 글자",
+ "d71":"스크롤 차례로 나타나는 아래에서 위로 카드",
+ "d72":"스크롤 옆으로 채워지는 막대 진행",
+ "d73":"스크롤 계속 붙는 아래로 로딩 목록",
+ "d74":"아래에서 위로 나타나는 첫화면 제목 버튼",
+ "d75":"줄어드는 늘어나는 칸이바뀌는 모바일 화면구성",
+ "d76":"떠오르는 차례로 카드 목록 화면구성",
+ "d77":"튀어나오는 차례로 칸 격자 화면구성",
+ "d78":"좌우 나뉘는 늘어나는 화면구성 로그인",
+ "d79":"옆으로 움직이는 밑줄 바뀌는 탭 메뉴",
+ "d80":"가운데 튀어나오는 어두워지는 팝업 확인창",
+ "d81":"아래로 펼쳐지는 목록 메뉴 선택",
+ "d82":"위로 떠오르는 말풍선 마우스 설명",
+ "d83":"옆에서 들어오는 사라지는 구석 알림",
+ "d84":"옆으로 넘어가는 반복되는 이미지 배너",
+ "d85":"반짝이는 옆으로 회색 로딩",
+ "d86":"떠오르는 채워지는 밑줄 마우스 버튼",
+ "d87":"부드럽게 바뀌는 커지는 움직이는 비교",
+ "d88":"흐릿한 비쳐보이는 떠다니는 유리 배경",
+ "d89":"스크롤 딱맞춰 멈추는 위로 한화면씩",
+ "d90":"튀는 미끄러지는 그려지는 클릭 버튼",
+ "d91":"옆으로 가속 감속 비교 원리",
+ "d92":"튕기는 출렁이는 옆으로 커지는 원리",
+ "d93":"옆으로 늦게 빨리 비교 원리",
+ "d94":"뒤섞이는 바뀌는 글자 반복되는",
+ "d95":"커지는 이어지는 사진 화면전환 상세",
+ "d96":"스크롤 고정되는 바뀌는 이야기",
+ "d97":"끌려오는 따라가는 마우스 버튼",
+ "d98":"따라가는 커지는 마우스 커서",
+ "d99":"기울어지는 입체 마우스 빛 카드",
+ "d100":"옆으로 움직이는 아래쪽 모바일 메뉴 아이콘",
+ "d101":"위로 펼쳐지는 회전하는 아래쪽 모바일 버튼",
+ "d102":"스크롤 아래로 숨는 다시나타나는 모바일 메뉴",
+ "d103":"튀어나오는 아래로 말풍선 팝업 버튼",
+ "d104":"튀어나오는 흔들리는 숫자 알림",
+ "d105":"위에서 아래로 내려오는 색이바뀌는 알림 띠",
+ "d106":"아래로 펼쳐지는 옆에서 들어오는 알림 목록",
+ "d107":"커지는 어두워지는 사진 팝업 갤러리",
+ "d108":"따라가는 비추는 어두운 마우스",
+ "d109":"따라가는 꼬리 점 마우스",
+ "d110":"움직이는 다른속도 깊이 마우스 입체",
+ "d111":"따라가는 떠오르는 사진 마우스 목록",
+ "d112":"집어드는 옆으로 끌어다놓는 마우스 카드"};
+DEMOS.forEach(d=>{d.en=EN[d.id];d.desc=DESC[d.id];d.hash=(HASH[d.id]||'').split(' ').filter(Boolean);d.cat=Object.keys(CAT).find(k=>CAT[k].split(' ').includes(d.id));d.used=USED[d.id]||[]});
 VIDEOS.forEach(v=>{v.uses=DEMOS.filter(d=>d.used.includes(v.id)).map(d=>d.id)});

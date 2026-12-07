@@ -31,6 +31,9 @@ h2{font-size:13px;letter-spacing:.12em;color:var(--mut);margin:32px 0 14px}
 .card.selected{outline:3px solid var(--ac);outline-offset:-3px}
 .media{aspect-ratio:16/9;background:#000;display:block;width:100%;overflow:hidden;cursor:pointer}
 .media>*{width:100%;height:100%;border:0;object-fit:cover;display:block;pointer-events:none}
+#q{flex:1;min-width:220px;max-width:460px;padding:9px 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit;outline:none}#q:focus{border-color:var(--ac)}
+.info .ds{margin:4px 0 2px;font-size:13px;line-height:1.45;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.info .hs{margin:4px 0 0;display:flex;flex-wrap:wrap;gap:4px 8px;font-size:12.5px}.info .hs a{color:var(--ac);cursor:pointer}.info .hs a:hover{text-decoration:underline}
 .info em{font-style:normal;font-weight:500;color:var(--mut);font-size:13px}.info{padding:12px 16px 6px}.info b{display:block}.info small{color:var(--mut)}
 .links{display:flex;gap:4px;flex-wrap:wrap;padding:2px 16px 8px;font-size:12px;color:var(--mut);align-items:center}
 .links button,.chips button{padding:1px 9px;font-size:12px;border-radius:8px}
@@ -57,6 +60,7 @@ dialog::backdrop{background:#000c}
 <header>
   <h1>🎞 모션 레퍼런스</h1>
   <div class="tabs"><button data-v="full">🎬 완성 레퍼런스</button><button data-v="part">🧩 부분 모션</button></div>
+  <input id="q" type="search" placeholder="🔍 이름·영어·설명으로 찾기 (예: 옆에서 나오는 메뉴)" autocomplete="off">
   <button id="catalog" title="전체 목록 문서 링크 — AI에게 한 번에 전달">📚 카탈로그 링크</button>
   <button id="theme">☀ / 🌙</button>
 </header>
@@ -90,8 +94,8 @@ dialog::backdrop{background:#000c}
   <pre id="lpre"></pre>
 </dialog>
 
-<script src="data.js?v=mxcoqq6n"></script>
-<script src="specs.js?v=mxcoqq6n"></script>
+<script src="data.js?v=mxcpjqp8"></script>
+<script src="specs.js?v=mxcpjqp8"></script>
 <script>
 const $=s=>document.querySelector(s), pad=n=>String(n).padStart(2,'0');
 const esc=t=>t.replace(/&/g,'&amp;').replace(/"/g,'&quot;');
@@ -102,7 +106,12 @@ const FULL=VIDEOS.map(v=>({...v,kind:'v'})), PART=DEMOS.map(d=>({...d,kind:'d'})
 const ALL=Object.fromEntries([...FULL,...PART].map(x=>[x.id,{...x,url:PUBLIC+'specs/'+x.id+'.md'}]));
 const CATS={full:[...new Set(FULL.map(x=>x.cat))],part:Object.keys(CAT)};
 let view=localStorage.view||'full', cat={full:'',part:''}, sel=new Set(), lbL=[], cur=0, hero=0, sound=false;
-const listOf=v=>(v==='full'?FULL:PART).filter(x=>!cat[v]||x.cat===cat[v]).map(x=>ALL[x.id]);
+// 검색: 낱말마다 이름·영어 이름·설명·분류·태그에서 찾아, 많이 맞는 순서로 보여줌
+const hay=x=>[x.title,x.en,x.desc,x.cat,x.sub,x.tone,x.summary,(x.tags||[]).join(' '),(x.hash||[]).join(' ')].join(' ').toLowerCase();
+const words=()=>$('#q').value.toLowerCase().replace(/#/g,' ').split(/\s+/).filter(Boolean);
+const score=(x,w)=>{const s=hay(x),t=(x.title+' '+(x.en||'')).toLowerCase();return w.reduce((n,k)=>n+(s.includes(k)?(t.includes(k)?3:1):(k.length>=3&&/[가-힣]/.test(k)&&s.includes(k.slice(0,2))?.5:0)),0)};
+const hits=v=>{const w=words(),l=v==='full'?FULL:PART;return w.length?l.map(x=>[x,score(x,w)]).filter(a=>a[1]>0).sort((a,b)=>b[1]-a[1]).map(a=>a[0]):l};
+const listOf=v=>hits(v).filter(x=>!cat[v]||x.cat===cat[v]).map(x=>ALL[x.id]);
 
 const thumb=x=>x.kind==='v'?`<video src="${x.file}#t=3" muted playsinline preload="metadata"></video>`:`<iframe srcdoc="${esc(doc(x.code))}" loading="lazy"></iframe>`;
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1800)};
@@ -135,18 +144,18 @@ setInterval(()=>{const v=$('#stage video');if(!v)return;const t=v.currentTime;$(
 
 function render(){
   const l=listOf(view);
-  document.querySelectorAll('.tabs button').forEach(b=>{b.classList.toggle('on',b.dataset.v===view);b.textContent=(b.dataset.v==='full'?`🎬 완성 레퍼런스 ${FULL.length}`:`🧩 부분 모션 ${PART.length}`)});
+  document.querySelectorAll('.tabs button').forEach(b=>{b.classList.toggle('on',b.dataset.v===view);const q=words().length,n=v=>q?hits(v).length+'/':'';b.textContent=(b.dataset.v==='full'?`🎬 완성 레퍼런스 ${n('full')}${FULL.length}`:`🧩 부분 모션 ${n('part')}${PART.length}`)});
   $('#hero').style.display=view==='full'?'':'none';
   $('#stats').innerHTML=`<div><b>${FULL.length}</b>완성 레퍼런스</div><div><b>${PART.length}</b>부분 모션</div><div><b>${PART.filter(d=>d.used.length).length}</b>완성 영상에 쓰인 모션</div><div><b>8초</b>1080p · 30fps · 배경음</div>`;
   $('#ttl').textContent=view==='full'?'완성 레퍼런스 — 호버하면 미리보기, 클릭하면 크게':'부분 모션 — 그대로 복사해서 쓰는 코드 조각';
   $('#filter').innerHTML='<small>분류</small>';
-  ['',...CATS[view]].forEach(c=>{const b=document.createElement('button');b.textContent=(c||'전체')+' '+(view==='full'?FULL:PART).filter(x=>!c||x.cat===c).length;
+  ['',...CATS[view]].forEach(c=>{const b=document.createElement('button');b.textContent=(c||'전체')+' '+hits(view).filter(x=>!c||x.cat===c).length;
     b.className=cat[view]===c?'on':'';b.onclick=()=>{cat[view]=c;hero=0;render();if(view==='full')showHero()};$('#filter').append(b)});
   $('#wall').innerHTML='';
   l.forEach((x,i)=>{
     const c=document.createElement('div');c.className='card'+(sel.has(x.id)?' selected':'');
     c.innerHTML=`<label class="sel"><input type="checkbox" ${sel.has(x.id)?'checked':''}></label><span class="badge">${x.kind==='v'?x.sub:x.cat}</span>
-      <div class="media">${thumb(x)}</div><div class="info"><b>${x.title}${x.en?` <em>${x.en}</em>`:""}</b><small>${x.kind==='v'?x.cat+' · '+x.tone+' · 쓰인 모션 '+x.uses.length+'개':(x.used.length?'완성 영상 '+x.used.length+'편에 쓰임':'단독 샘플')}</small></div>
+      <div class="media">${thumb(x)}</div><div class="info"><b>${x.title}${x.en?` <em>${x.en}</em>`:""}</b>${x.desc?`<p class="ds">${x.desc}</p>`:""}${x.hash&&x.hash.length?`<p class="hs">${x.hash.map(t=>`<a data-h="${t}">#${t}</a>`).join("")}</p>`:""}<small>${x.kind==='v'?x.cat+' · '+x.tone+' · 쓰인 모션 '+x.uses.length+'개':(x.used.length?'완성 영상 '+x.used.length+'편에 쓰임':'단독 샘플')}</small></div>
       <div class="links"></div>
       <div class="act"><button data-a="ai">AI용 복사</button><button data-a="link">링크 복사</button><button data-a="${x.kind==='v'?'mp4':'md'}">다운로드</button></div>`;
     if(x.kind==='d')chips(c.querySelector('.links'),x,'쓰인 곳',3);
@@ -180,6 +189,8 @@ $('#dlg').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')open(lbL,cur-1);
 document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>act(b.dataset.l,[lbL[cur]]));
 document.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{const k=b.dataset.b;
   if(k==='all'){listOf(view).forEach(x=>sel.add(x.id));render()}else if(k==='clr'){sel.clear();render()}else act(k,[...sel].map(id=>ALL[id]));selbar()});
+$('#q').oninput=()=>{if(words().length){const v=hits('part').length>=hits('full').length?'part':'full';if(v!==view){view=v;localStorage.view=v}}render();if(view==='full')showHero()};
+$('#wall').addEventListener('click',e=>{const t=e.target.closest('[data-h]');if(!t)return;e.stopPropagation();$('#q').value='#'+t.dataset.h;$('#q').oninput();scrollTo({top:0,behavior:'smooth'})},true);
 $('#catalog').onclick=()=>copy(PUBLIC+'specs/index.md','카탈로그 링크 복사됨 — AI에게 주소만 주세요');
 document.documentElement.dataset.t=localStorage.t||'dark';
 render();selbar();if(view==='full')showHero();
