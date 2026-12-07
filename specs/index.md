@@ -83,7 +83,7 @@ AI에게 이 문서의 링크를 주고 "목록에서 ○○ 레퍼런스를 참
   - 스펙: https://psy88620.github.io/motion-refs/specs/lathe_process.md
   - 영상: https://psy88620.github.io/motion-refs/videos/lathe_process.mp4
 
-# 2. 부분 모션 181종 (복사해서 바로 사용, 완성 레퍼런스에 쓰인 모션 포함)
+# 2. 부분 모션 230종 (복사해서 바로 사용, 완성 레퍼런스에 쓰인 모션 포함)
 ## 화면 구성
 - 카드 오버슈트 등장 (Card overshoot entrance): 카드가 튀어나와 살짝 지나쳤다가 제자리에 안착하는 등장 효과(오버슈트). 카드 목록 등장. (쓰임: explain, deck_kpi, deck_team) — https://psy88620.github.io/motion-refs/specs/d27.md
 - 활성 카드 순환 강조 (Active card highlight cycle): 카드 여러 장 중 하나씩 돌아가며 강조되는 효과. 단계 설명·기능 소개 순환. (쓰임: explain, deck_team, deck_agenda, lathe_process) — https://psy88620.github.io/motion-refs/specs/d28.md
@@ -98,6 +98,12 @@ AI에게 이 문서의 링크를 주고 "목록에서 ○○ 레퍼런스를 참
 - 기능 소개 3단 (Feature section (3-column)): "왜 우리 서비스인가요?" 제목 아래 아이콘·제목·설명이 담긴 카드 3개를 나란히 두는 소개 구역. 랜딩 페이지 필수 구성. — https://psy88620.github.io/motion-refs/specs/d146.md
 - 지그재그 배치 (Zigzag layout (alternating rows)): 그림과 글을 한 줄은 왼쪽·오른쪽, 다음 줄은 반대로 번갈아 놓는 배치. 스크롤하면 좌우에서 들어옴. 기능 설명 페이지. — https://psy88620.github.io/motion-refs/specs/d147.md
 - 푸터 (Footer (reveal footer)): 페이지 맨 아래 회사 정보·링크 묶음·저작권이 들어가는 영역. 본문이 위로 걷히며 뒤에 있던 푸터가 드러나는 방식. — https://psy88620.github.io/motion-refs/specs/d148.md
+- 로그인 화면 (Login screen (sign-in page)): 한쪽은 브랜드 그림, 다른 쪽은 아이디·비밀번호 칸과 로그인 버튼, 소셜 로그인 버튼이 차례로 나타나는 화면. 모든 서비스의 첫 화면. — https://psy88620.github.io/motion-refs/specs/d194.md
+- 대시보드 배치 (Dashboard layout (admin layout)): 왼쪽 메뉴, 위 검색줄, 숫자 카드 줄, 큰 차트, 표가 한 화면에 짜인 관리 화면 배치. 관리자·통계 화면. — https://psy88620.github.io/motion-refs/specs/d195.md
+- 빈 화면 안내 (Empty state): 아직 내용이 없을 때 빈 화면 대신 귀여운 그림·"아직 저장한 항목이 없어요" 문구·바로가기 버튼을 보여 주는 화면. 장바구니·검색 결과 없음. — https://psy88620.github.io/motion-refs/specs/d196.md
+- 404 페이지 (404 error page (not found)): 없는 주소로 들어왔을 때 크게 404를 보여 주고 숫자가 둥실 떠다니며 "홈으로" 버튼을 주는 오류 화면. 재미있는 그림을 곁들이기도 함. — https://psy88620.github.io/motion-refs/specs/d197.md
+- 타임라인 (Timeline): 세로 선을 따라 날짜별 사건이 점과 카드로 차례로 나타나는 배치. 연혁·주문 배송 단계·이력. — https://psy88620.github.io/motion-refs/specs/d198.md
+- 고객 후기 슬라이드 (Testimonial slider): 별점·후기 글·이름과 사진이 담긴 카드가 몇 초마다 바뀌며 아래 점으로 순서를 보여 주는 구역. 랜딩 페이지 신뢰 쌓기. — https://psy88620.github.io/motion-refs/specs/d199.md
 
 ## 버튼
 - 탭 리플 (Tap ripple): 누른 자리에서 물결이 퍼지는 버튼 터치 효과(리플). 머티리얼 디자인 버튼 반응. (쓰임: app) — https://psy88620.github.io/motion-refs/specs/d38.md
@@ -110,6 +116,9 @@ AI에게 이 문서의 링크를 주고 "목록에서 ○○ 레퍼런스를 참
 - 테두리 빛 도는 버튼 (Animated gradient border button (glow)): 버튼 테두리를 따라 빛줄기가 빙글빙글 돌고 은은하게 번지는 효과. 시작하기·핵심 행동 버튼. — https://psy88620.github.io/motion-refs/specs/d126.md
 - 쉬머 버튼 (Shimmer button): 버튼 위로 빛줄기가 주기적으로 스윽 지나가는 효과. 업그레이드·결제 버튼에 눈길 끌기. — https://psy88620.github.io/motion-refs/specs/d127.md
 - 필터 칩 (Filter chips): 전체·디자인·개발처럼 둥근 칩을 눌러 여러 개를 골라 목록을 거르는 버튼 묶음. 고르면 체크와 색이 생김. — https://psy88620.github.io/motion-refs/specs/d128.md
+- 좋아요 하트 버튼 (Like button (heart burst)): 하트를 누르면 빨갛게 채워지며 톡 튀고 주변으로 작은 점들이 터지는 버튼. 숫자도 하나 오름. SNS·찜하기. — https://psy88620.github.io/motion-refs/specs/d190.md
+- 복사 버튼 (Copy to clipboard button): 코드나 링크 옆 복사 버튼을 누르면 아이콘이 초록 체크로 바뀌고 "복사됨!" 말풍선이 잠깐 뜨는 버튼. 개발 문서·공유 링크. — https://psy88620.github.io/motion-refs/specs/d191.md
+- 다크모드 전환 버튼 (Dark mode toggle (theme switch)): 해·달 버튼을 누르면 해가 돌아 달로 바뀌고 화면 전체가 밝은 색↔어두운 색으로 부드럽게 바뀌는 버튼. 테마 설정. — https://psy88620.github.io/motion-refs/specs/d192.md
 
 ## 입력·폼
 - 플로팅 라벨 (Floating label input): 입력칸 안에 있던 안내 글자가 입력을 시작하면 위로 작게 올라가는 입력창. 로그인·회원가입 폼. — https://psy88620.github.io/motion-refs/specs/d113.md
@@ -122,6 +131,14 @@ AI에게 이 문서의 링크를 주고 "목록에서 ○○ 레퍼런스를 참
 - 별점 평가 (Star rating): 별을 차례로 눌러 점수를 매기는 입력. 누를 때마다 별이 톡 튀고 아래에 "좋아요" 같은 문구가 바뀜. 리뷰·후기. — https://psy88620.github.io/motion-refs/specs/d120.md
 - 비밀번호 강도 표시 (Password strength meter): 비밀번호를 입력할수록 아래 막대가 빨강→주황→초록으로 차오르며 "약함·강함"을 알려 주는 효과. 눈 아이콘으로 보기. — https://psy88620.github.io/motion-refs/specs/d121.md
 - 날짜 선택 (Date picker): 입력칸을 누르면 달력이 펼쳐지고 날짜를 골라 넣는 입력. 예약·일정·생년월일. — https://psy88620.github.io/motion-refs/specs/d122.md
+- 토글 스위치 (Toggle switch): 켜기·끄기를 고르는 동그란 손잡이 스위치. 누르면 손잡이가 옆으로 미끄러지며 색이 켜짐. 설정 화면 필수. — https://psy88620.github.io/motion-refs/specs/d182.md
+- 체크박스 체크 애니메이션 (Animated checkbox): 네모 칸을 누르면 색이 차고 체크 표시가 쓱 그려지며, 할 일 글자에 줄이 그어지는 효과. 할 일 목록·약관 동의. — https://psy88620.github.io/motion-refs/specs/d183.md
+- 수량 조절 버튼 (Quantity stepper (+/−)): − 숫자 + 모양으로 눌러서 개수를 하나씩 늘리고 줄이는 입력. 숫자가 위아래로 굴러 바뀌고 합계도 따라 바뀜. 장바구니. — https://psy88620.github.io/motion-refs/specs/d184.md
+- 자동완성 검색 (Autocomplete (typeahead)): 검색창에 글자를 치면 아래에 맞는 추천어 목록이 뜨고, 친 부분은 굵게 표시되는 입력. 화살표로 골라 넣음. 지도·쇼핑 검색. — https://psy88620.github.io/motion-refs/specs/d185.md
+- 태그 입력 (Tag input (chips input)): 낱말을 치고 엔터를 누르면 둥근 태그 칩으로 바뀌어 쌓이고, ×로 지울 수 있는 입력칸. 관심사·키워드·받는 사람. — https://psy88620.github.io/motion-refs/specs/d186.md
+- 색상 선택 (Color picker (swatches)): 여러 색 동그라미 중 하나를 누르면 테두리 고리가 옮겨 가고 미리보기 색과 색상 코드가 바뀌는 입력. 테마·상품 옵션. — https://psy88620.github.io/motion-refs/specs/d187.md
+- 검색 되는 선택 상자 (Searchable select (combobox)): ▾ 선택 상자를 누르면 목록 맨 위에 검색칸이 생겨, 글자를 쳐서 긴 목록을 걸러 고르는 입력. 국가·지역·학교 선택. — https://psy88620.github.io/motion-refs/specs/d188.md
+- 글자 수 세기 (Character counter): 글을 쓰는 동안 오른쪽 아래 "23/40"처럼 글자 수가 세지고, 한도에 가까우면 주황, 넘으면 빨갛게 변하는 입력칸. 후기·자기소개. — https://psy88620.github.io/motion-refs/specs/d189.md
 
 ## 메뉴
 - 오버레이 드로어 (Overlay drawer (off-canvas)): 햄버거 버튼을 누르면 옆에서 메뉴가 튀어나와 화면 위를 덮고 뒤는 어두워지는 메뉴. 가장 흔한 모바일 메뉴. — https://psy88620.github.io/motion-refs/specs/d57.md
@@ -145,6 +162,7 @@ AI에게 이 문서의 링크를 주고 "목록에서 ○○ 레퍼런스를 참
 - 고정 탭 (Sticky tabs (scrollspy)): 스크롤해도 탭 줄이 화면 위에 붙어 있고, 지금 보고 있는 구역의 탭이 저절로 켜지는 탭. 상품 상세(정보·리뷰·문의). — https://psy88620.github.io/motion-refs/specs/d137.md
 - 배지 탭 (Badge tabs (tabs with counters)): 탭 이름 옆에 빨간 숫자 배지가 붙어 새 소식 개수를 알려 주는 탭. 탭을 열면 숫자가 사라짐. 메일함·알림함. — https://psy88620.github.io/motion-refs/specs/d138.md
 - 세로 탭 (Vertical tabs): 탭 목록이 왼쪽에 세로로 놓이고 고른 탭의 내용이 오른쪽에 바뀌어 나오는 탭. 설정 화면·마이페이지. — https://psy88620.github.io/motion-refs/specs/d139.md
+- FAQ 아코디언 (FAQ accordion): 질문을 누르면 그 아래 답이 부드럽게 펼쳐지고 다른 질문은 접히는 목록. + 표시가 돌아 ×가 됨. 자주 묻는 질문·고객센터. — https://psy88620.github.io/motion-refs/specs/d193.md
 
 ## 하단메뉴
 - 하단 시트 슬라이드업 (Bottom sheet slide-up): 화면 아래에서 패널이 쓱 올라오는 하단 시트. 모바일 옵션 선택·입력 창. (쓰임: app) — https://psy88620.github.io/motion-refs/specs/d39.md
@@ -168,6 +186,9 @@ AI에게 이 문서의 링크를 주고 "목록에서 ○○ 레퍼런스를 참
 - 쿠키 동의 바 (Cookie consent banner): 사이트에 처음 들어오면 아래에서 "쿠키를 사용합니다 · 동의" 막대가 올라오고 동의를 누르면 내려가는 알림. — https://psy88620.github.io/motion-refs/specs/d149.md
 - 온보딩 투어 (Product tour (onboarding coachmarks)): 처음 온 사용자에게 화면의 버튼을 하나씩 밝게 비추며 "여기서 새 글을 쓰세요" 같은 말풍선으로 안내하는 효과. — https://psy88620.github.io/motion-refs/specs/d150.md
 - 사이드 패널 (Side panel (slide-over sheet)): 목록에서 하나를 누르면 화면 오른쪽에서 상세 정보 패널이 미끄러져 들어오고 뒤는 어두워지는 창. 주문 상세·편집 창. — https://psy88620.github.io/motion-refs/specs/d151.md
+- 삭제 확인 창 (Confirmation dialog (destructive action)): 지우기 같은 되돌릴 수 없는 일 앞에서 "정말 삭제할까요?"를 묻는 작은 창. 빨간 삭제 버튼과 취소 버튼을 나란히 둠. — https://psy88620.github.io/motion-refs/specs/d200.md
+- 완료 체크 애니메이션 (Success checkmark animation): 결제·제출이 끝나면 동그라미가 그려지고 그 안에 체크 표시가 쓱 그어진 뒤 톡 튀며 "완료" 문구가 나오는 효과. — https://psy88620.github.io/motion-refs/specs/d201.md
+- 실행 취소 토스트 (Undo toast (snackbar with undo)): 지우면 바로 사라지는 대신 아래에 "삭제했어요 · 실행 취소" 알림이 몇 초 떠 있고, 누르면 원래대로 돌아오는 효과. 메일·할 일 앱. — https://psy88620.github.io/motion-refs/specs/d202.md
 
 ## 텍스트 효과
 - 텍스트 마스크 리빌 (Text mask reveal): 글자가 보이지 않는 선 아래에서 쑥 올라오며 나타나는 제목 등장 효과. 영상 오프닝·섹션 제목. (쓰임: logo_reveal, kinetic_type, info_timeline, ba_slider, explain, product, brand, news, deck_open, deck_agenda, deck_chapter, deck_kpi, deck_chart, deck_roadmap, deck_quote, deck_thanks) — https://psy88620.github.io/motion-refs/specs/d02.md
@@ -186,6 +207,9 @@ AI에게 이 문서의 링크를 주고 "목록에서 ○○ 레퍼런스를 참
 - 단어 바꿔 끼우기 (Rotating words (word swap)): "우리는 ○○을 돕습니다"의 ○○ 자리 낱말만 위로 굴러가며 계속 바뀌는 효과. 히어로 문구. — https://psy88620.github.io/motion-refs/specs/d154.md
 - 블러 인 텍스트 (Blur-in text): 흐릿하게 번진 낱말들이 차례로 초점이 맞듯 또렷해지며 나타나는 효과. 감성적인 제목·영상 자막. — https://psy88620.github.io/motion-refs/specs/d155.md
 - 숫자 굴러가기 (Odometer (rolling numbers)): 숫자 각 자리가 슬롯머신처럼 위아래로 굴러가며 새 값으로 바뀌는 효과. 누적 방문자·실시간 카운터. — https://psy88620.github.io/motion-refs/specs/d156.md
+- 네온 글자 (Neon text (glow sign)): 글자 둘레가 형광등처럼 번쩍 빛나고 가끔 지지직 깜빡이는 효과. 밤거리 간판·게임·이벤트. — https://psy88620.github.io/motion-refs/specs/d203.md
+- 원을 따라 도는 글자 (Circular text (rotating text ring)): 글자가 동그라미 둘레를 따라 놓여 천천히 빙글빙글 도는 효과. 가운데에 아이콘·버튼. "스크롤 해 보세요" 배지·도장 로고. — https://psy88620.github.io/motion-refs/specs/d204.md
+- 입체(3D) 글자 (3D extruded text): 글자 뒤에 그림자를 여러 겹 쌓아 두께가 있는 입체 글자처럼 보이게 하고 살짝 기울여 흔드는 효과. 게임 타이틀·포스터. — https://psy88620.github.io/motion-refs/specs/d205.md
 
 ## 배경 효과
 - 파티클 버스트 (Particle burst): 가운데서 작은 점들이 사방으로 터져 나가는 효과. 클릭 축하·좋아요·폭발 연출. (쓰임: ad, logo_reveal) — https://psy88620.github.io/motion-refs/specs/d12.md
@@ -202,6 +226,8 @@ AI에게 이 문서의 링크를 주고 "목록에서 ○○ 레퍼런스를 참
 - 빛나는 격자 (Glowing grid background): 모눈종이 같은 격자 무늬 위를 빛이 천천히 돌아다니며 그 부분 선만 밝게 빛나는 배경. 테크·개발 도구 사이트. — https://psy88620.github.io/motion-refs/specs/d159.md
 - 별빛 우주 (Starfield (warp stars)): 별들이 화면 가운데서 바깥쪽으로 쏟아지듯 날아와 우주를 빠르게 나아가는 느낌의 배경. 게임·우주·인트로. — https://psy88620.github.io/motion-refs/specs/d160.md
 - 물결 웨이브 (Animated wave background (SVG waves)): 화면 아래쪽에 겹겹의 물결이 서로 다른 속도로 출렁이며 흐르는 배경. 히어로 하단·바다·음료. — https://psy88620.github.io/motion-refs/specs/d161.md
+- 액체 방울 (메타볼) (Metaballs (gooey blobs)): 동그란 방울들이 서로 가까워지면 물방울처럼 끈적하게 붙었다가 떨어지는 효과. 로딩·배경·버튼 장식. — https://psy88620.github.io/motion-refs/specs/d206.md
+- 클릭 물결 배경 (Click ripple background (water ripple)): 화면을 누른 자리에서 물에 돌을 던진 듯 동그란 물결이 여러 겹 퍼져 나가는 배경. 인트로·인터랙티브 페이지. — https://psy88620.github.io/motion-refs/specs/d207.md
 
 ## 스크롤
 - 스크롤 연동 리빌 (Scroll-triggered reveal): 스크롤해서 카드가 화면에 들어오면 아래에서 떠오르며 나타나는 효과. 스크롤 리빌. — https://psy88620.github.io/motion-refs/specs/d24.md
@@ -220,6 +246,8 @@ AI에게 이 문서의 링크를 주고 "목록에서 ○○ 레퍼런스를 참
 - 맨 위로 버튼 (Back to top button): 아래로 어느 정도 내려가면 구석에 ↑ 버튼이 나타나고, 누르면 부드럽게 맨 위로 올라가는 버튼. 긴 페이지 필수. — https://psy88620.github.io/motion-refs/specs/d162.md
 - 스크롤스파이 목차 (Scrollspy table of contents): 옆의 목차가 지금 읽고 있는 구역을 따라 저절로 강조되는 효과. 문서·블로그·설명서. — https://psy88620.github.io/motion-refs/specs/d163.md
 - 스크롤로 영상 넘기기 (Scroll-scrubbed animation (scroll scrubbing)): 스크롤을 재생 막대처럼 써서 내리는 만큼 제품이 돌아가고 장면이 진행되는 효과. 애플 제품 페이지식. — https://psy88620.github.io/motion-refs/specs/d164.md
+- 스크롤 안내 아이콘 (Scroll down indicator): 첫 화면 아래쪽에 마우스 모양 안에서 점이 내려가거나 ∨ 화살표가 차례로 깜빡이며 "아래로 내려 보세요"를 알려 주는 표시. 히어로 하단. — https://psy88620.github.io/motion-refs/specs/d208.md
+- 스크롤하면 작아지는 헤더 (Shrinking header on scroll): 처음엔 크고 넉넉하던 상단 헤더가 스크롤을 내리면 얇게 줄어들고 로고도 작아지며 그림자가 생기는 효과. 쇼핑몰·블로그. — https://psy88620.github.io/motion-refs/specs/d209.md
 
 ## 로딩
 - 궤도 로더 (Orbit loader): 세 개의 원 테두리가 서로 다른 속도로 도는 로딩 표시. 기다리는 동안 보여주는 빙글빙글 스피너. — https://psy88620.github.io/motion-refs/specs/d01.md
@@ -229,6 +257,9 @@ AI에게 이 문서의 링크를 주고 "목록에서 ○○ 레퍼런스를 참
 - 원형 진행률 (Circular progress (progress ring)): 동그란 고리가 빙 둘러 차오르며 가운데 퍼센트 숫자가 올라가는 진행 표시. 업로드·달성률·타이머. — https://psy88620.github.io/motion-refs/specs/d165.md
 - 점 세 개 로딩 (Typing indicator (three dots)): 채팅에서 상대가 입력 중일 때 말풍선 속 점 세 개가 통통 튀다가 답장이 나타나는 효과. 챗봇·메신저. — https://psy88620.github.io/motion-refs/specs/d166.md
 - 상단 얇은 로딩 바 (Top loading bar (page progress)): 페이지를 옮길 때 화면 맨 위에 얇은 빛나는 막대가 빠르게 차오르다 사라지는 로딩. 유튜브·깃허브식. — https://psy88620.github.io/motion-refs/specs/d167.md
+- 흐린 사진이 선명해지는 로딩 (Blur-up image loading (progressive image)): 사진이 다 받아지기 전엔 뿌옇게 흐린 작은 그림을 먼저 보여 주다가, 다 받아지면 또렷하게 바뀌는 로딩. 사진 많은 피드·블로그. — https://psy88620.github.io/motion-refs/specs/d210.md
+- 앱 시작 화면 (스플래시) (Splash screen (app launch)): 앱을 켜면 가운데 로고가 톡 튀어 나왔다가 크게 커지며 사라지고 첫 화면이 드러나는 시작 화면. 모바일 앱 실행. — https://psy88620.github.io/motion-refs/specs/d211.md
+- 단계 문구가 바뀌는 로딩 (Loading with status messages): 기다리는 동안 "업로드 중… → 분석 중… → 거의 다 됐어요"처럼 지금 하는 일을 문구로 바꿔 알려 주는 로딩. AI 생성·파일 변환. — https://psy88620.github.io/motion-refs/specs/d212.md
 
 ## 차트·숫자
 - 카운트업 숫자 (Count-up number): 숫자가 0부터 목표값까지 빠르게 올라가는 효과. 실적·통계·방문자 수 강조. (쓰임: app, news, deck_kpi, deck_compare, info_timeline) — https://psy88620.github.io/motion-refs/specs/d13.md
@@ -250,6 +281,19 @@ AI에게 이 문서의 링크를 주고 "목록에서 ○○ 레퍼런스를 참
 - 영역 차트 (Area chart): 꺾은선 아래를 반투명 색으로 채운 차트가 왼쪽부터 펼쳐지는 효과. 방문자·매출 추이. — https://psy88620.github.io/motion-refs/specs/d169.md
 - 실시간 갱신 차트 (Real-time updating chart (live chart)): 새 값이 들어올 때마다 막대가 오른쪽에 붙고 옛 값은 왼쪽으로 밀려나는 실시간 차트. 주식·서버 모니터링. — https://psy88620.github.io/motion-refs/specs/d170.md
 
+## 미디어
+- 전후 비교 슬라이더 (Before/after comparison slider): 한 사진 위에 전·후 두 장을 겹쳐 놓고 가운데 손잡이를 좌우로 밀어 차이를 비교하는 장치. 보정·리모델링·성능 비교. — https://psy88620.github.io/motion-refs/specs/d218.md
+- 영상 재생 컨트롤 (Video player controls): 영상 아래에 재생/정지·진행 막대·시간·음량·전체 화면 버튼이 모인 막대. 가만히 있으면 숨고 마우스를 움직이면 다시 나타남. 유튜브·강의 영상. — https://psy88620.github.io/motion-refs/specs/d219.md
+- 음악 파형 (Audio waveform player): 음성·음악의 크기를 세로 막대로 늘어놓은 파형이 재생될수록 왼쪽부터 색이 칠해지는 플레이어. 음성 메시지·팟캐스트. — https://psy88620.github.io/motion-refs/specs/d220.md
+- 스토리 진행 막대 (Stories progress bar (Instagram-style)): 화면 맨 위에 짧은 막대들이 나란히 있고 지금 보는 장의 막대가 차오르면 다음 장으로 넘어가는 형식. 인스타그램 스토리·온보딩. — https://psy88620.github.io/motion-refs/specs/d221.md
+- 사진 썸네일 갤러리 (Thumbnail gallery (image viewer)): 큰 사진 아래에 작은 사진(썸네일) 줄이 있어, 작은 것을 고르면 테두리가 옮겨 가고 큰 사진이 바뀌는 보기. 쇼핑몰 상품 사진. — https://psy88620.github.io/motion-refs/specs/d222.md
+
+## 목록·표
+- 표 정렬 (Sortable table): 표 머리글(이름·점수)을 누르면 그 기준으로 줄들이 위아래로 미끄러지며 다시 정렬되고 ▲▼ 표시가 바뀌는 표. 성적표·관리 목록. — https://psy88620.github.io/motion-refs/specs/d227.md
+- 끌어서 순서 바꾸기 (Drag to reorder list (sortable list)): 목록의 한 줄을 손잡이(⋮⋮)로 집어 올려 위아래로 끌면 다른 줄들이 비켜 주며 순서가 바뀌는 목록. 할 일 우선순위·재생목록. — https://psy88620.github.io/motion-refs/specs/d228.md
+- 폴더 트리 (Tree view (folder tree)): 폴더 앞의 ▸를 누르면 돌아가며 안의 파일들이 아래로 펼쳐지고, 다시 누르면 접히는 계층 목록. 파일 탐색기·조직도·카테고리. — https://psy88620.github.io/motion-refs/specs/d229.md
+- 겹친 프로필 사진 묶음 (Avatar group (avatar stack)): 여러 사람의 동그란 프로필 사진을 살짝 겹쳐 한 줄로 보여 주고 "+5"로 나머지 수를 표시하는 묶음. 마우스를 올리면 펼쳐지며 이름이 보임. 참여자·공동 작업자. — https://psy88620.github.io/motion-refs/specs/d230.md
+
 ## 전환
 - 와이프 전환 (Wipe transition): 색 면이 화면을 쓸고 지나가며 장면이 바뀌는 와이프 전환. 슬라이드·영상 장면 전환. (쓰임: ad, brand, deck_chapter, countdown) — https://psy88620.github.io/motion-refs/specs/d19.md
 - 원형 마스크 전환 (Circle mask transition (circular reveal)): 원이 점점 커지며 다음 화면을 드러내는 원형 마스크 전환. 테마 전환·페이지 이동. (쓰임: kinetic_type) — https://psy88620.github.io/motion-refs/specs/d20.md
@@ -258,6 +302,8 @@ AI에게 이 문서의 링크를 주고 "목록에서 ○○ 레퍼런스를 참
 - 밀어내는 페이지 전환 (Push page transition (iOS slide)): 다음 화면이 오른쪽에서 들어오면서 지금 화면은 왼쪽으로 조금 밀려나며 어두워지는 전환. 아이폰 앱 화면 이동. — https://psy88620.github.io/motion-refs/specs/d172.md
 - 카드 뒤집기 (Card flip (3D flip)): 카드가 입체적으로 빙글 뒤집히며 뒷면 내용이 나오는 효과. 단어 카드·퀴즈·명함·앞뒤 비교. — https://psy88620.github.io/motion-refs/specs/d173.md
 - 햄버거→X 아이콘 모핑 (Hamburger to close icon morph): 세 줄 메뉴 아이콘(햄버거)을 누르면 줄들이 돌아가며 X(닫기)나 화살표로 바뀌는 효과. 메뉴 열기·닫기 버튼. — https://psy88620.github.io/motion-refs/specs/d174.md
+- 카드 확대 전환 (Expand card transition (container transform)): 목록의 카드 하나를 누르면 그 카드가 그대로 커지며 화면 전체를 채우고 상세 내용이 나타나는 전환. 앱스토어 카드·갤러리. — https://psy88620.github.io/motion-refs/specs/d213.md
+- 큐브 페이지 전환 (3D cube page transition): 화면이 정육면체의 한 면처럼 돌아가며 옆면의 다음 화면이 나타나는 입체 전환. 스토리·온보딩·프레젠테이션. — https://psy88620.github.io/motion-refs/specs/d214.md
 
 ## 마우스
 - 커스텀 커서 (Custom cursor (cursor follower)): 기본 화살표 대신 점과 따라오는 원으로 된 마우스 커서. 링크 위에서 원이 커짐. — https://psy88620.github.io/motion-refs/specs/d98.md
@@ -269,6 +315,12 @@ AI에게 이 문서의 링크를 주고 "목록에서 ○○ 레퍼런스를 참
 - 드래그 앤 드롭 (Drag and drop (kanban)): 카드를 집어 들어 다른 칸으로 끌어다 놓는 효과. 칸반 보드·할 일 목록 정리. — https://psy88620.github.io/motion-refs/specs/d112.md
 - 끌어서 넘기기 (Drag to scroll with momentum (inertia)): 카드 줄을 마우스로 잡고 휙 던지면 관성으로 미끄러지다 서서히 멈추고, 끝에서는 고무줄처럼 튕기는 효과. 카드 슬라이더. — https://psy88620.github.io/motion-refs/specs/d175.md
 - 돋보기 확대 (Magnifier zoom lens): 사진 위에 마우스를 올리면 동그란 돋보기가 따라다니며 그 부분을 크게 보여 주는 효과. 쇼핑몰 상품 사진. — https://psy88620.github.io/motion-refs/specs/d176.md
+
+## 터치·제스처
+- 넘기는 카드 (스와이프) (Swipe cards (Tinder-style)): 카드 더미의 맨 위 카드를 오른쪽으로 휙 넘기면 좋아요, 왼쪽이면 싫어요. 넘어간 카드는 기울며 날아가고 다음 카드가 올라옴. 데이팅·추천 앱. — https://psy88620.github.io/motion-refs/specs/d223.md
+- 두 손가락 확대 (핀치 줌) (Pinch to zoom): 두 손가락을 화면에 대고 벌리면 사진이 커지고 오므리면 작아지는 동작. 지도·사진 보기. — https://psy88620.github.io/motion-refs/specs/d224.md
+- 길게 누르기 (Long press): 항목을 손가락으로 꾹 누르고 있으면 둘레에 고리가 차오르고, 다 차면 살짝 떨리며 숨은 메뉴가 뜨는 동작. 메시지 반응·앱 아이콘 편집. — https://psy88620.github.io/motion-refs/specs/d225.md
+- 두 번 탭해서 좋아요 (Double tap to like): 사진을 손가락으로 톡톡 두 번 두드리면 가운데 큰 하트가 튀어 올랐다 사라지고 아래 하트 아이콘이 빨갛게 바뀌는 동작. 인스타그램식. — https://psy88620.github.io/motion-refs/specs/d226.md
 
 ## 움직임 원리
 - 스태거 그리드 (Stagger grid): 격자 칸들이 대각선 순서로 차례차례 커졌다 작아지는 파도 효과. 시차(스태거)의 기본 예시. (쓰임: brand, ba_slider) — https://psy88620.github.io/motion-refs/specs/d08.md
@@ -282,6 +334,9 @@ AI에게 이 문서의 링크를 주고 "목록에서 ○○ 레퍼런스를 참
 - 예비 동작 (Anticipation): 움직이기 직전에 반대쪽으로 살짝 웅크렸다가 튀어 나가는 동작. 그냥 출발할 때보다 힘 있고 살아 있는 느낌. 애니메이션 12원칙. — https://psy88620.github.io/motion-refs/specs/d177.md
 - 팔로스루 (Follow-through & overlapping action): 몸이 멈춰도 머리카락·꼬리처럼 붙어 있는 부분은 조금 늦게 따라와 흔들리다 멈추는 동작. 자연스러운 캐릭터 움직임의 핵심. — https://psy88620.github.io/motion-refs/specs/d178.md
 - 호 움직임 (Arc motion (arcs)): 물체가 곧은 선이 아니라 둥근 호를 그리며 움직여야 자연스러워 보인다는 원리. 직선(회색)과 호(보라) 비교. — https://psy88620.github.io/motion-refs/specs/d179.md
+- 과장 (Exaggeration): 실제보다 더 높이 뛰고, 더 납작하게 찌그러지고, 더 길게 늘어나게 해서 움직임을 또렷하고 재미있게 만드는 원리. 보통(왼쪽)과 과장(오른쪽) 비교. — https://psy88620.github.io/motion-refs/specs/d215.md
+- 2차 동작 (Secondary action): 걷기 같은 주된 동작에 손 흔들기·눈 깜빡임 같은 작은 동작을 함께 붙여 캐릭터가 더 살아 있어 보이게 하는 원리. — https://psy88620.github.io/motion-refs/specs/d216.md
+- 타이밍 (Timing): 같은 거리를 움직여도 걸리는 시간에 따라 가볍고 빠른 것, 무겁고 느린 것처럼 느낌이 달라지는 원리. 시간(속도)이 성격을 만듦. — https://psy88620.github.io/motion-refs/specs/d217.md
 
 ## 로고·도형
 - 모핑 블롭 (Morphing blob): 물방울처럼 말랑하게 모양이 계속 바뀌는 그라디언트 덩어리. 배경 장식·로고 주변 포인트. — https://psy88620.github.io/motion-refs/specs/d03.md
