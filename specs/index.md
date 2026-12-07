@@ -349,3 +349,59 @@ AI에게 이 문서의 링크를 주고 "목록에서 ○○ 레퍼런스를 참
 - 팔레트 스와치 팝 (Palette swatch pop): 색 견본 칩들이 차례로 톡톡 튀어나오는 효과. 브랜드 컬러 팔레트 소개. (쓰임: brand) — https://psy88620.github.io/motion-refs/specs/d37.md
 - 아이콘 애니메이션 (Animated icons (Lottie-style)): 종이 흔들리고, 하트가 두근거리고, 톱니가 돌고, 화살표가 떨어지는 작은 움직이는 아이콘들. 로티(Lottie) 아이콘 느낌. — https://psy88620.github.io/motion-refs/specs/d180.md
 - 모양 바뀌는 아이콘 (Morphing icon (play ↔ pause)): 재생 ▶ 아이콘이 눌리면 모양이 부드럽게 변해 일시정지 ❚❚ 가 되고, + 는 돌아서 × 가 되는 효과. 플레이어·추가 버튼. — https://psy88620.github.io/motion-refs/specs/d181.md
+
+# 3. 디자인 스타일 43종 (같은 카드를 스타일마다 그린 견본 + AI 지시문)
+## 질감·재질
+- 글래스모피즘 (Glassmorphism): 뒤가 흐릿하게 비치는 반투명 유리 카드. 선명한 색 배경 위에 얹어야 살아나요. — https://psy88620.github.io/motion-refs/specs/s01.md
+- 뉴모피즘 (Neumorphism (Soft UI)): 배경과 같은 색 판이 살짝 튀어나오거나 눌려 들어간 듯한 부드러운 입체. 밝은 그림자와 어두운 그림자를 함께 써요. — https://psy88620.github.io/motion-refs/specs/s02.md
+- 클레이모피즘 (Claymorphism): 찰흙을 빚은 듯 통통하고 말랑한 3D 느낌. 파스텔 색, 아주 둥근 모서리, 안쪽 그림자가 특징이에요. — https://psy88620.github.io/motion-refs/specs/s03.md
+- 스큐어모피즘 (Skeuomorphism): 금속·가죽·유리처럼 실제 물건의 재질을 흉내 내는 디자인. 광택 버튼, 음각 글자, 나무 배경 같은 표현이에요. — https://psy88620.github.io/motion-refs/specs/s04.md
+- 종이 질감 (Paper / Tactile): 종이를 붙여 놓은 듯한 따뜻한 느낌. 살짝 기울어진 카드, 마스킹 테이프, 세리프 제목이 어울려요. — https://psy88620.github.io/motion-refs/specs/s05.md
+- 홀로그램 무지갯빛 (Holographic / Iridescent): 보는 각도에 따라 무지갯빛이 흐르는 홀로그램 스티커 같은 표면. 파스텔 무지개 그라디언트를 천천히 움직여요. — https://psy88620.github.io/motion-refs/specs/s06.md
+- 오로라 그라디언트 (Aurora gradient): 어두운 하늘에 오로라처럼 번지는 빛 덩어리. 흐릿한 색 덩어리가 천천히 움직이는 배경이에요. — https://psy88620.github.io/motion-refs/specs/s07.md
+- 그레인 노이즈 질감 (Grain / Noise texture): 그라디언트 위에 필름 같은 자글자글한 입자를 얹은 스타일. 매끈한 화면에 아날로그 감성을 더해요. — https://psy88620.github.io/motion-refs/specs/s08.md
+
+## 평면·그래픽
+- 플랫 디자인 (Flat design): 그림자·광택 없이 단색 면으로만 그리는 디자인. 선명한 원색 몇 가지와 단순한 모양이 특징이에요. — https://psy88620.github.io/motion-refs/specs/s09.md
+- 머티리얼 디자인 (Material Design): 구글 계열 앱에서 보는 정돈된 스타일. 연보라 톤 표면, 알약 버튼, 층마다 다른 그림자(높이)가 특징이에요. — https://psy88620.github.io/motion-refs/specs/s10.md
+- 브루탈리즘 (Brutalism): 꾸밈을 일부러 빼서 날것처럼 보이는 웹. 기본 글꼴, 굵은 검정 선, 파란 밑줄 링크처럼 투박한 게 매력이에요. — https://psy88620.github.io/motion-refs/specs/s11.md
+- 네오 브루탈리즘 (Neo-brutalism): 굵은 검정 테두리와 번지지 않는 딱딱한 그림자, 쨍한 색을 쓰는 요즘 유행 스타일. 장난스럽고 눈에 확 띄어요. — https://psy88620.github.io/motion-refs/specs/s12.md
+- 아이소메트릭 (Isometric): 비스듬히 위에서 내려다본 입체 블록처럼 그리는 스타일. 기울인 판과 두께감으로 설명 그림에 자주 써요. — https://psy88620.github.io/motion-refs/specs/s13.md
+- 라인 아트 (Line art / Outline): 채우기 없이 가는 선으로만 그리는 단정한 스타일. 여백이 많고 차분해 보여요. — https://psy88620.github.io/motion-refs/specs/s14.md
+- 손그림 두들 (Hand-drawn / Doodle): 공책에 펜으로 그린 듯 삐뚤빼뚤한 선. 줄 공책 배경, 손글씨 글꼴, 형광펜 강조가 어울려요. — https://psy88620.github.io/motion-refs/specs/s15.md
+- 듀오톤 (Duotone): 딱 두 가지 색으로만 사진과 화면을 칠하는 스타일. 포스터처럼 강렬하고 통일감이 커요. — https://psy88620.github.io/motion-refs/specs/s16.md
+- 그라디언트 메시 (Gradient mesh): 파스텔 색 여러 개가 구석구석 부드럽게 섞인 배경. 밝고 산뜻한 랜딩 페이지에 많이 써요. — https://psy88620.github.io/motion-refs/specs/s17.md
+- 메탈릭 크롬 (Chrome / Liquid metal): 번쩍이는 은색 금속 같은 글자와 버튼. 검정 배경에서 반사광 줄무늬가 돋보여요. — https://psy88620.github.io/motion-refs/specs/s18.md
+
+## 구성 방식
+- 벤토 그리드 (Bento grid): 도시락 칸처럼 크기가 다른 둥근 칸들을 빈틈없이 맞춰 놓은 배치. 기능 소개·대시보드에 많이 써요. — https://psy88620.github.io/motion-refs/specs/s19.md
+- 미니멀 (Minimalism): 꼭 필요한 것만 남기고 여백을 크게 쓰는 스타일. 가는 글꼴, 회색 톤, 강조색 한 점이 전부예요. — https://psy88620.github.io/motion-refs/specs/s20.md
+- 맥시멀리즘 (Maximalism): 미니멀의 반대. 패턴·색·장식을 아낌없이 겹쳐 쓰는 화려한 스타일이에요. — https://psy88620.github.io/motion-refs/specs/s21.md
+- 콜라주 (Collage / Cut-out): 찢은 종이·사진·도형을 오려 붙인 듯 겹쳐 놓은 스타일. 자유롭고 손맛 있는 느낌이에요. — https://psy88620.github.io/motion-refs/specs/s22.md
+
+## 타이포 중심
+- 스위스 스타일 (Swiss / International Typographic Style): 엄격한 격자, 왼쪽 정렬, 산세리프, 빨강 강조. 정보가 또렷하게 읽히는 고전 그래픽 디자인 스타일이에요. — https://psy88620.github.io/motion-refs/specs/s23.md
+- 매거진 에디토리얼 (Editorial / Magazine): 잡지 지면처럼 큰 세리프 제목, 두 단 본문, 첫 글자 크게(드롭캡), 가는 구분선을 쓰는 스타일. — https://psy88620.github.io/motion-refs/specs/s24.md
+- 볼드 타이포그래피 (Bold / Big typography): 화면을 꽉 채우는 거대한 굵은 글자가 주인공인 스타일. 그림 없이 글자만으로 인상을 줘요. — https://psy88620.github.io/motion-refs/specs/s25.md
+- 아웃라인 글자 배경 (Outlined display type): 속이 빈 외곽선 글자를 배경에 크게 깔고 그 위에 내용을 얹는 스타일. 깊이감과 세련됨을 줘요. — https://psy88620.github.io/motion-refs/specs/s26.md
+
+## 레트로·시대
+- Y2K (Y2K aesthetic): 2000년 전후의 반짝이는 크롬 글자, 버블 버튼, 하늘·분홍 그라디언트, 반짝이 별. 요즘 다시 유행하는 레트로예요. — https://psy88620.github.io/motion-refs/specs/s27.md
+- 8비트 픽셀 (Pixel art / 8-bit): 옛날 게임기처럼 네모 픽셀과 각진 모서리, 고정폭 글꼴, 제한된 색을 쓰는 스타일. — https://psy88620.github.io/motion-refs/specs/s28.md
+- 베이퍼웨이브 (Vaporwave): 80~90년대 감성의 분홍·청록 네온, 노을 태양, 원근 격자 바닥. 몽환적이고 복고적인 스타일이에요. — https://psy88620.github.io/motion-refs/specs/s29.md
+- 멤피스 (Memphis design): 80년대 멤피스 그룹에서 온 스타일. 지그재그·물방울·삼각형 같은 도형과 쨍한 색을 자유롭게 흩뿌려요. — https://psy88620.github.io/motion-refs/specs/s30.md
+- 레트로 OS 창 (Retro desktop UI (90s)): 90년대 컴퓨터 화면처럼 회색 입체 테두리 창, 남색 제목 표시줄, ×버튼. 향수를 자극하는 스타일이에요. — https://psy88620.github.io/motion-refs/specs/s31.md
+- 70년대 레트로 (70s retro): 주황·갈색·겨자색의 따뜻한 색, 둥글고 굵은 세리프, 무지개 띠 아치. 포근하고 빈티지한 느낌이에요. — https://psy88620.github.io/motion-refs/specs/s32.md
+- 아르데코 (Art Deco): 1920년대 호텔·극장 같은 검정과 금색, 부채꼴 햇살 무늬, 대칭, 넓은 자간의 대문자. 화려하고 격식 있어요. — https://psy88620.github.io/motion-refs/specs/s33.md
+- 터미널 해커 (Terminal / CLI): 검정 화면에 초록 고정폭 글자, 깜빡이는 커서. 개발자·해커 감성을 낼 때 써요. — https://psy88620.github.io/motion-refs/specs/s34.md
+
+## 분위기·테마
+- 다크 테크 (Dark tech / Developer SaaS): 개발자 도구·AI 서비스 사이트에서 흔한 검정 바탕, 옅은 격자, 보랏빛 은은한 빛, 고정폭 라벨. — https://psy88620.github.io/motion-refs/specs/s35.md
+- 사이버펑크 (Cyberpunk): 노랑·청록·빨강 네온, 잘린 모서리, 글리치 글자, 주사선. 미래 도시의 거칠고 강렬한 느낌이에요. — https://psy88620.github.io/motion-refs/specs/s36.md
+- 네온 사인 (Neon glow): 어두운 밤 간판처럼 빛나는 분홍·하늘색 네온 선과 글자. 가끔 깜빡이면 더 진짜 같아요. — https://psy88620.github.io/motion-refs/specs/s37.md
+- 파스텔 큐트 (Pastel cute / Kawaii): 연분홍·하늘색 파스텔, 동글동글한 모양, 작은 얼굴·구름·별 장식. 귀엽고 다정한 분위기예요. — https://psy88620.github.io/motion-refs/specs/s38.md
+- 럭셔리 블랙 골드 (Luxury (black & gold)): 검정 바탕에 금빛 세리프 글자, 넓은 자간, 가는 금색 선. 고급 브랜드·호텔·향수 느낌이에요. — https://psy88620.github.io/motion-refs/specs/s39.md
+- 내추럴 오가닉 (Organic / Earthy): 베이지·세이지 그린·테라코타 같은 흙빛, 물방울처럼 둥근 불규칙 도형. 자연·건강·카페 느낌이에요. — https://psy88620.github.io/motion-refs/specs/s40.md
+- 기업형 신뢰 (Corporate / Trustworthy): 남색·파랑·흰색, 단정한 산세리프, 체크 표시, 꽉 찬 버튼. 금융·관공서·B2B처럼 믿음을 줘야 할 때 써요. — https://psy88620.github.io/motion-refs/specs/s41.md
+- 한국 전통 (한지·단청) (Korean traditional (Hanji & Dancheong)): 한지 같은 미색 바탕, 명조 글꼴, 세로쓰기, 단청의 빨강·초록·파랑·노랑 띠. 우리 문화·축제·관광에 어울려요. — https://psy88620.github.io/motion-refs/specs/s42.md
+- 깔끔한 핀테크 앱 (Clean fintech app UI): 요즘 국내 금융·생활 앱처럼 연회색 배경, 큼직한 흰 카드, 큰 숫자, 파란 꽉 찬 버튼. 쉽고 친절해 보여요. — https://psy88620.github.io/motion-refs/specs/s43.md
