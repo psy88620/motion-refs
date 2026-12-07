@@ -83,7 +83,7 @@ AI에게 이 문서의 링크를 주고 "목록에서 ○○ 레퍼런스를 참
   - 스펙: https://psy88620.github.io/motion-refs/specs/lathe_process.md
   - 영상: https://psy88620.github.io/motion-refs/videos/lathe_process.mp4
 
-# 2. 부분 모션 64종 (복사해서 바로 사용, 완성 레퍼런스에 쓰인 모션 포함)
+# 2. 부분 모션 73종 (복사해서 바로 사용, 완성 레퍼런스에 쓰인 모션 포함)
 ## 도형·UI
 - 궤도 로더 — https://psy88620.github.io/motion-refs/specs/d01.md
 - 모핑 블롭 — https://psy88620.github.io/motion-refs/specs/d03.md
@@ -157,3 +157,14 @@ AI에게 이 문서의 링크를 주고 "목록에서 ○○ 레퍼런스를 참
 - 아코디언 사이드바 — https://psy88620.github.io/motion-refs/specs/d62.md
 - 2단 사이드바 — https://psy88620.github.io/motion-refs/specs/d63.md
 - 플로팅 사이드바 — https://psy88620.github.io/motion-refs/specs/d64.md
+
+## 스크롤
+- 페이드 업 — https://psy88620.github.io/motion-refs/specs/d65.md
+- 패럴랙스 — https://psy88620.github.io/motion-refs/specs/d66.md
+- 스티키 헤더 — https://psy88620.github.io/motion-refs/specs/d67.md
+- 가로 스크롤 — https://psy88620.github.io/motion-refs/specs/d68.md
+- 스케일 인 — https://psy88620.github.io/motion-refs/specs/d69.md
+- 텍스트 리빌 — https://psy88620.github.io/motion-refs/specs/d70.md
+- 스태거 — https://psy88620.github.io/motion-refs/specs/d71.md
+- 진행 바 — https://psy88620.github.io/motion-refs/specs/d72.md
+- 무한 스크롤 — https://psy88620.github.io/motion-refs/specs/d73.md

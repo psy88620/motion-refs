@@ -513,6 +513,68 @@ document.getElementById('fb').innerHTML=h<\/script>
 .c{background:color-mix(in srgb,var(--fg) 5%,var(--bg))}
 .m{top:3vmin;bottom:3vmin;left:3vmin;width:32%;border-radius:3vmin;box-shadow:0 3vmin 8vmin rgba(0,0,0,.4);animation:o 4s infinite}
 @keyframes o{0%,10%{transform:translateX(-120%) scale(.9);opacity:0;animation-timing-function:cubic-bezier(.34,1.56,.64,1)}35%,72%{transform:none;opacity:1;animation-timing-function:ease-in}90%,100%{transform:translateX(-120%) scale(.9);opacity:0}}</style>`},
+{title:'페이드 업',tags:['스크롤'],code:`<div class=sv><div class=k><i></i><i></i><i></i></div><div class=k><i></i><i></i><i></i></div><div class=k><i></i><i></i><i></i></div><div class=k><i></i><i></i><i></i></div><div class=k><i></i><i></i><i></i></div><div class=k><i></i><i></i><i></i></div><div class=k><i></i><i></i><i></i></div></div>
+<style>.sv{position:relative;width:84vw;height:74vh;overflow:auto;scrollbar-width:none;border-radius:2.4vmin;border:1px solid color-mix(in srgb,var(--fg) 18%,transparent);background:var(--bg);font:800 3vmin system-ui,sans-serif;color:var(--fg)}.sv::-webkit-scrollbar{display:none}
+.k{margin:4vmin;padding:4vmin;border-radius:2vmin;background:color-mix(in srgb,var(--fg) 8%,transparent);display:grid;gap:2vmin}.k i{height:2.6vmin;border-radius:1vmin;background:color-mix(in srgb,var(--fg) 16%,transparent)}.k i:first-child{width:45%;height:4vmin;background:var(--ac)}.k i:last-child{width:70%}
+.k{animation:f linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+@keyframes f{from{opacity:0;transform:translateY(8vmin)}}</style><script>const s=document.querySelector('.sv');setInterval(()=>{s.scrollTop=(Math.sin(Date.now()/1500)+1)/2*(s.scrollHeight-s.clientHeight)},16)<\/script>`},
+{title:'패럴랙스',tags:['스크롤'],code:`<div class=sv><section><b class=l1></b><b class=l2></b><h2>PARALLAX</h2></section><section><b class=l1></b><b class=l2></b><h2>DEPTH</h2></section><section><b class=l1></b><b class=l2></b><h2>LAYERS</h2></section></div>
+<style>.sv{position:relative;width:84vw;height:74vh;overflow:auto;scrollbar-width:none;border-radius:2.4vmin;border:1px solid color-mix(in srgb,var(--fg) 18%,transparent);background:var(--bg);font:800 3vmin system-ui,sans-serif;color:var(--fg)}.sv::-webkit-scrollbar{display:none}
+.k{margin:4vmin;padding:4vmin;border-radius:2vmin;background:color-mix(in srgb,var(--fg) 8%,transparent);display:grid;gap:2vmin}.k i{height:2.6vmin;border-radius:1vmin;background:color-mix(in srgb,var(--fg) 16%,transparent)}.k i:first-child{width:45%;height:4vmin;background:var(--ac)}.k i:last-child{width:70%}
+section{position:relative;height:74vh;overflow:hidden;display:grid;place-items:center;border-bottom:1px solid color-mix(in srgb,var(--fg) 12%,transparent)}
+section>*{animation:p linear both;animation-timeline:view()}h2{margin:0;font:900 9vmin system-ui;--d:-14vmin}
+.l1{position:absolute;width:60vmin;height:60vmin;border-radius:50%;background:color-mix(in srgb,var(--ac) 25%,transparent);left:-10vmin;--d:16vmin}
+.l2{position:absolute;width:26vmin;height:26vmin;border-radius:4vmin;background:var(--ac);right:12vmin;top:10vmin;--d:-30vmin;rotate:20deg}
+@keyframes p{from{transform:translateY(calc(var(--d) * -1))}to{transform:translateY(var(--d))}}</style><script>const s=document.querySelector('.sv');setInterval(()=>{s.scrollTop=(Math.sin(Date.now()/1800)+1)/2*(s.scrollHeight-s.clientHeight)},16)<\/script>`},
+{title:'스티키 헤더',tags:['스크롤'],code:`<div class=sv><header>LOGO<span>메뉴 · 소개 · 문의</span></header><div class=hero>HERO</div><div class=k><i></i><i></i><i></i></div><div class=k><i></i><i></i><i></i></div><div class=k><i></i><i></i><i></i></div><div class=k><i></i><i></i><i></i></div><div class=k><i></i><i></i><i></i></div><div class=k><i></i><i></i><i></i></div></div>
+<style>.sv{position:relative;width:84vw;height:74vh;overflow:auto;scrollbar-width:none;border-radius:2.4vmin;border:1px solid color-mix(in srgb,var(--fg) 18%,transparent);background:var(--bg);font:800 3vmin system-ui,sans-serif;color:var(--fg)}.sv::-webkit-scrollbar{display:none}
+.k{margin:4vmin;padding:4vmin;border-radius:2vmin;background:color-mix(in srgb,var(--fg) 8%,transparent);display:grid;gap:2vmin}.k i{height:2.6vmin;border-radius:1vmin;background:color-mix(in srgb,var(--fg) 16%,transparent)}.k i:first-child{width:45%;height:4vmin;background:var(--ac)}.k i:last-child{width:70%}
+header{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:0 5vmin;height:16vmin;font-size:5vmin;animation:h linear both;animation-timeline:scroll();animation-range:0 30vmin}
+header span{font-size:2.6vmin;opacity:.7}.hero{height:34vmin;margin:0 4vmin;border-radius:2vmin;display:grid;place-items:center;font:900 9vmin system-ui;background:color-mix(in srgb,var(--ac) 25%,transparent)}
+@keyframes h{to{height:9vmin;font-size:3.4vmin;background:var(--ac);color:#fff;box-shadow:0 1vmin 4vmin rgba(0,0,0,.35)}}</style><script>const s=document.querySelector('.sv');setInterval(()=>{s.scrollTop=(Math.sin(Date.now()/1500)+1)/2*(s.scrollHeight-s.clientHeight)},16)<\/script>`},
+{title:'가로 스크롤',tags:['스크롤'],code:`<div class=sv><div class=gap>↓ 아래로 스크롤</div><section class=hs><div class=st><div class=tr><b>01</b><b>02</b><b>03</b><b>04</b><b>05</b></div></div></section><div class=gap>끝</div></div>
+<style>.sv{position:relative;width:84vw;height:74vh;overflow:auto;scrollbar-width:none;border-radius:2.4vmin;border:1px solid color-mix(in srgb,var(--fg) 18%,transparent);background:var(--bg);font:800 3vmin system-ui,sans-serif;color:var(--fg)}.sv::-webkit-scrollbar{display:none}
+.k{margin:4vmin;padding:4vmin;border-radius:2vmin;background:color-mix(in srgb,var(--fg) 8%,transparent);display:grid;gap:2vmin}.k i{height:2.6vmin;border-radius:1vmin;background:color-mix(in srgb,var(--fg) 16%,transparent)}.k i:first-child{width:45%;height:4vmin;background:var(--ac)}.k i:last-child{width:70%}
+.gap{height:40vh;display:grid;place-items:center;opacity:.6}.hs{height:300%;view-timeline-name:--h}
+.st{position:sticky;top:0;height:74vh;overflow:hidden;display:flex;align-items:center}
+.tr{display:flex;gap:4vmin;padding:0 5vmin;animation:x linear both;animation-timeline:--h;animation-range:contain 0% contain 100%}
+.tr b{flex:none;width:44vmin;height:50vh;border-radius:3vmin;display:grid;place-items:center;font:900 10vmin system-ui;background:var(--ac);color:#fff}.tr b:nth-child(2n){background:color-mix(in srgb,var(--fg) 85%,transparent);color:var(--bg)}
+@keyframes x{to{transform:translateX(calc(-100% + 84vw))}}</style><script>const s=document.querySelector('.sv');setInterval(()=>{s.scrollTop=(Math.sin(Date.now()/2200)+1)/2*(s.scrollHeight-s.clientHeight)},16)<\/script>`},
+{title:'스케일 인',tags:['스크롤'],code:`<div class=sv><div class=k><i></i><i></i><i></i></div><figure></figure><div class=k><i></i><i></i><i></i></div><figure></figure><div class=k><i></i><i></i><i></i></div></div>
+<style>.sv{position:relative;width:84vw;height:74vh;overflow:auto;scrollbar-width:none;border-radius:2.4vmin;border:1px solid color-mix(in srgb,var(--fg) 18%,transparent);background:var(--bg);font:800 3vmin system-ui,sans-serif;color:var(--fg)}.sv::-webkit-scrollbar{display:none}
+.k{margin:4vmin;padding:4vmin;border-radius:2vmin;background:color-mix(in srgb,var(--fg) 8%,transparent);display:grid;gap:2vmin}.k i{height:2.6vmin;border-radius:1vmin;background:color-mix(in srgb,var(--fg) 16%,transparent)}.k i:first-child{width:45%;height:4vmin;background:var(--ac)}.k i:last-child{width:70%}
+figure{margin:4vmin auto;width:76vw;height:56vh;border-radius:6vmin;background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 30%,var(--fg)));animation:s linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+@keyframes s{from{transform:scale(.55);border-radius:20vmin;opacity:.3}}</style><script>const s=document.querySelector('.sv');setInterval(()=>{s.scrollTop=(Math.sin(Date.now()/1500)+1)/2*(s.scrollHeight-s.clientHeight)},16)<\/script>`},
+{title:'텍스트 리빌',tags:['스크롤'],code:`<div class=sv><div class=gap></div><p class=tx>스크롤을 내리면 한 단어씩 또렷해집니다. 읽는 속도에 맞춰 문장이 살아나서 핵심 메시지에 시선이 머뭅니다. 긴 소개 문단이나 브랜드 선언에 잘 어울립니다.</p><div class=gap></div></div>
+<style>.sv{position:relative;width:84vw;height:74vh;overflow:auto;scrollbar-width:none;border-radius:2.4vmin;border:1px solid color-mix(in srgb,var(--fg) 18%,transparent);background:var(--bg);font:800 3vmin system-ui,sans-serif;color:var(--fg)}.sv::-webkit-scrollbar{display:none}
+.k{margin:4vmin;padding:4vmin;border-radius:2vmin;background:color-mix(in srgb,var(--fg) 8%,transparent);display:grid;gap:2vmin}.k i{height:2.6vmin;border-radius:1vmin;background:color-mix(in srgb,var(--fg) 16%,transparent)}.k i:first-child{width:45%;height:4vmin;background:var(--ac)}.k i:last-child{width:70%}
+.gap{height:50vh}.tx{margin:0 6vmin;font:900 7vmin/1.35 system-ui,sans-serif}
+.tx span{opacity:.12;animation:t linear both;animation-timeline:view();animation-range:cover 25% cover 45%}
+@keyframes t{to{opacity:1;color:var(--fg)}}</style>
+<script>const p=document.querySelector('.tx');p.innerHTML=p.textContent.split(' ').map(w=>'<span>'+w+'</span>').join(' ')<\/script><script>const s=document.querySelector('.sv');setInterval(()=>{s.scrollTop=(Math.sin(Date.now()/2000)+1)/2*(s.scrollHeight-s.clientHeight)},16)<\/script>`},
+{title:'스태거',tags:['스크롤'],code:`<div class=sv><div class=g><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div></div>
+<style>.sv{position:relative;width:84vw;height:74vh;overflow:auto;scrollbar-width:none;border-radius:2.4vmin;border:1px solid color-mix(in srgb,var(--fg) 18%,transparent);background:var(--bg);font:800 3vmin system-ui,sans-serif;color:var(--fg)}.sv::-webkit-scrollbar{display:none}
+.k{margin:4vmin;padding:4vmin;border-radius:2vmin;background:color-mix(in srgb,var(--fg) 8%,transparent);display:grid;gap:2vmin}.k i{height:2.6vmin;border-radius:1vmin;background:color-mix(in srgb,var(--fg) 16%,transparent)}.k i:first-child{width:45%;height:4vmin;background:var(--ac)}.k i:last-child{width:70%}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:3vmin;padding:4vmin}
+.g b{height:24vmin;border-radius:2vmin;background:color-mix(in srgb,var(--fg) 10%,transparent);border-top:1.2vmin solid var(--ac);animation:s linear both;animation-timeline:view();animation-range:entry 0% entry 80%}
+.g b:nth-child(3n+2){animation-range:entry 15% entry 95%}.g b:nth-child(3n){animation-range:entry 30% entry 100%}
+@keyframes s{from{opacity:0;transform:translateY(10vmin) scale(.85)}}</style><script>const s=document.querySelector('.sv');setInterval(()=>{s.scrollTop=(Math.sin(Date.now()/1500)+1)/2*(s.scrollHeight-s.clientHeight)},16)<\/script>`},
+{title:'진행 바',tags:['스크롤'],code:`<div class=sv><div class=bar></div><article><h2>읽기 진행률</h2><div class=k><i></i><i></i><i></i></div><div class=k><i></i><i></i><i></i></div><div class=k><i></i><i></i><i></i></div><div class=k><i></i><i></i><i></i></div><div class=k><i></i><i></i><i></i></div><div class=k><i></i><i></i><i></i></div></article></div>
+<style>.sv{position:relative;width:84vw;height:74vh;overflow:auto;scrollbar-width:none;border-radius:2.4vmin;border:1px solid color-mix(in srgb,var(--fg) 18%,transparent);background:var(--bg);font:800 3vmin system-ui,sans-serif;color:var(--fg)}.sv::-webkit-scrollbar{display:none}
+.k{margin:4vmin;padding:4vmin;border-radius:2vmin;background:color-mix(in srgb,var(--fg) 8%,transparent);display:grid;gap:2vmin}.k i{height:2.6vmin;border-radius:1vmin;background:color-mix(in srgb,var(--fg) 16%,transparent)}.k i:first-child{width:45%;height:4vmin;background:var(--ac)}.k i:last-child{width:70%}
+.bar{position:sticky;top:0;z-index:2;height:1.6vmin;background:var(--ac);transform-origin:left;animation:b linear both;animation-timeline:scroll()}
+article{padding-top:2vmin}h2{margin:4vmin 4vmin 0;font-size:6vmin}
+@keyframes b{from{transform:scaleX(0)}}</style><script>const s=document.querySelector('.sv');setInterval(()=>{s.scrollTop=(Math.sin(Date.now()/1500)+1)/2*(s.scrollHeight-s.clientHeight)},16)<\/script>`},
+{title:'무한 스크롤',tags:['스크롤'],code:`<div class=sv><div class=fd></div><div class=ld><i></i></div></div>
+<style>.sv{position:relative;width:84vw;height:74vh;overflow:auto;scrollbar-width:none;border-radius:2.4vmin;border:1px solid color-mix(in srgb,var(--fg) 18%,transparent);background:var(--bg);font:800 3vmin system-ui,sans-serif;color:var(--fg)}.sv::-webkit-scrollbar{display:none}
+.k{margin:4vmin;padding:4vmin;border-radius:2vmin;background:color-mix(in srgb,var(--fg) 8%,transparent);display:grid;gap:2vmin}.k i{height:2.6vmin;border-radius:1vmin;background:color-mix(in srgb,var(--fg) 16%,transparent)}.k i:first-child{width:45%;height:4vmin;background:var(--ac)}.k i:last-child{width:70%}
+.fd .k{animation:f .5s ease-out both}.ld{display:grid;place-items:center;height:14vmin}
+.ld i{width:6vmin;height:6vmin;border-radius:50%;border:.8vmin solid color-mix(in srgb,var(--fg) 20%,transparent);border-top-color:var(--ac);animation:r .7s linear infinite}
+@keyframes f{from{opacity:0;transform:translateY(6vmin)}}@keyframes r{to{transform:rotate(1turn)}}</style>
+<script>const s=document.querySelector('.sv'),f=document.querySelector('.fd');let busy=0;
+const more=()=>{for(let i=0;i<4;i++)f.insertAdjacentHTML('beforeend','<div class=k><i></i><i></i><i></i></div>');busy=0};more();
+setInterval(()=>{s.scrollTop+=3;if(!busy&&s.scrollTop+s.clientHeight>s.scrollHeight-10){busy=1;setTimeout(more,700)}
+if(f.children.length>40){f.innerHTML='';s.scrollTop=0;more()}},16)<\/script>`},
 ];
 DEMOS.forEach((d,i)=>d.id='d'+String(i+1).padStart(2,'0'));
 
@@ -522,7 +584,8 @@ const CAT = {
  '텍스트': 'd02 d06 d09 d10 d16 d33 d34 d40 d41 d47',
  '데이터': 'd13 d21 d22 d23 d43 d45 d46 d49 d50 d51 d52 d53 d54 d55 d56',
  '전환·배경': 'd12 d14 d19 d20 d24 d25 d26 d31 d35 d42 d44 d48',
- '메뉴확장': 'd57 d58 d59 d60 d61 d62 d63 d64'
+ '메뉴확장': 'd57 d58 d59 d60 d61 d62 d63 d64',
+ '스크롤': 'd65 d66 d67 d68 d69 d70 d71 d72 d73'
 };
 const USED = {
  d02:['logo_reveal','kinetic_type','info_timeline','ba_slider','explain','product','brand','news','deck_open','deck_agenda','deck_chapter','deck_kpi','deck_chart','deck_roadmap','deck_quote','deck_thanks'],
