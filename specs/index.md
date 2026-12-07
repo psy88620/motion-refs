@@ -429,3 +429,59 @@ AI에게 이 문서의 링크를 주고 "목록에서 ○○ 레퍼런스를 참
 - 기업형 신뢰 (Corporate / Trustworthy): 남색·파랑·흰색, 단정한 산세리프, 체크 표시, 꽉 찬 버튼. 금융·관공서·B2B처럼 믿음을 줘야 할 때 써요. — https://psy88620.github.io/motion-refs/specs/s41.md
 - 한국 전통 (한지·단청) (Korean traditional (Hanji & Dancheong)): 한지 같은 미색 바탕, 명조 글꼴, 세로쓰기, 단청의 빨강·초록·파랑·노랑 띠. 우리 문화·축제·관광에 어울려요. — https://psy88620.github.io/motion-refs/specs/s42.md
 - 깔끔한 핀테크 앱 (Clean fintech app UI): 요즘 국내 금융·생활 앱처럼 연회색 배경, 큼직한 흰 카드, 큰 숫자, 파란 꽉 찬 버튼. 쉽고 친절해 보여요. — https://psy88620.github.io/motion-refs/specs/s43.md
+
+# 5. 색·글꼴 조합 35종 (색 팔레트 · 글꼴 짝)
+## 색 · 차분·신뢰
+- 네이비 신뢰 (Navy trust): 남색 글자와 또렷한 파랑. 금융·공공·기업처럼 믿음을 줘야 할 때 가장 무난해요. — https://psy88620.github.io/motion-refs/specs/t01.md
+- 세이지 차분 (Calm sage): 회녹색 주색과 모래빛 강조. 눈이 편하고 조용한 분위기로 상담·웰빙·교육에 좋아요. — https://psy88620.github.io/motion-refs/specs/t02.md
+- 모노크롬 + 한 점 (Monochrome + one accent): 흑백 위에 파랑 하나만 쓰는 절제된 조합. 포트폴리오·문서·미니멀 서비스에 어울려요. — https://psy88620.github.io/motion-refs/specs/t03.md
+
+## 색 · 밝고 따뜻한
+- 코랄 선셋 (Coral sunset): 산호색과 노을빛 노랑. 밝고 친근해서 음식·여행·이벤트에 잘 맞아요. — https://psy88620.github.io/motion-refs/specs/t04.md
+- 버터 크림 (Butter cream): 크림 바탕에 버터 노랑과 청록 포인트. 빵집·카페·생활 정보처럼 포근한 화면에. — https://psy88620.github.io/motion-refs/specs/t05.md
+- 피치 & 플럼 (Peach & plum): 복숭아 분홍과 자두 보라. 뷰티·패션·선물처럼 부드럽고 세련된 느낌. — https://psy88620.github.io/motion-refs/specs/t06.md
+
+## 색 · 쨍하고 강렬한
+- 일렉트릭 퍼플 (Electric purple): 진한 보라 주색에 청록 강조. AI·테크·스타트업 랜딩에서 자주 보는 조합. — https://psy88620.github.io/motion-refs/specs/t07.md
+- 팝 원색 (Pop primary): 빨강·노랑을 크게 쓰는 활기찬 원색. 축제·키즈·이벤트 페이지에. — https://psy88620.github.io/motion-refs/specs/t08.md
+- 라임 펀치 (Lime punch): 라임 초록에 핫핑크 강조. 운동·음악·젊은 브랜드처럼 에너지가 필요할 때. — https://psy88620.github.io/motion-refs/specs/t09.md
+
+## 색 · 어두운 테마
+- 미드나잇 블루 (Midnight): 짙은 남색 바탕에 밝은 파랑과 민트. 다크 모드 앱·대시보드의 기본형. — https://psy88620.github.io/motion-refs/specs/t10.md
+- 차콜 골드 (Charcoal gold): 숯색 바탕에 금색. 고급 브랜드·호텔·초대장처럼 격식 있는 화면. — https://psy88620.github.io/motion-refs/specs/t11.md
+- 다크 네온 (Dark neon): 검정 바탕에 분홍·하늘 네온. 게임·음악·밤 행사에. — https://psy88620.github.io/motion-refs/specs/t12.md
+
+## 색 · 자연·파스텔
+- 숲속 (Forest): 짙은 초록과 흙빛 주황. 자연·캠핑·친환경·농업 주제에. — https://psy88620.github.io/motion-refs/specs/t13.md
+- 바다 (Ocean): 청록 바다색과 모래 주황. 시원하고 깨끗한 느낌으로 여행·해양·건강에. — https://psy88620.github.io/motion-refs/specs/t14.md
+- 파스텔 캔디 (Pastel candy): 분홍·하늘 파스텔. 아이·귀여운 굿즈·생일 초대장에. — https://psy88620.github.io/motion-refs/specs/t15.md
+- 라벤더 안개 (Lavender mist): 연보라와 분홍빛 안개. 감성 일기·명상·문화 행사처럼 몽환적인 화면. — https://psy88620.github.io/motion-refs/specs/t16.md
+
+## 색 · 주제별
+- 교실 칠판 (Classroom chalkboard): 칠판 초록과 분필 노랑. 학교·수업 자료·학습 앱에 바로 쓰기 좋아요. — https://psy88620.github.io/motion-refs/specs/t17.md
+- 오방색 전통 (Korean five colors): 한지 미색 바탕에 빨강·파랑 오방색. 전통 행사·문화재·한국 관광에. — https://psy88620.github.io/motion-refs/specs/t18.md
+
+## 글꼴 · 깔끔·신뢰
+- 프리텐다드 하나로 (Pretendard): 요즘 국내 앱·서비스에서 가장 많이 쓰는 글꼴. 제목은 굵게, 본문은 보통으로 하나만 써도 충분해요. — https://psy88620.github.io/motion-refs/specs/t19.md
+- 본고딕 기본 (Noto Sans KR): Noto Sans KR 하나로 제목·본문을 모두. 어디서나 무난하고 읽기 쉬운 기본값. — https://psy88620.github.io/motion-refs/specs/t20.md
+- 명조 제목 + 고딕 본문 (Noto Serif KR + Noto Sans KR): 제목은 명조로 품격 있게, 본문은 고딕으로 편하게. 기사·보고서·기관 소개에. — https://psy88620.github.io/motion-refs/specs/t21.md
+- 개발자 테크 (IBM Plex Sans KR): IBM Plex 한글 + 고정폭. 개발 도구·AI 서비스·기술 문서에 정돈된 느낌. — https://psy88620.github.io/motion-refs/specs/t22.md
+
+## 글꼴 · 강렬·임팩트
+- 검은 고딕 포스터 (Black Han Sans + Noto Sans KR): 아주 굵은 Black Han Sans 제목. 포스터·축제·스포츠처럼 한눈에 박히는 제목. — https://psy88620.github.io/motion-refs/specs/t23.md
+- 가석 원 임팩트 (Gasoek One + Noto Sans KR): 붓으로 찍은 듯 두껍고 각진 Gasoek One. 공연·게임·강한 캠페인 문구에. — https://psy88620.github.io/motion-refs/specs/t24.md
+- 도현 친근 제목 (Do Hyeon + Gothic A1): 굵지만 둥글둥글한 Do Hyeon. 배달·생활 앱 배너처럼 친근하게 눈에 띄는 제목. — https://psy88620.github.io/motion-refs/specs/t25.md
+- 베이글 통통 (Bagel Fat One + Gowun Dodum): 통통하게 부푼 Bagel Fat One. 디저트·굿즈·키즈처럼 귀엽고 힘 있는 제목. — https://psy88620.github.io/motion-refs/specs/t26.md
+
+## 글꼴 · 감성·손글씨
+- 고운 바탕 + 고운 돋움 (Gowun Batang + Gowun Dodum): 부드러운 곡선의 고운 글꼴 한 쌍. 에세이·카페·감성 소개 글에 따뜻하게. — https://psy88620.github.io/motion-refs/specs/t27.md
+- 나눔명조 문학 (Nanum Myeongjo): 책 본문 같은 나눔명조. 시·소설·긴 글 읽기 화면에 차분하게. — https://psy88620.github.io/motion-refs/specs/t28.md
+- 손편지 (Nanum Pen Script + Noto Sans KR): 펜으로 쓴 나눔손글씨 펜 제목 + 깔끔한 본문. 감사 카드·초대장·후기에. — https://psy88620.github.io/motion-refs/specs/t29.md
+- 개구 일기장 (Gaegu + Gowun Dodum): 삐뚤빼뚤 귀여운 Gaegu. 일기·학급 게시판·아이 활동지처럼 장난스러운 화면. — https://psy88620.github.io/motion-refs/specs/t30.md
+
+## 글꼴 · 개성·테마
+- 주아 말랑 (Jua + Gowun Dodum): 동글동글 Jua 제목. 어린이·파스텔·귀여운 앱에 잘 어울려요. — https://psy88620.github.io/motion-refs/specs/t31.md
+- 송명 전통 (Song Myung + Nanum Myeongjo): 붓글씨 맛이 나는 Song Myung 제목 + 나눔명조. 전통 행사·한식·역사 소개에. — https://psy88620.github.io/motion-refs/specs/t32.md
+- 함렛 에디토리얼 (Hahmlet + IBM Plex Sans KR): 현대적인 명조 Hahmlet 제목 + IBM Plex 본문. 잡지·브랜드 스토리처럼 세련된 지면. — https://psy88620.github.io/motion-refs/specs/t33.md
+- 오르빗 미래 (Orbit + IBM Plex Sans KR): 각지고 기계적인 Orbit. SF·게임·우주·사이버펑크 테마 제목에. — https://psy88620.github.io/motion-refs/specs/t34.md
+- 갈무리 픽셀 (Galmuri11): 도트로 된 갈무리 픽셀 글꼴. 레트로 게임·8비트 스타일 화면에 딱. — https://psy88620.github.io/motion-refs/specs/t35.md

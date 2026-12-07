@@ -6,6 +6,7 @@ const PUBLIC = 'https://psy88620.github.io/motion-refs/';
 const { VIDEOS, DEMOS, CAT } = vm.runInNewContext(fs.readFileSync(path.join(root, 'data.js'), 'utf8') + ';({VIDEOS,DEMOS,CAT})');
 const { STYLES, STYLE_CATS } = vm.runInNewContext(fs.readFileSync(path.join(root, 'styles.js'), 'utf8') + ';({STYLES,STYLE_CATS})');
 const { LAYOUTS, LAYOUT_CATS } = vm.runInNewContext(fs.readFileSync(path.join(root, 'layouts.js'), 'utf8') + ';({LAYOUTS,LAYOUT_CATS})');
+const { TONES, TONE_CATS } = vm.runInNewContext(fs.readFileSync(path.join(root, 'tones.js'), 'utf8') + ';({TONES,TONE_CATS})');
 
 // 장면 코드 추출: 마커 `/* ───── N.` 단위로 쪼개 S.<id>= 로 매칭
 const html = fs.readFileSync(path.join(__dirname, 'scenes.html'), 'utf8');
@@ -117,6 +118,36 @@ ${s.code}
 `;
 }
 
+function toneDoc(t, full) {
+  const head = `# ${t.type === 'c' ? '색 팔레트' : '글꼴 조합'}: ${t.title} (${t.en})
+- 설명: ${t.desc}
+- 해시태그: ${t.hash.map(h => '#' + h).join(' ')}
+- 분류: 색·글꼴 › ${t.cat}
+- 이 문서: ${PUBLIC}specs/${t.id}.md
+- 갤러리: ${PUBLIC}
+
+## AI에게 이렇게 말하세요
+> ${t.prompt}
+
+${t.type === 'c' ? `## 색 역할
+${list(t.colors.map(c => `${c.role}: ${c.hex}`))}
+- 주색은 버튼·링크·강조 숫자, 강조색은 배지·알림 같은 작은 곳에만` : `## 글꼴
+- 제목: ${t.head}${t.weight !== 400 ? ' (굵기 ' + t.weight + ')' : ''}
+- 본문: ${t.body}
+- 불러오기:
+\`\`\`html
+${t.load.map(u => `<link rel="stylesheet" href="${u}">`).join('\n')}
+\`\`\``}
+`;
+  if (!full) return head;
+  return head + `
+## 견본 코드
+\`\`\`html
+${t.code}
+\`\`\`
+`;
+}
+
 function layoutDoc(l, full) {
   const head = `# 레이아웃: ${l.title} (${l.en})
 - 영어 이름(AI에게 이렇게 말하면 통함): ${l.en}
@@ -147,6 +178,7 @@ VIDEOS.forEach(v => SPEC[v.id] = { brief: videoDoc(v, false), full: videoDoc(v, 
 DEMOS.forEach(d => { const t = demoDoc(d); SPEC[d.id] = { brief: t, full: t }; });
 STYLES.forEach(s => SPEC[s.id] = { brief: styleDoc(s, false), full: styleDoc(s, true) });
 LAYOUTS.forEach(l => SPEC[l.id] = { brief: layoutDoc(l, false), full: layoutDoc(l, true) });
+TONES.forEach(t => SPEC[t.id] = { brief: toneDoc(t, false), full: toneDoc(t, true) });
 Object.entries(SPEC).forEach(([id, s]) => fs.writeFileSync(path.join(root, 'specs', id + '.md'), s.full));
 
 const group = (arr, key) => [...new Set(arr.map(x => x[key]))];
@@ -165,10 +197,13 @@ ${LAYOUT_CATS.map(c => `## ${c}\n` + LAYOUTS.filter(l => l.cat === c).map(l => `
 
 # 4. 디자인 스타일 ${STYLES.length}종 (같은 카드를 스타일마다 그린 견본 + AI 지시문)
 ${STYLE_CATS.map(c => `## ${c}\n` + STYLES.filter(s => s.cat === c).map(s => `- ${s.title} (${s.en}): ${s.desc} — ${PUBLIC}specs/${s.id}.md`).join('\n')).join('\n\n')}
+
+# 5. 색·글꼴 조합 ${TONES.length}종 (색 팔레트 · 글꼴 짝)
+${TONE_CATS.map(c => `## ${c}\n` + TONES.filter(t => t.cat === c).map(t => `- ${t.title} (${t.en}): ${t.desc} — ${PUBLIC}specs/${t.id}.md`).join('\n')).join('\n\n')}
 `;
 fs.writeFileSync(path.join(root, 'specs', 'index.md'), idx);
 fs.writeFileSync(path.join(root, 'specs.js'), '// 자동 생성: node tools/build.js\nconst SPEC=' + JSON.stringify(SPEC) + ';\nconst PUBLIC=' + JSON.stringify(PUBLIC) + ';\n');
 // 캐시 무효화: index.html의 data.js / specs.js 주소에 빌드 버전 붙이기
 const ip = path.join(root, 'index.html'), ver = Date.now().toString(36);
-fs.writeFileSync(ip, fs.readFileSync(ip, 'utf8').replace(/src="(data|specs|styles|layouts)\.js(\?v=\w+)?"/g, `src="$1.js?v=${ver}"`));
+fs.writeFileSync(ip, fs.readFileSync(ip, 'utf8').replace(/src="(data|specs|styles|layouts|tones)\.js(\?v=\w+)?"/g, `src="$1.js?v=${ver}"`));
 console.log('specs:', Object.keys(SPEC).length, '+ index.md', 'ver', ver);
