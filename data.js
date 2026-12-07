@@ -782,21 +782,49 @@ r.classList.toggle('big',A.some(a=>{const q=a.getBoundingClientRect();return x+b
 function tilt(px,py){c.style.transform='rotateY('+(px-.5)*30+'deg) rotateX('+(.5-py)*30+'deg)';c.style.setProperty('--x',px*100+'%');c.style.setProperty('--y',py*100+'%')}
 const cl=v=>Math.min(1,Math.max(0,v));w.onmousemove=e=>{const r=c.getBoundingClientRect();real=Date.now();tilt(cl((e.clientX-r.left)/r.width),cl((e.clientY-r.top)/r.height))};
 setInterval(()=>{if(Date.now()-real<2000)return;const s=Date.now()/1000;tilt(.5+Math.cos(s*1.3)*.45,.5+Math.sin(s*1.7)*.45)},16)<\/script>`},
+{title:'하단 탭바',tags:['하단메뉴'],code:`<div class=ph><div class=c><i></i><i></i><i></i><i></i><i style="width:70%"></i><i></i></div><nav class=bb><span class=k></span><b>⌂<small>홈</small></b><b>⌕<small>검색</small></b><b>♡<small>찜</small></b><b>☺<small>내 정보</small></b></nav></div>
+<style>.ph{position:relative;width:42vmin;height:76vmin;border-radius:5vmin;border:1vmin solid color-mix(in srgb,var(--fg) 25%,transparent);overflow:hidden;background:var(--bg);font:700 2.6vmin system-ui,sans-serif;color:var(--fg)}
+.c{position:absolute;inset:0;padding:4vmin;display:grid;gap:2vmin;align-content:start}.c i{height:2.4vmin;border-radius:1vmin;background:color-mix(in srgb,var(--fg) 14%,transparent)}.c i:first-child{width:50%;height:4vmin;background:var(--ac)}.c i:nth-child(3n){height:14vmin}.bb{position:absolute;left:0;right:0;bottom:0;height:12vmin;display:grid;grid-template-columns:repeat(4,1fr);background:color-mix(in srgb,var(--fg) 7%,var(--bg));border-top:1px solid color-mix(in srgb,var(--fg) 15%,transparent)}
+.bb b{position:relative;z-index:1;display:grid;place-items:center;align-content:center;gap:.4vmin;font-size:4vmin}.bb small{font-size:2vmin;opacity:.7}
+.k{position:absolute;top:1.4vmin;bottom:1.4vmin;left:0;width:25%;display:flex;justify-content:center;animation:k 8s cubic-bezier(.5,0,.2,1) infinite}.k::before{content:'';width:80%;border-radius:99px;background:color-mix(in srgb,var(--ac) 40%,transparent)}
+@keyframes k{0%,20%{transform:none}25%,45%{transform:translateX(100%)}50%,70%{transform:translateX(200%)}75%,95%{transform:translateX(300%)}100%{transform:none}}</style>`},
+{title:'플로팅 액션 버튼',tags:['하단메뉴'],code:`<div class=ph><div class=c><i></i><i></i><i></i><i></i><i style="width:70%"></i><i></i></div><i class=s></i><div class=dl><p><span>사진</span><b>▣</b></p><p><span>메모</span><b>✎</b></p><p><span>일정</span><b>◷</b></p></div><b class=fab>+</b></div>
+<style>.ph{position:relative;width:42vmin;height:76vmin;border-radius:5vmin;border:1vmin solid color-mix(in srgb,var(--fg) 25%,transparent);overflow:hidden;background:var(--bg);font:700 2.6vmin system-ui,sans-serif;color:var(--fg)}
+.c{position:absolute;inset:0;padding:4vmin;display:grid;gap:2vmin;align-content:start}.c i{height:2.4vmin;border-radius:1vmin;background:color-mix(in srgb,var(--fg) 14%,transparent)}.c i:first-child{width:50%;height:4vmin;background:var(--ac)}.c i:nth-child(3n){height:14vmin}
+.s{position:absolute;inset:0;background:rgba(0,0,0,.5);animation:sf 4s infinite}
+.fab{position:absolute;right:4vmin;bottom:4vmin;width:12vmin;height:12vmin;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font-size:7vmin;box-shadow:0 1.6vmin 4vmin rgba(0,0,0,.45);animation:r 4s cubic-bezier(.3,1.4,.5,1) infinite}
+.dl{position:absolute;right:5.5vmin;bottom:19vmin;display:grid;gap:2vmin;justify-items:end}
+.dl p{margin:0;display:flex;align-items:center;gap:2vmin;animation:a 4s cubic-bezier(.3,1.4,.5,1) infinite both}.dl p:nth-child(2){animation-delay:.06s}.dl p:nth-child(1){animation-delay:.12s}
+.dl span{padding:.8vmin 2vmin;border-radius:1vmin;background:var(--fg);color:var(--bg);font-size:2.2vmin}.dl b{width:9vmin;height:9vmin;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--fg) 18%,var(--bg));font-size:3.6vmin}
+@keyframes r{0%,15%,85%,100%{transform:none}30%,70%{transform:rotate(135deg)}}@keyframes sf{0%,15%,85%,100%{opacity:0}30%,70%{opacity:1}}
+@keyframes a{0%,18%,82%,100%{opacity:0;transform:translateY(4vmin) scale(.6)}32%,70%{opacity:1;transform:none}}</style>`},
+{title:'스크롤 시 숨는 하단바',tags:['하단메뉴'],code:`<div class=ph><div class=sc><div class=c style="position:static"><i></i><i></i><i></i><i></i><i style="width:70%"></i><i></i></div><div class=c style="position:static"><i></i><i></i><i></i><i></i><i style="width:70%"></i><i></i></div><div class=c style="position:static"><i></i><i></i><i></i><i></i><i style="width:70%"></i><i></i></div></div><nav class=bb><b>⌂<small>홈</small></b><b>⌕<small>검색</small></b><b>♡<small>찜</small></b><b>☺<small>내 정보</small></b></nav></div>
+<style>.ph{position:relative;width:42vmin;height:76vmin;border-radius:5vmin;border:1vmin solid color-mix(in srgb,var(--fg) 25%,transparent);overflow:hidden;background:var(--bg);font:700 2.6vmin system-ui,sans-serif;color:var(--fg)}
+.c{position:absolute;inset:0;padding:4vmin;display:grid;gap:2vmin;align-content:start}.c i{height:2.4vmin;border-radius:1vmin;background:color-mix(in srgb,var(--fg) 14%,transparent)}.c i:first-child{width:50%;height:4vmin;background:var(--ac)}.c i:nth-child(3n){height:14vmin}.bb{position:absolute;left:0;right:0;bottom:0;height:12vmin;display:grid;grid-template-columns:repeat(4,1fr);background:color-mix(in srgb,var(--fg) 7%,var(--bg));border-top:1px solid color-mix(in srgb,var(--fg) 15%,transparent)}
+.bb b{position:relative;z-index:1;display:grid;place-items:center;align-content:center;gap:.4vmin;font-size:4vmin}.bb small{font-size:2vmin;opacity:.7}
+.sc{position:absolute;inset:0;overflow:auto;scrollbar-width:none}.sc::-webkit-scrollbar{display:none}
+.bb{transition:transform .35s cubic-bezier(.2,.8,.2,1)}.hide .bb{transform:translateY(110%)}</style>
+<script>const s=document.querySelector('.sc'),p=document.querySelector('.ph');let last=0;
+setInterval(()=>{s.scrollTop=(Math.sin(Date.now()/1500)+1)/2*(s.scrollHeight-s.clientHeight);const y=s.scrollTop;if(Math.abs(y-last)>1)p.classList.toggle('hide',y>last);last=y},16)<\/script>`},
 ];
 DEMOS.forEach((d,i)=>d.id='d'+String(i+1).padStart(2,'0'));
 
-// 부분 모션 분류(4개) · 쓰인 완성 레퍼런스(video id). 새 모션을 넣으면 여기 한 줄씩만 추가
+// 부분 모션 분류(14개) · 쓰인 완성 레퍼런스(video id). 새 모션을 넣으면 여기 한 줄씩만 추가
 const CAT = {
- '도형·UI': 'd01 d03 d04 d05 d07 d08 d11 d15 d17 d18 d27 d28 d29 d30 d32 d36 d37 d38 d39',
- '텍스트': 'd02 d06 d09 d10 d16 d33 d34 d40 d41 d47 d94',
- '데이터': 'd13 d21 d22 d23 d43 d45 d46 d49 d50 d51 d52 d53 d54 d55 d56',
- '전환·배경': 'd12 d14 d19 d20 d24 d25 d26 d31 d35 d42 d44 d48 d95',
- '메뉴확장': 'd57 d58 d59 d60 d61 d62 d63 d64',
- '스크롤': 'd65 d66 d67 d68 d69 d70 d71 d72 d73 d89 d96',
- '레이아웃': 'd74 d75 d76 d77 d78',
- 'UI 컴포넌트': 'd79 d80 d81 d82 d83 d84 d85 d88',
- '인터랙션': 'd86 d90 d97 d98 d99',
- '모션 기초': 'd87 d91 d92 d93'
+ '화면 구성': 'd74 d75 d76 d77 d78 d84 d27 d28',
+ '버튼': 'd38 d86 d90 d97',
+ '메뉴': 'd57 d58 d59 d60 d61 d62 d63 d64 d79 d81',
+ '하단메뉴': 'd39 d100 d101 d102',
+ '팝업·알림': 'd80 d82 d83',
+ '텍스트 효과': 'd02 d06 d09 d10 d16 d33 d34 d40 d41 d47 d94',
+ '배경 효과': 'd12 d14 d25 d26 d35 d42 d44 d48 d88',
+ '스크롤': 'd24 d31 d65 d66 d67 d68 d69 d70 d71 d72 d73 d89 d96',
+ '로딩': 'd01 d04 d29 d85',
+ '차트·숫자': 'd13 d21 d22 d23 d43 d45 d46 d49 d50 d51 d52 d53 d54 d55 d56',
+ '전환': 'd19 d20 d95',
+ '마우스': 'd98 d99',
+ '움직임 원리': 'd87 d91 d92 d93 d15 d08 d32 d30',
+ '로고·도형': 'd03 d05 d07 d11 d17 d18 d36 d37'
 };
 const USED = {
  d02:['logo_reveal','kinetic_type','info_timeline','ba_slider','explain','product','brand','news','deck_open','deck_agenda','deck_chapter','deck_kpi','deck_chart','deck_roadmap','deck_quote','deck_thanks'],
@@ -906,6 +934,9 @@ const EN = {"d01":"Orbit loader",
  "d96":"Pinned scrollytelling (sticky scroll)",
  "d97":"Magnetic button",
  "d98":"Custom cursor (cursor follower)",
- "d99":"3D tilt (hover tilt card)"};
+ "d99":"3D tilt (hover tilt card)",
+ "d100":"Bottom navigation bar (tab bar)",
+ "d101":"Floating action button (FAB, speed dial)",
+ "d102":"Hide-on-scroll bottom bar"};
 DEMOS.forEach(d=>{d.en=EN[d.id];d.cat=Object.keys(CAT).find(k=>CAT[k].split(' ').includes(d.id));d.used=USED[d.id]||[]});
 VIDEOS.forEach(v=>{v.uses=DEMOS.filter(d=>d.used.includes(v.id)).map(d=>d.id)});

@@ -3,7 +3,7 @@
 const fs = require('fs'), vm = require('vm'), path = require('path');
 const root = path.join(__dirname, '..');
 const PUBLIC = 'https://psy88620.github.io/motion-refs/';
-const { VIDEOS, DEMOS } = vm.runInNewContext(fs.readFileSync(path.join(root, 'data.js'), 'utf8') + ';({VIDEOS,DEMOS})');
+const { VIDEOS, DEMOS, CAT } = vm.runInNewContext(fs.readFileSync(path.join(root, 'data.js'), 'utf8') + ';({VIDEOS,DEMOS,CAT})');
 
 // 장면 코드 추출: 마커 `/* ───── N.` 단위로 쪼개 S.<id>= 로 매칭
 const html = fs.readFileSync(path.join(__dirname, 'scenes.html'), 'utf8');
@@ -99,7 +99,7 @@ AI에게 이 문서의 링크를 주고 "목록에서 ○○ 레퍼런스를 참
 ${group(VIDEOS, 'cat').map(c => `## ${c}\n` + VIDEOS.filter(v => v.cat === c).map(v => `- [${v.sub}] ${v.title} (${v.tone}) — ${v.summary}\n  - 스펙: ${PUBLIC}specs/${v.id}.md\n  - 영상: ${PUBLIC}${v.file}`).join('\n')).join('\n\n')}
 
 # 2. 부분 모션 ${DEMOS.length}종 (복사해서 바로 사용, 완성 레퍼런스에 쓰인 모션 포함)
-${group(DEMOS, 'cat').map(c => `## ${c}\n` + DEMOS.filter(d => d.cat === c).map(d => `- ${d.title} (${d.en})${d.used.length ? ' (쓰임: ' + d.used.join(', ') + ')' : ''} — ${PUBLIC}specs/${d.id}.md`).join('\n')).join('\n\n')}
+${Object.keys(CAT).map(c => `## ${c}\n` + DEMOS.filter(d => d.cat === c).map(d => `- ${d.title} (${d.en})${d.used.length ? ' (쓰임: ' + d.used.join(', ') + ')' : ''} — ${PUBLIC}specs/${d.id}.md`).join('\n')).join('\n\n')}
 `;
 fs.writeFileSync(path.join(root, 'specs', 'index.md'), idx);
 fs.writeFileSync(path.join(root, 'specs.js'), '// 자동 생성: node tools/build.js\nconst SPEC=' + JSON.stringify(SPEC) + ';\nconst PUBLIC=' + JSON.stringify(PUBLIC) + ';\n');

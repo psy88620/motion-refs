@@ -90,8 +90,8 @@ dialog::backdrop{background:#000c}
   <pre id="lpre"></pre>
 </dialog>
 
-<script src="data.js?v=mxcon8sd"></script>
-<script src="specs.js?v=mxcon8sd"></script>
+<script src="data.js?v=mxcoqq6n"></script>
+<script src="specs.js?v=mxcoqq6n"></script>
 <script>
 const $=s=>document.querySelector(s), pad=n=>String(n).padStart(2,'0');
 const esc=t=>t.replace(/&/g,'&amp;').replace(/"/g,'&quot;');
@@ -100,7 +100,7 @@ const doc=c=>`<!DOCTYPE html><style>:root{${document.documentElement.dataset.t==
 body{margin:0;height:100vh;display:grid;place-items:center;background:var(--bg);overflow:hidden}</style>${c}`;
 const FULL=VIDEOS.map(v=>({...v,kind:'v'})), PART=DEMOS.map(d=>({...d,kind:'d'}));
 const ALL=Object.fromEntries([...FULL,...PART].map(x=>[x.id,{...x,url:PUBLIC+'specs/'+x.id+'.md'}]));
-const CATS={full:[...new Set(FULL.map(x=>x.cat))],part:[...new Set(PART.map(x=>x.cat))]};
+const CATS={full:[...new Set(FULL.map(x=>x.cat))],part:Object.keys(CAT)};
 let view=localStorage.view||'full', cat={full:'',part:''}, sel=new Set(), lbL=[], cur=0, hero=0, sound=false;
 const listOf=v=>(v==='full'?FULL:PART).filter(x=>!cat[v]||x.cat===cat[v]).map(x=>ALL[x.id]);
 

@@ -83,29 +83,47 @@ AI에게 이 문서의 링크를 주고 "목록에서 ○○ 레퍼런스를 참
   - 스펙: https://psy88620.github.io/motion-refs/specs/lathe_process.md
   - 영상: https://psy88620.github.io/motion-refs/videos/lathe_process.mp4
 
-# 2. 부분 모션 99종 (복사해서 바로 사용, 완성 레퍼런스에 쓰인 모션 포함)
-## 도형·UI
-- 궤도 로더 (Orbit loader) — https://psy88620.github.io/motion-refs/specs/d01.md
-- 모핑 블롭 (Morphing blob) — https://psy88620.github.io/motion-refs/specs/d03.md
-- 이퀄라이저 바 (Equalizer bars) — https://psy88620.github.io/motion-refs/specs/d04.md
-- 라인 드로잉 (Line drawing (SVG stroke)) (쓰임: service) — https://psy88620.github.io/motion-refs/specs/d05.md
-- 펄스 링 (Pulse ring) (쓰임: product, service) — https://psy88620.github.io/motion-refs/specs/d07.md
-- 스태거 그리드 (Stagger grid) (쓰임: brand, ba_slider) — https://psy88620.github.io/motion-refs/specs/d08.md
-- 3D 회전 큐브 (3D rotating cube) — https://psy88620.github.io/motion-refs/specs/d11.md
-- 바운스 & 스쿼시 (Bounce & squash (squash and stretch)) — https://psy88620.github.io/motion-refs/specs/d15.md
-- 로고 리빌 (Logo reveal) (쓰임: brand, logo_reveal) — https://psy88620.github.io/motion-refs/specs/d17.md
-- 로고 조립 (Logo assembly) (쓰임: brand, logo_reveal) — https://psy88620.github.io/motion-refs/specs/d18.md
+# 2. 부분 모션 102종 (복사해서 바로 사용, 완성 레퍼런스에 쓰인 모션 포함)
+## 화면 구성
 - 카드 오버슈트 등장 (Card overshoot entrance) (쓰임: explain, deck_kpi, deck_team) — https://psy88620.github.io/motion-refs/specs/d27.md
 - 활성 카드 순환 강조 (Active card highlight cycle) (쓰임: explain, deck_team, deck_agenda, lathe_process) — https://psy88620.github.io/motion-refs/specs/d28.md
-- 진행바 채움 (Progress bar fill) (쓰임: explain, deck_open, lathe_process, info_timeline) — https://psy88620.github.io/motion-refs/specs/d29.md
-- 경로 그리기 + 이동 점 (Path draw + motion path) (쓰임: service, lathe_process) — https://psy88620.github.io/motion-refs/specs/d30.md
-- 포물선 점프 + 회전 (Parabolic jump + spin) (쓰임: game) — https://psy88620.github.io/motion-refs/specs/d32.md
-- 겹침 마크 조립 (Overlapping mark assembly) (쓰임: brand) — https://psy88620.github.io/motion-refs/specs/d36.md
-- 팔레트 스와치 팝 (Palette swatch pop) (쓰임: brand) — https://psy88620.github.io/motion-refs/specs/d37.md
-- 탭 리플 (Tap ripple) (쓰임: app) — https://psy88620.github.io/motion-refs/specs/d38.md
-- 하단 시트 슬라이드업 (Bottom sheet slide-up) (쓰임: app) — https://psy88620.github.io/motion-refs/specs/d39.md
+- 히어로 섹션 (Hero section) — https://psy88620.github.io/motion-refs/specs/d74.md
+- 반응형 레이아웃 (Responsive layout) — https://psy88620.github.io/motion-refs/specs/d75.md
+- 카드 레이아웃 (Card layout) — https://psy88620.github.io/motion-refs/specs/d76.md
+- 벤토 그리드 (Bento grid) — https://psy88620.github.io/motion-refs/specs/d77.md
+- 분할 레이아웃 (Split layout (split screen)) — https://psy88620.github.io/motion-refs/specs/d78.md
+- 캐러셀 (Carousel (slider)) — https://psy88620.github.io/motion-refs/specs/d84.md
 
-## 텍스트
+## 버튼
+- 탭 리플 (Tap ripple) (쓰임: app) — https://psy88620.github.io/motion-refs/specs/d38.md
+- 호버 효과 (Hover effects) — https://psy88620.github.io/motion-refs/specs/d86.md
+- 마이크로 인터랙션 (Micro-interaction) — https://psy88620.github.io/motion-refs/specs/d90.md
+- 마그네틱 버튼 (Magnetic button) — https://psy88620.github.io/motion-refs/specs/d97.md
+
+## 메뉴
+- 오버레이 드로어 (Overlay drawer (off-canvas)) — https://psy88620.github.io/motion-refs/specs/d57.md
+- 푸시 드로어 (Push drawer) — https://psy88620.github.io/motion-refs/specs/d58.md
+- 리빌 메뉴 (Reveal menu) — https://psy88620.github.io/motion-refs/specs/d59.md
+- 아이콘 레일 (Navigation rail (icon rail)) — https://psy88620.github.io/motion-refs/specs/d60.md
+- 확장 레일 (Expandable rail) — https://psy88620.github.io/motion-refs/specs/d61.md
+- 아코디언 사이드바 (Accordion sidebar) — https://psy88620.github.io/motion-refs/specs/d62.md
+- 2단 사이드바 (Dual sidebar (two-level nav)) — https://psy88620.github.io/motion-refs/specs/d63.md
+- 플로팅 사이드바 (Floating sidebar) — https://psy88620.github.io/motion-refs/specs/d64.md
+- 탭 (Tabs) — https://psy88620.github.io/motion-refs/specs/d79.md
+- 드롭다운 (Dropdown menu) — https://psy88620.github.io/motion-refs/specs/d81.md
+
+## 하단메뉴
+- 하단 시트 슬라이드업 (Bottom sheet slide-up) (쓰임: app) — https://psy88620.github.io/motion-refs/specs/d39.md
+- 하단 탭바 (Bottom navigation bar (tab bar)) — https://psy88620.github.io/motion-refs/specs/d100.md
+- 플로팅 액션 버튼 (Floating action button (FAB, speed dial)) — https://psy88620.github.io/motion-refs/specs/d101.md
+- 스크롤 시 숨는 하단바 (Hide-on-scroll bottom bar) — https://psy88620.github.io/motion-refs/specs/d102.md
+
+## 팝업·알림
+- 모달 / 다이얼로그 (Modal dialog) — https://psy88620.github.io/motion-refs/specs/d80.md
+- 툴팁 (Tooltip) — https://psy88620.github.io/motion-refs/specs/d82.md
+- 토스트 / 스낵바 (Toast / Snackbar) — https://psy88620.github.io/motion-refs/specs/d83.md
+
+## 텍스트 효과
 - 텍스트 마스크 리빌 (Text mask reveal) (쓰임: logo_reveal, kinetic_type, info_timeline, ba_slider, explain, product, brand, news, deck_open, deck_agenda, deck_chapter, deck_kpi, deck_chart, deck_roadmap, deck_quote, deck_thanks) — https://psy88620.github.io/motion-refs/specs/d02.md
 - 무한 마퀴 (Infinite marquee) (쓰임: news) — https://psy88620.github.io/motion-refs/specs/d06.md
 - 타자기 (Typewriter effect) (쓰임: lathe_process) — https://psy88620.github.io/motion-refs/specs/d09.md
@@ -118,22 +136,39 @@ AI에게 이 문서의 링크를 주고 "목록에서 ○○ 레퍼런스를 참
 - 거대 외곽선 숫자 (Giant outline number) (쓰임: deck_chapter, countdown) — https://psy88620.github.io/motion-refs/specs/d47.md
 - 텍스트 스크램블 (Text scramble (decode effect)) — https://psy88620.github.io/motion-refs/specs/d94.md
 
-## 전환·배경
+## 배경 효과
 - 파티클 버스트 (Particle burst) (쓰임: ad, logo_reveal) — https://psy88620.github.io/motion-refs/specs/d12.md
 - 그라디언트 메쉬 (Gradient mesh) — https://psy88620.github.io/motion-refs/specs/d14.md
-- 와이프 전환 (Wipe transition) (쓰임: ad, brand, deck_chapter, countdown) — https://psy88620.github.io/motion-refs/specs/d19.md
-- 원형 마스크 전환 (Circle mask transition (circular reveal)) (쓰임: kinetic_type) — https://psy88620.github.io/motion-refs/specs/d20.md
-- 스크롤 연동 리빌 (Scroll-triggered reveal) — https://psy88620.github.io/motion-refs/specs/d24.md
 - 플로우필드 (캔버스) (Flow field (canvas)) — https://psy88620.github.io/motion-refs/specs/d25.md
 - 네트워크 파티클 (캔버스) (Particle network (canvas)) — https://psy88620.github.io/motion-refs/specs/d26.md
-- 패럴랙스 도시 스크롤 (Parallax city scroll) (쓰임: game) — https://psy88620.github.io/motion-refs/specs/d31.md
 - 기포 상승 (Rising bubbles) (쓰임: ad) — https://psy88620.github.io/motion-refs/specs/d35.md
 - 사선 스트라이프 배경 (Diagonal stripe background) (쓰임: news, kinetic_type) — https://psy88620.github.io/motion-refs/specs/d42.md
 - 컨페티 폭죽 (Confetti burst) (쓰임: deck_thanks, countdown) — https://psy88620.github.io/motion-refs/specs/d44.md
 - 인용부호 + 떠다니는 입자 (Quote mark + floating particles) (쓰임: deck_quote) — https://psy88620.github.io/motion-refs/specs/d48.md
-- 공유 요소 전환 (Shared element transition (View Transitions)) — https://psy88620.github.io/motion-refs/specs/d95.md
+- 글래스모피즘 (Glassmorphism (frosted glass)) — https://psy88620.github.io/motion-refs/specs/d88.md
 
-## 데이터
+## 스크롤
+- 스크롤 연동 리빌 (Scroll-triggered reveal) — https://psy88620.github.io/motion-refs/specs/d24.md
+- 패럴랙스 도시 스크롤 (Parallax city scroll) (쓰임: game) — https://psy88620.github.io/motion-refs/specs/d31.md
+- 페이드 업 (Fade up (scroll reveal)) — https://psy88620.github.io/motion-refs/specs/d65.md
+- 패럴랙스 (Parallax scroll) — https://psy88620.github.io/motion-refs/specs/d66.md
+- 스티키 헤더 (Sticky header (shrinking header)) — https://psy88620.github.io/motion-refs/specs/d67.md
+- 가로 스크롤 (Horizontal scroll) — https://psy88620.github.io/motion-refs/specs/d68.md
+- 스케일 인 (Scale in on scroll) — https://psy88620.github.io/motion-refs/specs/d69.md
+- 텍스트 리빌 (Scroll text reveal) — https://psy88620.github.io/motion-refs/specs/d70.md
+- 스태거 (Stagger animation) — https://psy88620.github.io/motion-refs/specs/d71.md
+- 진행 바 (Scroll progress bar) — https://psy88620.github.io/motion-refs/specs/d72.md
+- 무한 스크롤 (Infinite scroll) — https://psy88620.github.io/motion-refs/specs/d73.md
+- 스크롤 스냅 (Scroll snap) — https://psy88620.github.io/motion-refs/specs/d89.md
+- 핀 / 스크롤리텔링 (Pinned scrollytelling (sticky scroll)) — https://psy88620.github.io/motion-refs/specs/d96.md
+
+## 로딩
+- 궤도 로더 (Orbit loader) — https://psy88620.github.io/motion-refs/specs/d01.md
+- 이퀄라이저 바 (Equalizer bars) — https://psy88620.github.io/motion-refs/specs/d04.md
+- 진행바 채움 (Progress bar fill) (쓰임: explain, deck_open, lathe_process, info_timeline) — https://psy88620.github.io/motion-refs/specs/d29.md
+- 스켈레톤 로딩 (Skeleton loading (shimmer)) — https://psy88620.github.io/motion-refs/specs/d85.md
+
+## 차트·숫자
 - 카운트업 숫자 (Count-up number) (쓰임: app, news, deck_kpi, deck_compare, info_timeline) — https://psy88620.github.io/motion-refs/specs/d13.md
 - 바 차트 성장 (Bar chart grow) (쓰임: deck_chart) — https://psy88620.github.io/motion-refs/specs/d21.md
 - 도넛 차트 (Donut chart) (쓰임: app) — https://psy88620.github.io/motion-refs/specs/d22.md
@@ -150,55 +185,31 @@ AI에게 이 문서의 링크를 주고 "목록에서 ○○ 레퍼런스를 참
 - 퍼널 차트 (전환율) (Funnel chart) — https://psy88620.github.io/motion-refs/specs/d55.md
 - 게이지 차트 (Gauge chart) — https://psy88620.github.io/motion-refs/specs/d56.md
 
-## 메뉴확장
-- 오버레이 드로어 (Overlay drawer (off-canvas)) — https://psy88620.github.io/motion-refs/specs/d57.md
-- 푸시 드로어 (Push drawer) — https://psy88620.github.io/motion-refs/specs/d58.md
-- 리빌 메뉴 (Reveal menu) — https://psy88620.github.io/motion-refs/specs/d59.md
-- 아이콘 레일 (Navigation rail (icon rail)) — https://psy88620.github.io/motion-refs/specs/d60.md
-- 확장 레일 (Expandable rail) — https://psy88620.github.io/motion-refs/specs/d61.md
-- 아코디언 사이드바 (Accordion sidebar) — https://psy88620.github.io/motion-refs/specs/d62.md
-- 2단 사이드바 (Dual sidebar (two-level nav)) — https://psy88620.github.io/motion-refs/specs/d63.md
-- 플로팅 사이드바 (Floating sidebar) — https://psy88620.github.io/motion-refs/specs/d64.md
+## 전환
+- 와이프 전환 (Wipe transition) (쓰임: ad, brand, deck_chapter, countdown) — https://psy88620.github.io/motion-refs/specs/d19.md
+- 원형 마스크 전환 (Circle mask transition (circular reveal)) (쓰임: kinetic_type) — https://psy88620.github.io/motion-refs/specs/d20.md
+- 공유 요소 전환 (Shared element transition (View Transitions)) — https://psy88620.github.io/motion-refs/specs/d95.md
 
-## 스크롤
-- 페이드 업 (Fade up (scroll reveal)) — https://psy88620.github.io/motion-refs/specs/d65.md
-- 패럴랙스 (Parallax scroll) — https://psy88620.github.io/motion-refs/specs/d66.md
-- 스티키 헤더 (Sticky header (shrinking header)) — https://psy88620.github.io/motion-refs/specs/d67.md
-- 가로 스크롤 (Horizontal scroll) — https://psy88620.github.io/motion-refs/specs/d68.md
-- 스케일 인 (Scale in on scroll) — https://psy88620.github.io/motion-refs/specs/d69.md
-- 텍스트 리빌 (Scroll text reveal) — https://psy88620.github.io/motion-refs/specs/d70.md
-- 스태거 (Stagger animation) — https://psy88620.github.io/motion-refs/specs/d71.md
-- 진행 바 (Scroll progress bar) — https://psy88620.github.io/motion-refs/specs/d72.md
-- 무한 스크롤 (Infinite scroll) — https://psy88620.github.io/motion-refs/specs/d73.md
-- 스크롤 스냅 (Scroll snap) — https://psy88620.github.io/motion-refs/specs/d89.md
-- 핀 / 스크롤리텔링 (Pinned scrollytelling (sticky scroll)) — https://psy88620.github.io/motion-refs/specs/d96.md
-
-## 레이아웃
-- 히어로 섹션 (Hero section) — https://psy88620.github.io/motion-refs/specs/d74.md
-- 반응형 레이아웃 (Responsive layout) — https://psy88620.github.io/motion-refs/specs/d75.md
-- 카드 레이아웃 (Card layout) — https://psy88620.github.io/motion-refs/specs/d76.md
-- 벤토 그리드 (Bento grid) — https://psy88620.github.io/motion-refs/specs/d77.md
-- 분할 레이아웃 (Split layout (split screen)) — https://psy88620.github.io/motion-refs/specs/d78.md
-
-## UI 컴포넌트
-- 탭 (Tabs) — https://psy88620.github.io/motion-refs/specs/d79.md
-- 모달 / 다이얼로그 (Modal dialog) — https://psy88620.github.io/motion-refs/specs/d80.md
-- 드롭다운 (Dropdown menu) — https://psy88620.github.io/motion-refs/specs/d81.md
-- 툴팁 (Tooltip) — https://psy88620.github.io/motion-refs/specs/d82.md
-- 토스트 / 스낵바 (Toast / Snackbar) — https://psy88620.github.io/motion-refs/specs/d83.md
-- 캐러셀 (Carousel (slider)) — https://psy88620.github.io/motion-refs/specs/d84.md
-- 스켈레톤 로딩 (Skeleton loading (shimmer)) — https://psy88620.github.io/motion-refs/specs/d85.md
-- 글래스모피즘 (Glassmorphism (frosted glass)) — https://psy88620.github.io/motion-refs/specs/d88.md
-
-## 인터랙션
-- 호버 효과 (Hover effects) — https://psy88620.github.io/motion-refs/specs/d86.md
-- 마이크로 인터랙션 (Micro-interaction) — https://psy88620.github.io/motion-refs/specs/d90.md
-- 마그네틱 버튼 (Magnetic button) — https://psy88620.github.io/motion-refs/specs/d97.md
+## 마우스
 - 커스텀 커서 (Custom cursor (cursor follower)) — https://psy88620.github.io/motion-refs/specs/d98.md
 - 3D 틸트 (3D tilt (hover tilt card)) — https://psy88620.github.io/motion-refs/specs/d99.md
 
-## 모션 기초
+## 움직임 원리
+- 스태거 그리드 (Stagger grid) (쓰임: brand, ba_slider) — https://psy88620.github.io/motion-refs/specs/d08.md
+- 바운스 & 스쿼시 (Bounce & squash (squash and stretch)) — https://psy88620.github.io/motion-refs/specs/d15.md
+- 경로 그리기 + 이동 점 (Path draw + motion path) (쓰임: service, lathe_process) — https://psy88620.github.io/motion-refs/specs/d30.md
+- 포물선 점프 + 회전 (Parabolic jump + spin) (쓰임: game) — https://psy88620.github.io/motion-refs/specs/d32.md
 - 스무스 트랜지션 (Smooth transition (CSS transition)) — https://psy88620.github.io/motion-refs/specs/d87.md
 - 이징 (Easing (timing function)) — https://psy88620.github.io/motion-refs/specs/d91.md
 - 스프링 (Spring animation) — https://psy88620.github.io/motion-refs/specs/d92.md
 - 두레이션 / 딜레이 (Duration & delay) — https://psy88620.github.io/motion-refs/specs/d93.md
+
+## 로고·도형
+- 모핑 블롭 (Morphing blob) — https://psy88620.github.io/motion-refs/specs/d03.md
+- 라인 드로잉 (Line drawing (SVG stroke)) (쓰임: service) — https://psy88620.github.io/motion-refs/specs/d05.md
+- 펄스 링 (Pulse ring) (쓰임: product, service) — https://psy88620.github.io/motion-refs/specs/d07.md
+- 3D 회전 큐브 (3D rotating cube) — https://psy88620.github.io/motion-refs/specs/d11.md
+- 로고 리빌 (Logo reveal) (쓰임: brand, logo_reveal) — https://psy88620.github.io/motion-refs/specs/d17.md
+- 로고 조립 (Logo assembly) (쓰임: brand, logo_reveal) — https://psy88620.github.io/motion-refs/specs/d18.md
+- 겹침 마크 조립 (Overlapping mark assembly) (쓰임: brand) — https://psy88620.github.io/motion-refs/specs/d36.md
+- 팔레트 스와치 팝 (Palette swatch pop) (쓰임: brand) — https://psy88620.github.io/motion-refs/specs/d37.md
