@@ -26,6 +26,9 @@ h2{font-size:13px;letter-spacing:.12em;color:var(--mut);margin:32px 0 14px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin:26px 0}
 .stats div{border-top:2px solid var(--ac);padding-top:8px;color:var(--mut)}.stats b{display:block;font-size:32px;color:var(--fg)}
 .filter{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 16px;padding:10px 0;position:sticky;top:var(--hh,70px);z-index:4;background:var(--bg);border-bottom:1px solid var(--line)}.pal{display:inline-flex;gap:3px;vertical-align:middle}.pal i{width:15px;height:15px;border-radius:4px;border:1px solid var(--line)}
+#combos{margin:0 0 8px}#combos .cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+#combos button{border-radius:14px;text-align:left;padding:10px 14px;display:block}#combos button b{display:block;font-size:14px}#combos button small{color:var(--mut);font-size:12px;line-height:1.4;display:block}
+#combos button:hover small{color:#fff}
 .filter small{color:var(--mut);margin-right:6px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
 .card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
@@ -77,12 +80,14 @@ dialog::backdrop{background:#000c}
     <div class="bar"><button id="prev">← 이전 편</button><span id="cnt"></span><span class="sp"></span><span id="tc">00:00:00:00</span><button id="snd">🔇 소리 켜기</button><button id="next">다음 편 →</button></div>
     <div class="stats" id="stats"></div>
   </section>
+  <section id="combos"><h2>추천 조합 — 누르면 스타일·모션이 체크되고 지시문이 바로 만들어져요</h2><div class="cg"></div></section>
   <h2 id="ttl"></h2>
   <div class="filter" id="filter"></div>
   <div class="grid" id="wall"></div>
   <h2>쓰는 법</h2>
   <ol id="how">
     <li><b>완성 레퍼런스</b>는 8초 완성 영상(배경음 포함), <b>부분 모션</b>은 떼어 쓰는 코드 조각, <b>디자인 스타일</b>은 같은 카드를 스타일마다 그린 견본과 AI 지시문입니다. 완성 영상에 쓰인 모션은 서로 링크로 이어져 있어요.</li>
+    <li><b>추천 조합</b>: 🎨 디자인 스타일 탭 맨 위의 조합을 누르면 스타일과 모션이 한 번에 체크되고 지시문이 열립니다. 거기서 모션을 더하거나 빼도 돼요.</li>
     <li><b>🧾 지시문 만들기</b>: 🎨 스타일 하나와 🧩 모션 여러 개를 체크한 뒤 아래 바의 버튼을 누르면, 만들 것만 적어서 AI에게 바로 줄 지시문(참고 링크 포함)이 만들어집니다. 탭을 옮겨도 체크는 유지돼요.</li>
     <li><b>AI용 복사</b>: 요약·컬러·타임라인·모션 규칙을 복사합니다. AI 대화창에 붙여넣고 "내 ○○에 맞게 이 레퍼런스로 만들어줘".</li>
     <li><b>코드까지</b>: 위 내용과 구현 코드 전체를 복사합니다. <b>링크 복사</b>: AI가 열어 읽는 스펙 문서(.md) 주소를 복사합니다.</li>
@@ -107,9 +112,9 @@ dialog::backdrop{background:#000c}
   <pre id="lpre"></pre>
 </dialog>
 
-<script src="data.js?v=mxcuzsyl"></script>
-<script src="styles.js?v=mxcuzsyl"></script>
-<script src="specs.js?v=mxcuzsyl"></script>
+<script src="data.js?v=mxcv46ad"></script>
+<script src="styles.js?v=mxcv46ad"></script>
+<script src="specs.js?v=mxcv46ad"></script>
 <script>
 const $=s=>document.querySelector(s), pad=n=>String(n).padStart(2,'0');
 new ResizeObserver(()=>document.body.style.setProperty('--hh',$('header').offsetHeight+'px')).observe($('header'));
@@ -158,6 +163,10 @@ function pickText(withCode){
   let t=L.join('\n');
   if(withCode)t+='\n\n---\n# 참고 자료 원문 (링크를 못 여는 경우용)\n\n'+it.map(x=>SPEC[x.id].full).join('\n\n---\n\n');
   return t}
+/* 추천 조합: 이름 → id */
+const byTitle=k=>Object.fromEntries(LIST[k].map(x=>[x.title,x.id]));
+const COMBO=(()=>{const S=byTitle('style'),D=byTitle('part');return COMBOS.map(([e,what,st,ms])=>({e,what,st,ms,ids:[S[st],...ms.map(t=>D[t])].filter(Boolean)}))})();
+function useCombo(c){sel.clear();c.ids.forEach(id=>sel.add(id));render();selbar();$('#pkWhat').value=c.what;openPick()}
 function openPick(){
   const k=t=>[...sel].some(id=>ALL[id].kind===t);
   $('#pkHint').textContent=!k('s')?'💡 스타일을 아직 안 골랐어요 — 🎨 디자인 스타일 탭에서 하나 체크하면 함께 들어갑니다.':!k('d')?'💡 모션을 아직 안 골랐어요 — 🧩 부분 모션 탭에서 체크하면 함께 들어갑니다.':'만들 것을 적으면 지시문에 바로 들어가요. 링크를 못 여는 AI에는 \'코드까지 포함\'으로 복사하세요.';
@@ -181,6 +190,8 @@ function render(){
   const l=listOf(view);
   document.querySelectorAll('.tabs button').forEach(b=>{b.classList.toggle('on',b.dataset.v===view);const q=words().length,n=v=>q?hits(v).length+'/':'';b.textContent={full:'🎬 완성 레퍼런스 ',part:'🧩 부분 모션 ',style:'🎨 디자인 스타일 '}[b.dataset.v]+n(b.dataset.v)+LIST[b.dataset.v].length});
   $('#hero').style.display=view==='full'?'':'none';
+  $('#combos').style.display=view==='style'&&!words().length?'':'none';
+  if(!$('#combos .cg').children.length)COMBO.forEach(c=>{const b=document.createElement('button');b.innerHTML='<b>'+c.e+' '+c.what+'</b><small>🎨 '+c.st+' + 🧩 '+c.ms.join(', ')+'</small>';b.onclick=()=>useCombo(c);$('#combos .cg').append(b)});
   $('#stats').innerHTML=`<div><b>${FULL.length}</b>완성 레퍼런스</div><div><b>${PART.length}</b>부분 모션</div><div><b>${PART.filter(d=>d.used.length).length}</b>완성 영상에 쓰인 모션</div><div><b>8초</b>1080p · 30fps · 배경음</div>`;
   $('#ttl').textContent={full:'완성 레퍼런스 — 호버하면 미리보기, 클릭하면 크게',part:'부분 모션 — 쓸 모션을 체크하고 아래 🧾 지시문 만들기',style:'디자인 스타일 — ① 스타일 하나 체크 → ② 부분 모션 탭에서 모션 체크 → ③ 아래 🧾 지시문 만들기'}[view];
   $('#filter').innerHTML='<small>분류</small>';
