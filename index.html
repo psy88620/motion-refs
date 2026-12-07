@@ -25,7 +25,7 @@ h2{font-size:13px;letter-spacing:.12em;color:var(--mut);margin:32px 0 14px}
 .bar b{color:var(--fg)}.bar .sp{flex:1}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin:26px 0}
 .stats div{border-top:2px solid var(--ac);padding-top:8px;color:var(--mut)}.stats b{display:block;font-size:32px;color:var(--fg)}
-.filter{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 16px}.filter small{color:var(--mut);margin-right:6px}
+.filter{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 16px;padding:10px 0;position:sticky;top:var(--hh,70px);z-index:4;background:var(--bg);border-bottom:1px solid var(--line)}.filter small{color:var(--mut);margin-right:6px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
 .card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .card.selected{outline:3px solid var(--ac);outline-offset:-3px}
@@ -98,6 +98,7 @@ dialog::backdrop{background:#000c}
 <script src="specs.js?v=mxcs00yq"></script>
 <script>
 const $=s=>document.querySelector(s), pad=n=>String(n).padStart(2,'0');
+new ResizeObserver(()=>document.body.style.setProperty('--hh',$('header').offsetHeight+'px')).observe($('header'));
 const esc=t=>t.replace(/&/g,'&amp;').replace(/"/g,'&quot;');
 const doc=c=>`<!DOCTYPE html><style>:root{${document.documentElement.dataset.t==='light'
   ?'--bg:#f4f1ea;--fg:#16161a;--ac:#ff5a36':'--bg:#0d0d12;--fg:#f2f2f5;--ac:#7c5cff'}}
