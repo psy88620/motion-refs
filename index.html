@@ -44,6 +44,10 @@ h2{font-size:13px;letter-spacing:.12em;color:var(--mut);margin:32px 0 14px}
 .badge{position:absolute;top:10px;right:10px;background:#000a;color:#fff;border-radius:99px;padding:2px 10px;font-size:12px;z-index:2}
 #selbar{position:fixed;left:50%;bottom:20px;transform:translate(-50%,160%);transition:.3s;z-index:20;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;
   background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px 16px;box-shadow:0 12px 40px #0006;max-width:94vw}
+.pri{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:700}
+#pk textarea{width:100%;height:46vh;margin-top:10px;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:12px;font:13px/1.6 ui-monospace,Consolas,'Malgun Gothic',monospace;resize:vertical}
+#pk input{width:100%;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit}
+#pk .hint{color:var(--mut);font-size:13px;margin:6px 0 10px}#pk .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 #selbar.on{transform:translate(-50%,0)}#selbar b{margin-right:6px}
 #toast{position:fixed;left:50%;top:84px;transform:translate(-50%,-30px);opacity:0;transition:.25s;background:var(--ac);color:#fff;padding:10px 20px;border-radius:99px;z-index:50;pointer-events:none;font-weight:700}
 #toast.on{opacity:1;transform:translate(-50%,0)}
@@ -79,14 +83,22 @@ dialog::backdrop{background:#000c}
   <h2>쓰는 법</h2>
   <ol id="how">
     <li><b>완성 레퍼런스</b>는 8초 완성 영상(배경음 포함), <b>부분 모션</b>은 떼어 쓰는 코드 조각, <b>디자인 스타일</b>은 같은 카드를 스타일마다 그린 견본과 AI 지시문입니다. 완성 영상에 쓰인 모션은 서로 링크로 이어져 있어요.</li>
+    <li><b>🧾 지시문 만들기</b>: 🎨 스타일 하나와 🧩 모션 여러 개를 체크한 뒤 아래 바의 버튼을 누르면, 만들 것만 적어서 AI에게 바로 줄 지시문(참고 링크 포함)이 만들어집니다. 탭을 옮겨도 체크는 유지돼요.</li>
     <li><b>AI용 복사</b>: 요약·컬러·타임라인·모션 규칙을 복사합니다. AI 대화창에 붙여넣고 "내 ○○에 맞게 이 레퍼런스로 만들어줘".</li>
     <li><b>코드까지</b>: 위 내용과 구현 코드 전체를 복사합니다. <b>링크 복사</b>: AI가 열어 읽는 스펙 문서(.md) 주소를 복사합니다.</li>
     <li><b>다운로드</b>: 영상(mp4)과 스펙(.md)을 받습니다. 여러 개를 체크하면 한 번에 받습니다.</li>
     <li>추가: <code>data.js</code> 수정 → <code>node tools/build.js</code> → (영상) <code>python tools/render.py 이름</code> → <code>python tools/music.py 이름</code> → push.</li>
   </ol>
 </main>
-<div id="selbar"><b id="selcnt"></b><button data-b="ai">AI용 복사</button><button data-b="full">코드까지</button><button data-b="link">링크 복사</button><button data-b="mp4">mp4 받기</button><button data-b="md">스펙(.md) 받기</button><button data-b="all">보이는 것 전체 선택</button><button data-b="clr">해제</button></div>
+<div id="selbar"><b id="selcnt"></b><button data-b="pick" class="pri">🧾 지시문 만들기</button><button data-b="ai">AI용 복사</button><button data-b="full">코드까지</button><button data-b="link">링크 복사</button><button data-b="mp4">mp4 받기</button><button data-b="md">스펙(.md) 받기</button><button data-b="all">보이는 것 전체 선택</button><button data-b="clr">해제</button></div>
 <div id="toast"></div>
+<dialog id="pk" class="lb">
+  <div class="top"><b>🧾 AI에게 줄 지시문</b><button id="pkc">닫기 ✕</button></div>
+  <input id="pkWhat" placeholder="만들 것 (예: 우리 학교 축제 소개 페이지, 신제품 소개 8초 영상)">
+  <p class="hint" id="pkHint"></p>
+  <textarea id="pkTxt"></textarea>
+  <div class="acts"><button data-p="0" class="pri">📋 지시문 복사 (링크형)</button><button data-p="1">📋 코드까지 포함해서 복사</button><button data-b2="clr">선택 모두 해제</button></div>
+</dialog>
 <dialog id="dlg" class="lb">
   <div class="top"><b id="lt"></b><button id="lp">← 이전</button><button id="ln">다음 →</button><button id="lc">닫기 ✕</button></div>
   <div class="view" id="lv"></div>
@@ -95,9 +107,9 @@ dialog::backdrop{background:#000c}
   <pre id="lpre"></pre>
 </dialog>
 
-<script src="data.js?v=mxcurbqb"></script>
-<script src="styles.js?v=mxcurbqb"></script>
-<script src="specs.js?v=mxcurbqb"></script>
+<script src="data.js?v=mxcuzsyl"></script>
+<script src="styles.js?v=mxcuzsyl"></script>
+<script src="specs.js?v=mxcuzsyl"></script>
 <script>
 const $=s=>document.querySelector(s), pad=n=>String(n).padStart(2,'0');
 new ResizeObserver(()=>document.body.style.setProperty('--hh',$('header').offsetHeight+'px')).observe($('header'));
@@ -129,7 +141,27 @@ async function act(kind,items){
   if(kind==='md'){save(n>1?'motion-refs-selected.md':items[0].id+'.md',new Blob([items.map(x=>SPEC[x.id].full).join(SEP)],{type:'text/markdown'}));toast(`스펙 ${n}개 저장`)}
   if(kind==='mp4'){const v=items.filter(x=>x.kind==='v');if(!v.length)return toast('부분 모션은 영상이 없어요 — 스펙으로 받기');
     for(const x of v){const a=document.createElement('a');a.href=x.file;a.download=x.id+'.mp4';a.click();await new Promise(r=>setTimeout(r,500))}toast(`mp4 ${v.length}개 받는 중`)}}
-function selbar(){$('#selbar').classList.toggle('on',sel.size>0);$('#selcnt').textContent=sel.size+'개 선택'}
+function selbar(){const k=t=>[...sel].filter(id=>ALL[id].kind===t).length,n=[['s','스타일'],['d','모션'],['v','완성']].filter(([t])=>k(t)).map(([t,w])=>w+' '+k(t));
+  $('#selbar').classList.toggle('on',sel.size>0);$('#selcnt').textContent=n.join(' · ')+' 선택'}
+/* 지시문 만들기: 고른 스타일 + 모션(+완성 레퍼런스)을 AI용 지시문 하나로 */
+function pickText(withCode){
+  const it=[...sel].map(id=>ALL[id]),S=it.filter(x=>x.kind==='s'),M=it.filter(x=>x.kind==='d'),V=it.filter(x=>x.kind==='v');
+  const what=$('#pkWhat').value.trim()||'[여기에 만들 것을 적으세요 — 예: 우리 학교 축제 소개 페이지]',L=[];
+  L.push('아래 디자인 스타일과 모션을 적용해서 만들어줘.','','■ 만들 것',what);
+  S.forEach(x=>L.push('','■ 디자인 스타일 — '+x.title+' ('+x.en+')',x.prompt,...x.rules.map(r=>'- '+r),'- 색: '+x.palette.join(' '),'- 참고 문서: '+x.url));
+  if(M.length){L.push('','■ 적용할 모션 '+M.length+'개');M.forEach((x,i)=>L.push((i+1)+'. '+x.title+' ('+x.en+') — '+x.desc,'   참고 코드: '+x.url))}
+  if(V.length){L.push('','■ 참고할 완성 영상');V.forEach(x=>L.push('- '+x.title+' — '+x.summary,'  스펙: '+x.url))}
+  L.push('','■ 지켜 줄 것');
+  if(S.length)L.push('- 스타일 규칙(색·모서리·그림자·글꼴)을 화면 전체에 똑같이 적용'+(S.length>1?' (스타일이 여러 개면 첫 번째를 기본으로, 나머지는 포인트로만)':''));
+  if(M.length)L.push('- 모션은 위 목록만 쓰고, 모션의 색은 '+(S.length?'스타일 팔레트':'내 화면 색')+'에 맞춰 바꾸기','- 참고 코드는 그대로 복사하지 말고 내 내용에 맞게 다시 만들기','- 움직임 줄이기 설정(prefers-reduced-motion)이면 모션을 끄거나 줄이기');
+  L.push('- 글자·이미지·로고는 내 것으로, 참고 문서의 예시 문구는 쓰지 않기');
+  let t=L.join('\n');
+  if(withCode)t+='\n\n---\n# 참고 자료 원문 (링크를 못 여는 경우용)\n\n'+it.map(x=>SPEC[x.id].full).join('\n\n---\n\n');
+  return t}
+function openPick(){
+  const k=t=>[...sel].some(id=>ALL[id].kind===t);
+  $('#pkHint').textContent=!k('s')?'💡 스타일을 아직 안 골랐어요 — 🎨 디자인 스타일 탭에서 하나 체크하면 함께 들어갑니다.':!k('d')?'💡 모션을 아직 안 골랐어요 — 🧩 부분 모션 탭에서 체크하면 함께 들어갑니다.':'만들 것을 적으면 지시문에 바로 들어가요. 링크를 못 여는 AI에는 \'코드까지 포함\'으로 복사하세요.';
+  $('#pkTxt').value=pickText(false);if(!$('#pk').open)$('#pk').showModal()}
 // 연결 칩: 완성 → 쓰인 부분 모션 / 부분 → 쓰인 완성 레퍼런스
 const rel=x=>x.kind==='v'?x.uses:x.used;
 function chips(el,x,label,max=99){const r=rel(x);el.innerHTML=r.length?`<span>${label}</span>`:'';
@@ -150,7 +182,7 @@ function render(){
   document.querySelectorAll('.tabs button').forEach(b=>{b.classList.toggle('on',b.dataset.v===view);const q=words().length,n=v=>q?hits(v).length+'/':'';b.textContent={full:'🎬 완성 레퍼런스 ',part:'🧩 부분 모션 ',style:'🎨 디자인 스타일 '}[b.dataset.v]+n(b.dataset.v)+LIST[b.dataset.v].length});
   $('#hero').style.display=view==='full'?'':'none';
   $('#stats').innerHTML=`<div><b>${FULL.length}</b>완성 레퍼런스</div><div><b>${PART.length}</b>부분 모션</div><div><b>${PART.filter(d=>d.used.length).length}</b>완성 영상에 쓰인 모션</div><div><b>8초</b>1080p · 30fps · 배경음</div>`;
-  $('#ttl').textContent={full:'완성 레퍼런스 — 호버하면 미리보기, 클릭하면 크게',part:'부분 모션 — 그대로 복사해서 쓰는 코드 조각',style:'디자인 스타일 — 같은 카드를 스타일마다 그린 견본. AI용 복사로 지시문을 가져가세요'}[view];
+  $('#ttl').textContent={full:'완성 레퍼런스 — 호버하면 미리보기, 클릭하면 크게',part:'부분 모션 — 쓸 모션을 체크하고 아래 🧾 지시문 만들기',style:'디자인 스타일 — ① 스타일 하나 체크 → ② 부분 모션 탭에서 모션 체크 → ③ 아래 🧾 지시문 만들기'}[view];
   $('#filter').innerHTML='<small>분류</small>';
   ['',...CATS[view]].forEach(c=>{const b=document.createElement('button');b.textContent=(c||'전체')+' '+hits(view).filter(x=>!c||x.cat===c).length;
     b.className=cat[view]===c?'on':'';b.onclick=()=>{cat[view]=c;hero=0;render();if(view==='full')showHero()};$('#filter').append(b)});
@@ -162,7 +194,8 @@ function render(){
       <div class="links"></div>
       <div class="act"><button data-a="ai">AI용 복사</button><button data-a="link">링크 복사</button><button data-a="${x.kind==='v'?'mp4':'md'}">다운로드</button></div>`;
     if(x.kind==='d')chips(c.querySelector('.links'),x,'쓰인 곳',3);
-    c.querySelector('.sel input').onchange=e=>{e.target.checked?sel.add(x.id):sel.delete(x.id);c.classList.toggle('selected',e.target.checked);selbar()};
+    c.querySelector('.sel input').onchange=e=>{if(e.target.checked&&x.kind==='s'&&[...sel].some(id=>ALL[id].kind==='s')){[...sel].forEach(id=>ALL[id].kind==='s'&&sel.delete(id));sel.add(x.id);render();selbar();return toast('스타일은 하나만 — '+x.title+'(으)로 바꿨어요')}
+      e.target.checked?sel.add(x.id):sel.delete(x.id);c.classList.toggle('selected',e.target.checked);selbar()};
     c.querySelectorAll('.act button').forEach(b=>b.onclick=()=>act(b.dataset.a,[x]));
     const m=c.querySelector('.media'),v=c.querySelector('video');
     if(v){m.onmouseenter=()=>v.play();m.onmouseleave=()=>{v.pause();v.currentTime=3}}
@@ -191,11 +224,15 @@ $('#dlg').addEventListener('close',()=>{$('#lv').innerHTML=''});
 $('#dlg').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')open(lbL,cur-1);if(e.key==='ArrowRight')open(lbL,cur+1)});
 document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>act(b.dataset.l,[lbL[cur]]));
 document.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{const k=b.dataset.b;
-  if(k==='all'){listOf(view).forEach(x=>sel.add(x.id));render()}else if(k==='clr'){sel.clear();render()}else act(k,[...sel].map(id=>ALL[id]));selbar()});
+  if(k==='pick')return openPick();if(k==='all'){listOf(view).forEach(x=>sel.add(x.id));render()}else if(k==='clr'){sel.clear();render()}else act(k,[...sel].map(id=>ALL[id]));selbar()});
 $('#q').oninput=()=>{if(words().length){const v=['part','style','full'].reduce((a,b)=>hits(b).length>hits(a).length?b:a);if(v!==view){view=v;localStorage.view=v}}render();if(view==='full')showHero()};
 $('#wall').addEventListener('click',e=>{const t=e.target.closest('[data-h]');if(!t)return;e.stopPropagation();$('#q').value='#'+t.dataset.h;$('#q').oninput();scrollTo({top:0,behavior:'smooth'})},true);
 $('#catalog').onclick=()=>copy(PUBLIC+'specs/index.md','카탈로그 링크 복사됨 — AI에게 주소만 주세요');
 document.documentElement.dataset.t=localStorage.t||'dark';
+$('#pkWhat').oninput=()=>$('#pkTxt').value=pickText(false);
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>copy(b.dataset.p==='1'?pickText(true):$('#pkTxt').value,b.dataset.p==='1'?'코드 포함 지시문 복사됨':'지시문 복사됨 — AI 대화창에 붙여넣으세요'));
+$('#pkc').onclick=()=>$('#pk').close();$('#pk').onclick=e=>{if(e.target===e.currentTarget)$('#pk').close()};
+$('[data-b2=clr]').onclick=()=>{sel.clear();render();selbar();$('#pk').close()};
 render();selbar();if(view==='full')showHero();
 </script>
 </body>
