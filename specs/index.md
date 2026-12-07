@@ -350,7 +350,31 @@ AI에게 이 문서의 링크를 주고 "목록에서 ○○ 레퍼런스를 참
 - 아이콘 애니메이션 (Animated icons (Lottie-style)): 종이 흔들리고, 하트가 두근거리고, 톱니가 돌고, 화살표가 떨어지는 작은 움직이는 아이콘들. 로티(Lottie) 아이콘 느낌. — https://psy88620.github.io/motion-refs/specs/d180.md
 - 모양 바뀌는 아이콘 (Morphing icon (play ↔ pause)): 재생 ▶ 아이콘이 눌리면 모양이 부드럽게 변해 일시정지 ❚❚ 가 되고, + 는 돌아서 × 가 되는 효과. 플레이어·추가 버튼. — https://psy88620.github.io/motion-refs/specs/d181.md
 
-# 3. 디자인 스타일 43종 (같은 카드를 스타일마다 그린 견본 + AI 지시문)
+# 3. 레이아웃 17종 (페이지 뼈대 · 구역 순서)
+## 웹 페이지
+- 랜딩 페이지 (Landing page): 서비스·제품을 처음 소개하는 한 장짜리 긴 페이지. 히어로 → 기능 → 후기 → 신청 순서로 설득해요. — https://psy88620.github.io/motion-refs/specs/l01.md
+- 제품 상세 페이지 (Product detail page): 왼쪽 사진, 오른쪽 이름·가격·옵션·구매 버튼. 아래로 상세 설명과 리뷰가 이어지는 쇼핑몰 기본 구조. — https://psy88620.github.io/motion-refs/specs/l02.md
+- 가격 안내 페이지 (Pricing page): 요금제를 나란히 비교하는 페이지. 가운데 추천 요금제를 강조하고, 아래에 비교표와 자주 묻는 질문을 둬요. — https://psy88620.github.io/motion-refs/specs/l03.md
+- 포트폴리오 (Portfolio): 큰 이름·소개 아래 작업물을 격자로 늘어놓는 개인 작업 소개 페이지. 작업을 누르면 상세로 들어가요. — https://psy88620.github.io/motion-refs/specs/l04.md
+- 행사·이벤트 안내 (Event page): 행사 이름·날짜·D-day를 크게 보여 주고 일정표·프로그램·오시는 길·신청 버튼을 차례로 놓는 안내 페이지. — https://psy88620.github.io/motion-refs/specs/l05.md
+- 쇼핑 목록 (Product listing / Catalog): 왼쪽 필터, 위쪽 정렬, 가운데 상품 카드 격자, 아래 페이지 번호. 많은 상품을 골라 보게 하는 구조예요. — https://psy88620.github.io/motion-refs/specs/l06.md
+- 한 페이지 자기소개 (One-page profile / Resume): 왼쪽에 사진·이름·연락처를 고정하고 오른쪽에 경력·프로젝트·기술을 차례로 쓰는 이력서형 페이지. — https://psy88620.github.io/motion-refs/specs/l07.md
+
+## 앱·서비스 화면
+- 대시보드 (Dashboard): 왼쪽 메뉴, 위 검색·프로필, 가운데 숫자 카드·차트·표. 관리자 화면의 가장 흔한 뼈대예요. — https://psy88620.github.io/motion-refs/specs/l08.md
+- 모바일 앱 홈 (Mobile app home): 인사말, 넘기는 카드, 바로가기 아이콘, 목록, 하단 탭바. 휴대폰 앱 첫 화면의 기본 구조예요. — https://psy88620.github.io/motion-refs/specs/l09.md
+- 설정 화면 (Settings page): 왼쪽에 설정 분류, 오른쪽에 묶음별 토글·선택 행을 나열하는 화면. 저장 버튼은 아래 고정. — https://psy88620.github.io/motion-refs/specs/l10.md
+- 로그인·가입 화면 (Auth / Split sign-in): 왼쪽은 브랜드 이미지·문구, 오른쪽은 입력 폼. 소셜 로그인과 가입 링크를 함께 둬요. — https://psy88620.github.io/motion-refs/specs/l11.md
+- 채팅·메신저 (Chat / Messaging): 왼쪽 대화 목록, 오른쪽 말풍선 대화창과 아래 입력칸. 상담·커뮤니티·AI 챗봇에 써요. — https://psy88620.github.io/motion-refs/specs/l12.md
+- 게시판 (Board / List table): 검색·글쓰기 버튼 아래 번호·제목·작성자·날짜 표, 그 아래 페이지 번호. 공지·자료실·Q&A의 기본형. — https://psy88620.github.io/motion-refs/specs/l13.md
+
+## 콘텐츠·정보
+- 블로그 글 (Article with table of contents): 큰 제목과 읽기 좋은 폭의 본문, 옆에 따라오는 목차. 글 끝에 작성자와 관련 글이 붙어요. — https://psy88620.github.io/motion-refs/specs/l14.md
+- 문서·도움말 (Documentation): 왼쪽 메뉴 트리, 가운데 본문, 오른쪽 목차의 3단 구조. 사용 설명서·매뉴얼·개발 문서에 써요. — https://psy88620.github.io/motion-refs/specs/l15.md
+- 사진 갤러리 (Masonry gallery): 필터 칩 아래 높이가 다른 사진을 벽돌처럼 쌓는 배치. 누르면 크게 보는 창이 열려요. — https://psy88620.github.io/motion-refs/specs/l16.md
+- 강의·학습 페이지 (Course / Lesson page): 큰 영상 옆에 차시 목록, 아래에 설명·자료·질문 탭. 온라인 수업·사내 교육에 맞는 구조예요. — https://psy88620.github.io/motion-refs/specs/l17.md
+
+# 4. 디자인 스타일 43종 (같은 카드를 스타일마다 그린 견본 + AI 지시문)
 ## 질감·재질
 - 글래스모피즘 (Glassmorphism): 뒤가 흐릿하게 비치는 반투명 유리 카드. 선명한 색 배경 위에 얹어야 살아나요. — https://psy88620.github.io/motion-refs/specs/s01.md
 - 뉴모피즘 (Neumorphism (Soft UI)): 배경과 같은 색 판이 살짝 튀어나오거나 눌려 들어간 듯한 부드러운 입체. 밝은 그림자와 어두운 그림자를 함께 써요. — https://psy88620.github.io/motion-refs/specs/s02.md
