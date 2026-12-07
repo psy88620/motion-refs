@@ -88,6 +88,7 @@ dialog::backdrop{background:#000c}
   <ol id="how">
     <li><b>완성 레퍼런스</b>는 8초 완성 영상(배경음 포함), <b>부분 모션</b>은 떼어 쓰는 코드 조각, <b>디자인 스타일</b>은 같은 카드를 스타일마다 그린 견본과 AI 지시문입니다. 완성 영상에 쓰인 모션은 서로 링크로 이어져 있어요.</li>
     <li><b>추천 조합</b>: 🎨 디자인 스타일 탭 맨 위의 조합을 누르면 스타일과 모션이 한 번에 체크되고 지시문이 열립니다. 거기서 모션을 더하거나 빼도 돼요.</li>
+    <li><b>🔗 조합 주소</b>: 지시문 창의 "이 조합 주소 복사"를 누르면 고른 스타일·모션·만들 것이 담긴 주소가 복사됩니다. 그 주소를 열면 같은 선택으로 지시문이 바로 열려요. 즐겨찾기·수업 자료·공유용.</li>
     <li><b>🧾 지시문 만들기</b>: 🎨 스타일 하나와 🧩 모션 여러 개를 체크한 뒤 아래 바의 버튼을 누르면, 만들 것만 적어서 AI에게 바로 줄 지시문(참고 링크 포함)이 만들어집니다. 탭을 옮겨도 체크는 유지돼요.</li>
     <li><b>AI용 복사</b>: 요약·컬러·타임라인·모션 규칙을 복사합니다. AI 대화창에 붙여넣고 "내 ○○에 맞게 이 레퍼런스로 만들어줘".</li>
     <li><b>코드까지</b>: 위 내용과 구현 코드 전체를 복사합니다. <b>링크 복사</b>: AI가 열어 읽는 스펙 문서(.md) 주소를 복사합니다.</li>
@@ -102,7 +103,7 @@ dialog::backdrop{background:#000c}
   <input id="pkWhat" placeholder="만들 것 (예: 우리 학교 축제 소개 페이지, 신제품 소개 8초 영상)">
   <p class="hint" id="pkHint"></p>
   <textarea id="pkTxt"></textarea>
-  <div class="acts"><button data-p="0" class="pri">📋 지시문 복사 (링크형)</button><button data-p="1">📋 코드까지 포함해서 복사</button><button data-b2="clr">선택 모두 해제</button></div>
+  <div class="acts"><button data-p="0" class="pri">📋 지시문 복사 (링크형)</button><button data-p="1">📋 코드까지 포함해서 복사</button><button id="pkLink">🔗 이 조합 주소 복사</button><button data-b2="clr">선택 모두 해제</button></div>
 </dialog>
 <dialog id="dlg" class="lb">
   <div class="top"><b id="lt"></b><button id="lp">← 이전</button><button id="ln">다음 →</button><button id="lc">닫기 ✕</button></div>
@@ -112,9 +113,9 @@ dialog::backdrop{background:#000c}
   <pre id="lpre"></pre>
 </dialog>
 
-<script src="data.js?v=mxcv46ad"></script>
-<script src="styles.js?v=mxcv46ad"></script>
-<script src="specs.js?v=mxcv46ad"></script>
+<script src="data.js?v=mxcv6d3o"></script>
+<script src="styles.js?v=mxcv6d3o"></script>
+<script src="specs.js?v=mxcv6d3o"></script>
 <script>
 const $=s=>document.querySelector(s), pad=n=>String(n).padStart(2,'0');
 new ResizeObserver(()=>document.body.style.setProperty('--hh',$('header').offsetHeight+'px')).observe($('header'));
@@ -167,6 +168,8 @@ function pickText(withCode){
 const byTitle=k=>Object.fromEntries(LIST[k].map(x=>[x.title,x.id]));
 const COMBO=(()=>{const S=byTitle('style'),D=byTitle('part');return COMBOS.map(([e,what,st,ms])=>({e,what,st,ms,ids:[S[st],...ms.map(t=>D[t])].filter(Boolean)}))})();
 function useCombo(c){sel.clear();c.ids.forEach(id=>sel.add(id));render();selbar();$('#pkWhat').value=c.what;openPick()}
+/* 조합 주소: ?pick=s12,d03,d06&what=만들 것 — 열면 그대로 체크되고 지시문이 열림 */
+const pickUrl=()=>{const w=$('#pkWhat').value.trim();return location.origin+location.pathname+'?pick='+[...sel].join(',')+(w?'&what='+encodeURIComponent(w):'')};
 function openPick(){
   const k=t=>[...sel].some(id=>ALL[id].kind===t);
   $('#pkHint').textContent=!k('s')?'💡 스타일을 아직 안 골랐어요 — 🎨 디자인 스타일 탭에서 하나 체크하면 함께 들어갑니다.':!k('d')?'💡 모션을 아직 안 골랐어요 — 🧩 부분 모션 탭에서 체크하면 함께 들어갑니다.':'만들 것을 적으면 지시문에 바로 들어가요. 링크를 못 여는 AI에는 \'코드까지 포함\'으로 복사하세요.';
@@ -244,7 +247,10 @@ $('#pkWhat').oninput=()=>$('#pkTxt').value=pickText(false);
 document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>copy(b.dataset.p==='1'?pickText(true):$('#pkTxt').value,b.dataset.p==='1'?'코드 포함 지시문 복사됨':'지시문 복사됨 — AI 대화창에 붙여넣으세요'));
 $('#pkc').onclick=()=>$('#pk').close();$('#pk').onclick=e=>{if(e.target===e.currentTarget)$('#pk').close()};
 $('[data-b2=clr]').onclick=()=>{sel.clear();render();selbar();$('#pk').close()};
-render();selbar();if(view==='full')showHero();
+$('#pkLink').onclick=()=>{const u=pickUrl();history.replaceState(null,'',u);copy(u,'조합 주소 복사됨 — 열면 같은 선택으로 지시문이 열려요')};
+{const q=new URLSearchParams(location.search),ids=(q.get('pick')||'').split(',').filter(id=>ALL[id]);
+  if(ids.length){ids.forEach(id=>sel.add(id));view=ids.some(id=>ALL[id].kind==='s')?'style':ALL[ids[0]].kind==='v'?'full':'part';$('#pkWhat').value=q.get('what')||''}}
+render();selbar();if(view==='full')showHero();if(sel.size)openPick();
 </script>
 </body>
 </html>
